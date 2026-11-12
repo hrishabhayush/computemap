@@ -1,0 +1,82 @@
+{
+  "fiber": {
+    "title": "File:FibreAPC.JPG",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/FibreAPC.JPG/1280px-FibreAPC.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:FibreAPC.JPG",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "<a href=\"//commons.wikimedia.org/wiki/User:D%C3%A9mosth%C3%A8ne\" title=\"User:D\u00e9mosth\u00e8ne\">Eric Magnan</a>",
+    "description": "Une fibre optique APC."
+  },
+  "wafer": {
+    "title": "File:12-inch silicon wafer.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/12-inch_silicon_wafer.jpg/1280px-12-inch_silicon_wafer.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:12-inch_silicon_wafer.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "<a href=\"//commons.wikimedia.org/wiki/User:Peellden\" title=\"User:Peellden\">Peellden</a>",
+    "description": "A 12-inch silicon wafer"
+  },
+  "racks": {
+    "title": "File:Rear of rack at NERSC data center - closeup.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Rear_of_rack_at_NERSC_data_center_-_closeup.jpg/1280px-Rear_of_rack_at_NERSC_data_center_-_closeup.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Rear_of_rack_at_NERSC_data_center_-_closeup.jpg",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "author": "<a rel=\"nofollow\" class=\"external text\" href=\"https://www.flickr.com/people/29507259@N02\">Derrick Coetzee</a> from Berkeley, CA, USA",
+    "description": "<p>Showing blue LED screens giving MAC address and serial number. White cables are Ethernet cables. Each server features commodity PC outlets including a serial port, VGA port, PS/2 ports, and USB ports.\n</p>\n<a rel=\"nofollow\" class=\"external text\" href=\"https://creativecommons.org/publicdomain/zero/1.0/\">CC0 waiver: To the extent possible under law, I waive all copyright and related or neighboring rights to this work.</a>"
+  },
+  "board": {
+    "title": "File:Supermicro X10SLM+-LN4F server motherboard, oblique view from rear.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Supermicro_X10SLM%2B-LN4F_server_motherboard%2C_oblique_view_from_rear.jpg/1280px-Supermicro_X10SLM%2B-LN4F_server_motherboard%2C_oblique_view_from_rear.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Supermicro_X10SLM%2B-LN4F_server_motherboard,_oblique_view_from_rear.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "<a href=\"//commons.wikimedia.org/wiki/User:Phiarc\" title=\"User:Phiarc\">Phiarc</a>",
+    "description": "A Supermicro X10SLM+-LN4F server motherboard with a single Intel 1150 socket, populated and with U1 \"pizzabox\" passive heatsink."
+  },
+  "transformer": {
+    "title": "File:Muurame electrical substation transformer.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Muurame_electrical_substation_transformer.jpg/1280px-Muurame_electrical_substation_transformer.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Muurame_electrical_substation_transformer.jpg",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "author": "<a href=\"//commons.wikimedia.org/wiki/User:Antti_T._Lepp%C3%A4nen\" title=\"User:Antti T. Lepp\u00e4nen\">Antti Lepp\u00e4nen</a>",
+    "description": "Electrical substation in Muurame, Finland"
+  },
+  "router": {
+    "title": "File:Linksys WRT54G.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Linksys_WRT54G.jpg/1280px-Linksys_WRT54G.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Linksys_WRT54G.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "User:Vidarlo ENWP",
+    "description": "Linksys WRT54GL Wireless-G Router"
+  },
+  "coldplate": {
+    "title": "File:NexXxos-XP Makro DSCF3762 (16426073950).jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/NexXxos-XP_Makro_DSCF3762_%2816426073950%29.jpg/1280px-NexXxos-XP_Makro_DSCF3762_%2816426073950%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:NexXxos-XP_Makro_DSCF3762_(16426073950).jpg",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "author": "<a rel=\"nofollow\" class=\"external text\" href=\"https://www.flickr.com/people/130561288@N04\">Fritzchens Fritz</a> from Berlin",
+    "description": "NexXxos-XP_Makro_DSCF3762"
+  },
+  "fiber-core": {
+    "title": "File:Macro close-up of an Optical fiber core.png",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Macro_close-up_of_an_Optical_fiber_core.png/1280px-Macro_close-up_of_an_Optical_fiber_core.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Macro_close-up_of_an_Optical_fiber_core.png",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "author": "<a rel=\"nofollow\" class=\"external text\" href=\"https://www.flickr.com/people/52365139@N05\">Dennis van Zuijlekom</a> from Ermelo, The Netherlands",
+    "description": "Macro close-up of an <a href=\"https://en.wikipedia.org/wiki/en:Optical_fiber\" class=\"extiw\" title=\"w:en:Optical fiber\">optical fiber</a> core."
+  },
+  "dram": {
+    "title": "File:DDR4 DIMM 4GB -2133 IMGP5813 smial wp.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/DDR4_DIMM_4GB_-2133_IMGP5813_smial_wp.jpg/1280px-DDR4_DIMM_4GB_-2133_IMGP5813_smial_wp.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:DDR4_DIMM_4GB_-2133_IMGP5813_smial_wp.jpg",
+    "license": "FAL",
+    "licenseUrl": "http://artlibre.org/licence/lal/en",
+    "author": "<a href=\"//commons.wikimedia.org/wiki/User:Smial\" title=\"User:Smial\">smial</a>"
+  }
+}

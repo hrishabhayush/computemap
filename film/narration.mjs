@@ -4,12 +4,12 @@ import { ElevenLabsClient } from "@elevenlabs/elevenlabs-js";
 import { createReadStream, createWriteStream, existsSync, mkdirSync, writeFileSync } from "fs";
 import { Readable } from "stream";
 import { finished } from "stream/promises";
-import { scenes } from "./script.ts";
+import { scenes, gpuSample } from "./script.ts";
 
 const client = new ElevenLabsClient();
 const dir = new URL("./public/narration/", import.meta.url).pathname;
 mkdirSync(dir, { recursive: true });
-const lines = scenes.flatMap((s) => s.lines.map((text, i) => ({ name: `${s.id}-${i}`, text })));
+const lines = [...scenes,gpuSample].flatMap((s) => s.lines.map((text, i) => ({ name: `${s.id}-${i}`, text })));
 
 for (const [i, { name, text }] of lines.entries()) {
   const mp3 = `${dir}${name}.mp3`;
