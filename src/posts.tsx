@@ -21,7 +21,7 @@ const sections:{title:string;scenes:string[];map?:ComponentId}[]=[
 {title:'The answer returns',scenes:['s11','s12']},
 ];
 export const posts:Post[]=[
-{slug:'how-a-prompt-travels',title:'How a prompt travels through the AI physical stack',subtitle:'From your laptop’s radio to a GPU in a data center, and back again in under a second.',date:'2026-11-12',cover:'media/cover.jpg',
+{slug:'how-a-prompt-travels',title:'How a prompt travels through the AI physical stack',subtitle:'The round trip behind every AI answer.',date:'2026-11-12',cover:'media/cover.jpg',
 body:({Video,MapEmbed})=><>
 <Video/>
 <p>Every answer you get from an AI model is the end of a physical journey: radio, light, silicon, electricity and water. The film above follows one prompt through all of it. Below, each stop has its own interactive map. Click into one to orbit and zoom, and click a label to open that part.</p>
