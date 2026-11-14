@@ -2,7 +2,7 @@ import type {ReactNode} from 'react';
 import type {ComponentId} from './graph';
 import {scenes} from '../film/script';
 // The publication. Set `substack` to your Substack URL to show the Subscribe button.
-export const site={name:'AI Econ Project',tagline:'The physical world behind a prompt',authors:['Hrishabh Ayush','Rohit Lamba'],substack:''};
+export const site={name:'Project AI Econ',tagline:'The physical world behind a prompt',authors:['Hrishabh Ayush','Rohit Lamba'],substack:''};
 // One entry per post, newest first. `body` is JSX so posts can drop in <Video/>, <MapEmbed id/> and <C id/> links.
 export type Post={slug:string;title:string;subtitle:string;date:string;cover:string;authors?:string[];body:(k:Kit)=>ReactNode};
 export type Kit={Video:()=>ReactNode;MapEmbed:(p:{id?:ComponentId})=>ReactNode;C:(p:{id:ComponentId;children?:ReactNode})=>ReactNode};
