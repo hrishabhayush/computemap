@@ -43,7 +43,7 @@ const look=(t:number,view:ComponentId,mul=1,extra:Partial<Shot>={}):Shot=>({t,ta
 const s2=T.s02,NET:ComponentId='network';
 const scene2:SceneDef={id:'s02',n:2,title:'Radio',
  shots:[{t:0,target:mix(SCREEN,ROUTER,.5),zoom:215,dir:SIDE,dist:6},{t:s2.at(0,'encrypts'),target:mix(SCREEN,ROUTER,.5),zoom:200,dir:SIDE,dist:7},look(s2.at(0,'radio')-.3,NET,1.15)],
- world:t=>({...cue([[0,undefined,'laptop'],[s2.at(0,'radio')-.6,NET,'radio'],[s2.at(0,'router'),NET,'wifi'],[s2.at(0,'cell'),NET,'cellular'],[s2.at(0,'cable'),NET,'ont']],t),wifiFrom:-2,screen:{t,sent:true,thinking:true}}),
+ world:t=>({...cue([[0,undefined,'laptop'],[s2.at(0,'radio')-.6,NET,'radio'],[s2.at(0,'router'),NET,'wifi'],[s2.at(0,'cell'),NET,'cellular'],[s2.at(0,'cable'),NET,'ont']],t),screen:{t,sent:true,thinking:true}}),
  packets:[0,.3,.6].map(d=>({path:LAPTOP_OUT,from:s2.at(0,'radio')+d,to:s2.at(0,'waves')+.6+d,size:.07}) as Packet).concat([{path:COPPER,from:s2.at(0,'sends',1),to:s2.duration-.3}]),
  objects:t=><ContextPhoto t={t} from={s2.at(0,'router')} to={s2.at(0,'cell')} anchor="wifi" shot={look(0,NET,1.15)} src="router" screen={[380,235]} width={420} region={[.03,.18,.94,.76]}/>};
 
@@ -58,8 +58,8 @@ const scene3:SceneDef={id:'s03',n:3,title:'Light in glass',
 // ---------------------------------------------------------------- 4. Arrival
 const s4=T.s04,DCV:ComponentId='datacenter';
 const scene4:SceneDef={id:'s04',n:4,title:'Arrival',
- shots:[look(0,NET,1.2),{t:s4.at(0,'see'),target:OV,zoom:OVZ+3,dist:60},look(s4.at(0,'center'),DCV),look(s4.at(0,'heat'),DCV,1.05),look(s4.at(0,'receiver'),'switch'),look(s4.at(0,'switches'),DCV),look(s4.duration,DCV,1.05)],
- world:t=>cue([[0,NET,'isp'],[s4.at(0,'then'),undefined,DCV,true],[s4.at(0,'data'),DCV,DCV],[s4.at(0,'racks'),DCV,'rack'],[s4.at(0,'cooling'),DCV,'cdu'],[s4.at(0,'receiver')-.4,'switch','transceiver'],[s4.at(0,'network'),DCV,'switch'],[s4.at(0,'hardware'),DCV,'rack']],t),
+ shots:[look(0,NET,1.2),{t:s4.at(0,'see'),target:OV,zoom:OVZ+3,dist:60},look(s4.at(0,'center'),DCV),look(s4.at(0,'heat'),DCV,1.05),look(s4.at(0,'receiver')-.8,'switch'),look(s4.at(0,'switches'),DCV),look(s4.duration,DCV,1.05)],
+ world:t=>cue([[0,NET,'isp'],[s4.at(0,'then'),undefined,DCV,true],[s4.at(0,'data'),DCV,DCV],[s4.at(0,'racks'),DCV,'rack'],[s4.at(0,'receiver')-1.2,'switch','transceiver'],[s4.at(0,'network'),DCV,'switch'],[s4.at(0,'hardware'),DCV,'rack']],t),
  packets:[{path:TO_DC,from:0,to:s4.at(0,'see')-.5,color:LIGHT,trail:true,size:.12},{path:DC_IN,from:s4.at(0,'direct'),to:s4.at(0,'model')+.3}].concat([0,.45,.9].map(d=>({path:TO_DC.slice(1),from:s4.at(0,'receiver')-.4+d,to:s4.at(0,'receiver')+.9+d,color:LIGHT,trail:true,size:.18}) as Packet),[{path:DC_IN.slice(0,2),from:s4.at(0,'turns'),to:s4.at(0,'signals')}]),
  objects:t=><><ContextPhoto t={t} from={s4.at(0,'switches')+.3} to={s4.duration} anchor="switch" shot={look(0,DCV)} src="racks" region={[.08,.18,.85,.15]}/></>};
 
@@ -134,8 +134,12 @@ const scene12:SceneDef={id:'s12',n:12,title:'Closing',extra:3,
 
 const ordered:SceneDef[]=[scene1,scene2,scene3,scene4,scene5,scene6,scene7,scene8,scene9,scene10,scene11,scene12];
 // Smooth hand-offs: every scene opens on the exact camera the previous one ended on, then glides to its own first shot.
-export const sceneDefs:SceneDef[]=ordered.map((d,i)=>{if(!i)return {...d,shots:holdForExplanation(d.shots)};const p=ordered[i-1];const last=sample(p.shots,T[p.id].duration+(p.extra??0));
+const starts=ordered.map((_,i)=>ordered.slice(0,i).reduce((a,d)=>a+T[d.id].frames+Math.ceil((d.extra??0)*FPS),0)/FPS),endOf=(d:SceneDef)=>d.world?.(T[d.id].duration+(d.extra??0));
+const defs:SceneDef[]=ordered.map((d,i)=>{if(!i)return {...d,shots:holdForExplanation(d.shots)};const p=ordered[i-1];const last=sample(p.shots,T[p.id].duration+(p.extra??0));
  const [first,...rest]=d.shots;const same=first.zoom===last.zoom&&first.target.every((x,j)=>x===last.target[j]);
  const t1=same?first.t:Math.max(first.t,1.6),pv=p.world?.(T[p.id].duration+(p.extra??0))?.view;return {...d,settled:same&&!!pv&&pv===d.world?.(0)?.view,shots:holdForExplanation([{...last,t:0},...(t1?[{...first,t:t1}]:[]),...rest.map((r,j)=>({...r,t:Math.max(r.t,t1+.8*(j+1))}))])}});
+// Ripple phase runs on film time (s01 starts it at the router cue); a part still narrated across a cut keeps its lift and labels.
+export const sceneDefs:SceneDef[]=defs.map((d,i)=>{const nx=defs[i+1],keep=(a:SceneDef,b?:SceneDef)=>!!b?.settled&&endOf(a)?.selected===b.world?.(0)?.selected;
+ return {...d,wifi:s1.at(1,'router')-starts[i],carryIn:i>0&&keep(defs[i-1],d),carryOut:keep(d,nx)}});
 export const frames=(d:SceneDef)=>Math.ceil((T[d.id].duration+(d.extra??0))*FPS);
 export {n,title};

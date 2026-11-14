@@ -114,7 +114,7 @@ function Captions({items,t}:{items:Caption[];t:number}){const live=items.filter(
 // ---- a scene: world state + camera + packets + overlays + narration, all functions of scene time ----
 /** view: the system whose parts are labelled (like clicking it in the playground); selected: the part being talked about. */
 export type WorldState={hideCellLink?:boolean;view?:ComponentId;stations?:boolean;selected?:ComponentId;exploded?:number;wifiFrom?:number;screen?:Chat};
-export type SceneDef={settled?:boolean;extra?:number;id:string;n:number;title:string;shots:Shot[];world?:(t:number)=>WorldState;packets?:Packet[];captions?:Caption[];overlay?:(t:number)=>ReactNode;objects?:(t:number)=>ReactNode;sfx?:{src:string;from:number;duration?:number;volume?:number}[]};
+export type SceneDef={settled?:boolean;carryIn?:boolean;carryOut?:boolean;wifi?:number;extra?:number;id:string;n:number;title:string;shots:Shot[];world?:(t:number)=>WorldState;packets?:Packet[];captions?:Caption[];overlay?:(t:number)=>ReactNode;objects?:(t:number)=>ReactNode;sfx?:{src:string;from:number;duration?:number;volume?:number}[]};
 const noop=()=>{};
 // Teleprompter: no narration audio, the script as large subtitles with the due word highlighted (for recording a human voice-over).
 export const Prompter=createContext(false);
@@ -129,15 +129,15 @@ function PrompterText({tl,t}:{tl:ReturnType<typeof timeline>;t:number}){
 }
 export function FilmScene({def}:{def:SceneDef}){
  const prompter=useContext(Prompter);const frame=useCurrentFrame();const {fps,width,height}=useVideoConfig();const t=frame/fps;const tl=timeline(def.id);
- const state=(at:number)=>({selected:'laptop' as ComponentId,exploded:0,wifiFrom:0,...(def.n>1?{screen:{t:at,sent:true,thinking:true}}:{}),...def.world?.(at)});const w=state(t);
+ const state=(at:number)=>({selected:'laptop' as ComponentId,exploded:0,...(def.n>1?{screen:{t:at,sent:true,thinking:true}}:{}),...def.world?.(at)});const w=state(t);
  // The talked-about part eases up to 1 over .45 s after it is first selected.
- let since=0;while(since<.45&&state(t-since-1/fps).selected===w.selected&&t-since>0)since+=1/fps;
- const end=tl.duration+(def.extra??0),outro=interpolate(t,[end-.4,end-.05],[1,0],{extrapolateLeft:'clamp',extrapolateRight:'clamp'}),labels=labelVisibility(t,def.shots,at=>state(at).view,def.settled);
+ let since=0;while(since<.45&&(t-since>0?state(t-since-1/fps).selected===w.selected:def.carryIn))since+=1/fps;
+ const end=tl.duration+(def.extra??0),outro=def.carryOut?1:interpolate(t,[end-.4,end-.05],[1,0],{extrapolateLeft:'clamp',extrapolateRight:'clamp'}),labels=labelVisibility(t,def.shots,at=>state(at).view,def.settled);
  const emph=(id:ComponentId)=>w.view&&id===w.selected&&focus[w.view].parts.includes(id)?ease(Math.min(since/.45,1))*outro:0;
  return <AbsoluteFill style={{background:'radial-gradient(120% 90% at 50% 0%,#fcf8f1 0%,#f3eadc 60%,#eadfcd 100%)'}}>
   <ThreeCanvas width={width} height={height} orthographic flat shadows="soft" camera={{position:[24,25,32],zoom:29,near:.1,far:250}} gl={{antialias:true,alpha:true}}>
    <FilmClock.Provider value={t}><FilmEmphasis.Provider value={emph}>
-    <World environment={byId[w.selected].environment} selected={w.selected} view={w.view} partLabels={false} select={noop} exploded={w.exploded} running={false} step={-1} reset={0} layer="all" overview={!w.view&&!!w.stations} wifiFrom={w.wifiFrom} hideCellLink={w.hideCellLink} screen={w.screen?<ChatScreen state={w.screen}/>:undefined}/>
+    <World environment={byId[w.selected].environment} selected={w.selected} view={w.view} partLabels={false} select={noop} exploded={w.exploded} running={false} step={-1} reset={0} layer="all" overview={!w.view&&!!w.stations} wifiFrom={w.wifiFrom??def.wifi} hideCellLink={w.hideCellLink} screen={w.screen?<ChatScreen state={w.screen}/>:undefined}/>
     {def.objects?.(t)}
     {def.packets?.map((pk,i)=><PacketView key={i} pk={pk} t={t}/>)}
     <FilmCamera shots={def.shots} t={t}/>
