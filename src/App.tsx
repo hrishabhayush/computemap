@@ -51,6 +51,6 @@ const [route,setRoute]=useState(parse);
 useEffect(()=>{const f=()=>setRoute(parse());addEventListener('hashchange',f);return()=>removeEventListener('hashchange',f)},[]);
 const [,page,arg,part]=route.split('/');const post=page==='map'?posts[0]:page==='p'&&posts.find(p=>p.slug===arg);const want=page==='map'?arg:part;
 useEffect(()=>{if(!isPart(want))scrollTo(0,0)},[page,arg]);
-return <div className="site"><header className="masthead"><a className="pub" href="#/"><span className="pub-name">{site.name}</span></a><nav><a href="#/" className="on">Home</a></nav>{site.substack&&<a className="subscribe" href={site.substack}>Subscribe</a>}</header>
+return <div className="site"><header className="masthead"><a className="pub" href="#/"><img className="pub-logo" src="media/logo.svg" alt=""/><span className="pub-name">{site.name}</span></a><nav><a href="#/" className="on">Home</a></nav>{site.substack&&<a className="subscribe" href={site.substack}>Subscribe</a>}</header>
 {post?<PostPage p={post} want={isPart(want)?want:undefined}/>:<Home/>}
 <footer className="foot">{site.name} · {site.tagline}</footer></div>}
