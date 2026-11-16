@@ -35,7 +35,7 @@ MapEmbed,
 C:({id,children})=>{const {slug}=useContext(Deep);return <a href={'#/p/'+slug+'/'+id}>{children??byId[id].name}</a>}};
 
 const names=(p:Post)=>(p.authors??site.authors).join(' and ');
-const Byline=({p}:{p:Post})=><div className="byline"><span className="avatars">{(p.authors??site.authors).map(a=><span key={a} className="avatar">{a.split(' ').map(w=>w[0]).join('')}</span>)}</span><div><div className="author">{names(p)}</div><div className="meta">{fmt(p.date)}</div></div></div>;
+const Byline=({p}:{p:Post})=><div className="byline"><span className="avatars">{(p.authors??site.authors).map(a=>site.photos[a]?<img key={a} className="avatar" src={site.photos[a]} alt={a}/>:<span key={a} className="avatar">{a.split(' ').map(w=>w[0]).join('')}</span>)}</span><div><div className="author">{names(p)}</div><div className="meta">{fmt(p.date)}</div></div></div>;
 
 function PostPage({p,want}:{p:Post;want?:ComponentId}){const [done,setDone]=useState(false);
 return <article className="post"><h1>{p.title}</h1><p className="subtitle">{p.subtitle}</p><div className="post-head"><Byline p={p}/><button className="ghost" onClick={()=>navigator.clipboard?.writeText(location.href).then(()=>{setDone(true);setTimeout(()=>setDone(false),1500)})}><Link2 size={14}/>{done?'Copied':'Share'}</button></div><div className="prose"><Deep.Provider value={{slug:p.slug,want}}>{p.body(kit)}</Deep.Provider></div></article>}
