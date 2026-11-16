@@ -107,3 +107,6 @@ form{background:#fff;border:1px solid #e3dfd5;box-shadow:var(--lift);border-radi
 .read{margin-top:4px;font-size:15px;font-weight:500;display:inline-flex;align-items:center;gap:8px}.feature:hover .read{text-decoration:underline}
 .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 32px;max-width:1200px;width:100%;margin:0 auto;padding:16px 24px;text-align:left;font-size:14px;color:#555;border:0}
 .site>.foot{max-width:none;border-top:1px solid #e5e5e5;padding:16px max(24px,calc(50% - 576px))}.foot b{font:600 17px Newsreader,Georgia,serif;color:#1a1a1a}.foot a{color:#444;text-decoration:none}
+.masthead,.site>.foot{padding-left:max(24px,calc(50% - 600px));padding-right:max(24px,calc(50% - 600px))}.masthead{height:64px}
+.pub-name{white-space:nowrap}
+@media(max-width:600px){.pub-name{font-size:18px}.masthead{gap:14px}.subscribe{padding:8px 14px}.hero-sub br{display:none}}

@@ -42,7 +42,7 @@ return <article className="post"><h1>{p.title}</h1><p className="subtitle">{p.su
 
 // Landing (design: claude.ai/artifact/QQ6FQQwcWvDKbD8viyg8EG). The signup form shows once `site.substack` is set.
 function Home(){const [first,...rest]=posts;
-return <main className="landing"><section className="hero"><h1>{site.name}</h1><p className="hero-sub">A new initiative to understand the Economics driving<br/>Artificial Intelligence (AI)</p>
+return <main className="landing"><section className="hero"><h1>{site.name}</h1><p className="hero-sub">A new initiative to understand the Economics driving{' '}<br/>Artificial Intelligence (AI)</p>
 {site.substack&&<form className="signup" action={site.substack+'/subscribe'} method="get" target="_blank"><input type="email" name="email" required aria-label="Email address for new essays" placeholder="name@gmail.com" autoComplete="email"/><button>Subscribe</button></form>}</section>
 <section className="feature-wrap"><div className="kicker"><h2>Featured essay</h2><span/></div>
 <a className="feature" href={'#/p/'+first.slug}><img src={first.cover} alt="Isometric illustration of a prompt's path from a laptop through Wi-Fi, fiber-optic cable and a data center to GPUs"/><div><h3>{first.title}</h3><p className="dek">{first.subtitle}</p><p className="meta">{fmt(first.date)} · {names(first)}{first.minutes?` · ${first.minutes} min read`:''}</p><span className="read">Read the essay <ArrowRight size={16}/></span></div></a>
