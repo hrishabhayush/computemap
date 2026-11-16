@@ -112,3 +112,5 @@ form{background:#fff;border:1px solid #e3dfd5;box-shadow:var(--lift);border-radi
 @media(max-width:600px){.pub-name{font-size:18px}.masthead{gap:14px}.subscribe{padding:8px 14px}.hero-sub br{display:none}}
 .avatar{object-fit:cover}
 .signup:focus-within{box-shadow:none;border:0}
+.post-signup{margin:48px 0 0;padding:32px 24px;border:1px solid #e5e5e5;border-radius:12px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px;font-family:Inter,system-ui,sans-serif}
+.post-signup h2{margin:0;font:500 28px/1.15 Newsreader,Georgia,serif;letter-spacing:-.015em}.post-signup p{margin:0;font-size:15px;color:#555}
