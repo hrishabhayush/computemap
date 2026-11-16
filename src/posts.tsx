@@ -1,9 +1,9 @@
 import type {ReactNode} from 'react';
 import type {ComponentId} from './graph';
 // The publication. Set `substack` to your Substack URL to show the Subscribe button.
-export const site={name:'Project AI Econ',tagline:'The physical world behind a prompt',authors:['Hrishabh Ayush','Rohit Lamba'],substack:''};
+export const site={name:'Project AI Econ',tagline:'A new initiative to understand the Economics driving Artificial Intelligence (AI)',authors:['Rohit Lamba','Hrishabh Ayush'],substack:''};
 // One entry per post, newest first. `body` is JSX so posts can drop in <Video/>, <MapEmbed id/> and <C id/> links.
-export type Post={slug:string;title:string;subtitle:string;date:string;cover:string;authors?:string[];body:(k:Kit)=>ReactNode};
+export type Post={slug:string;title:string;subtitle:string;date:string;cover:string;minutes?:number;authors?:string[];body:(k:Kit)=>ReactNode};
 export type Kit={Video:()=>ReactNode;MapEmbed:(p:{id?:ComponentId})=>ReactNode;C:(p:{id:ComponentId;children?:ReactNode})=>ReactNode};
 // Each section: a heading, its paragraphs, and a live map of that system's parts. Text is the revised post script, not the film narration.
 const sections:{title:string;text:string[];map?:ComponentId}[]=[
@@ -43,7 +43,7 @@ const sources:[string,string,string][]=[
 ['2025 announcement: ','IEA, Data centre electricity use surged in 2025','https://www.iea.org/news/data-centre-electricity-use-surged-in-2025-even-with-tightening-bottlenecks-driving-a-scramble-for-solutions'],
 ];
 export const posts:Post[]=[
-{slug:'how-a-prompt-travels',title:'How a prompt travels through the AI physical stack',subtitle:'The round trip behind every AI answer.',date:'2026-11-12',cover:'media/cover.jpg',
+{slug:'how-a-prompt-travels',title:'How a prompt travels through the AI physical stack',subtitle:'The round trip behind every AI answer.',date:'2026-11-12',cover:'media/cover.jpg',minutes:4,
 body:({Video,MapEmbed})=><>
 <Video/>
 <p className="video-caption">Every answer you get from an AI model is the end of a physical journey: radio, light, silicon, electricity and water, and then light and radio again. The film above follows one prompt through all of it. Below, each step of the journey has its own interactive map. Click into one to orbit and zoom, and click a label to open that part.</p>

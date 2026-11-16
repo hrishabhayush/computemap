@@ -1,6 +1,6 @@
 import {Component,createContext,useContext,useEffect,useRef,useState} from 'react';
 import type {ReactNode} from 'react';
-import {ArrowLeft,Expand,Link2,RotateCcw} from 'lucide-react';
+import {ArrowLeft,ArrowRight,Expand,Link2,RotateCcw} from 'lucide-react';
 import Scene,{FilmEmphasis,LabelRoot,PartHover} from './Scene';
 import {byId,type ComponentId} from './graph';
 import {focus,inBranch} from './exploration';
@@ -40,9 +40,13 @@ const Byline=({p}:{p:Post})=><div className="byline"><span className="avatars">{
 function PostPage({p,want}:{p:Post;want?:ComponentId}){const [done,setDone]=useState(false);
 return <article className="post"><h1>{p.title}</h1><p className="subtitle">{p.subtitle}</p><div className="post-head"><Byline p={p}/><button className="ghost" onClick={()=>navigator.clipboard?.writeText(location.href).then(()=>{setDone(true);setTimeout(()=>setDone(false),1500)})}><Link2 size={14}/>{done?'Copied':'Share'}</button></div><div className="prose"><Deep.Provider value={{slug:p.slug,want}}>{p.body(kit)}</Deep.Provider></div></article>}
 
+// Landing (design: claude.ai/artifact/QQ6FQQwcWvDKbD8viyg8EG). The signup form shows once `site.substack` is set.
 function Home(){const [first,...rest]=posts;
-return <div className="home"><a className="featured" href={'#/p/'+first.slug}><img src={first.cover} alt=""/><h2>{first.title}</h2><p>{first.subtitle}</p><div className="meta">{fmt(first.date)} · {names(first)}</div></a>
-{rest.length>0&&<><h4 className="list-head">Latest</h4>{rest.map(p=><a key={p.slug} className="row" href={'#/p/'+p.slug}><div><h3>{p.title}</h3><p>{p.subtitle}</p><div className="meta">{fmt(p.date)}</div></div><img src={p.cover} alt=""/></a>)}</>}</div>}
+return <main className="landing"><section className="hero"><h1>{site.name}</h1><p className="hero-sub">A new initiative to understand the Economics driving<br/>Artificial Intelligence (AI)</p>
+{site.substack&&<form className="signup" action={site.substack+'/subscribe'} method="get" target="_blank"><input type="email" name="email" required aria-label="Email address for new essays" placeholder="name@gmail.com" autoComplete="email"/><button>Subscribe</button></form>}</section>
+<section className="feature-wrap"><div className="kicker"><h2>Featured essay</h2><span/></div>
+<a className="feature" href={'#/p/'+first.slug}><img src={first.cover} alt="Isometric illustration of a prompt's path from a laptop through Wi-Fi, fiber-optic cable and a data center to GPUs"/><div><h3>{first.title}</h3><p className="dek">{first.subtitle}</p><p className="meta">{fmt(first.date)} · {names(first)}{first.minutes?` · ${first.minutes} min read`:''}</p><span className="read">Read the essay <ArrowRight size={16}/></span></div></a>
+{rest.length>0&&<><h4 className="list-head">Latest</h4>{rest.map(p=><a key={p.slug} className="row" href={'#/p/'+p.slug}><div><h3>{p.title}</h3><p>{p.subtitle}</p><div className="meta">{fmt(p.date)}</div></div><img src={p.cover} alt=""/></a>)}</>}</section></main>}
 
 // Hash routes (GitHub Pages has no SPA fallback): #/ · #/p/<slug> · #/p/<slug>/<component>. Old #/map/<component> links open the first post.
 const parse=()=>location.hash.slice(1)||'/';
@@ -53,4 +57,4 @@ const [,page,arg,part]=route.split('/');const post=page==='map'?posts[0]:page===
 useEffect(()=>{if(!isPart(want))scrollTo(0,0)},[page,arg]);
 return <div className="site"><header className="masthead"><a className="pub" href="#/"><img className="pub-logo" src="media/logo.svg" alt=""/><span className="pub-name">{site.name}</span></a><nav><a href="#/" className="on">Home</a></nav>{site.substack&&<a className="subscribe" href={site.substack}>Subscribe</a>}</header>
 {post?<PostPage p={post} want={isPart(want)?want:undefined}/>:<Home/>}
-<footer className="foot">{site.name} · {site.tagline}</footer></div>}
+<footer className="foot"><span><b>{site.name}</b> · © 2026 {site.authors.join(' and ')}</span>{site.substack&&<a href={site.substack}>Subscribe</a>}</footer></div>}

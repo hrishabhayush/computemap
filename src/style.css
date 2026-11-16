@@ -85,3 +85,25 @@ form{background:#fff;border:1px solid #e3dfd5;box-shadow:var(--lift);border-radi
 .prose .video-caption{font:400 15px/1.55 -apple-system,BlinkMacSystemFont,'Segoe UI',Inter,sans-serif;color:var(--soft);margin:-14px 0 30px}
 .prose .sources{font:400 15px/1.55 -apple-system,BlinkMacSystemFont,'Segoe UI',Inter,sans-serif;color:#444;padding-left:22px;list-style:decimal}.prose .sources li{margin-bottom:8px}
 .pub-logo{width:28px;height:28px;display:block}
+/* Landing v3 (Claude Design canvas): serif brand, black pill, one-screen home. */
+.site{display:flex;flex-direction:column;--accent-ink:#111}
+.pub-name{font:600 22px/1 Newsreader,Georgia,serif;letter-spacing:-.015em}
+.masthead nav{margin-left:auto}.masthead nav a.on{color:#1a1a1a;border-color:#1a1a1a}
+.subscribe{margin-left:0;background:var(--accent-ink);border-radius:999px;font-weight:500;padding:10px 18px}
+.landing{flex:1 0 auto;display:flex;flex-direction:column;justify-content:center;font-family:Inter,system-ui,sans-serif;color:#1a1a1a}
+.hero{max-width:760px;margin:0 auto;padding:32px 24px 28px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px}
+.hero h1{margin:0;font:500 clamp(38px,4.4vw,52px)/1 Newsreader,Georgia,serif;letter-spacing:-.02em}
+.hero-sub{margin:0;font:clamp(17px,1.6vw,19px)/1.4 Newsreader,Georgia,serif;color:#333;max-width:620px}
+.signup{margin-top:4px;width:100%;max-width:440px;display:flex;flex-wrap:wrap;gap:8px;padding:0;border:0;box-shadow:none;background:none}
+.signup input{flex:1 1 240px;height:44px;padding:0 14px;font:inherit;font-size:15px;border:1px solid #c8c8c8;border-radius:6px;background:#fff;color:#1a1a1a}
+.signup button{height:44px;padding:0 20px;font-size:15px;font-weight:500;color:#fff;background:var(--accent-ink);border:0;border-radius:6px}
+.feature-wrap{width:100%;max-width:1200px;margin:0 auto;padding:0 24px 40px}
+.kicker{display:flex;align-items:center;gap:16px;margin-bottom:16px}.kicker h2{margin:0;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#555;font-weight:500}.kicker span{flex:1;height:1px;background:#e5e5e5}
+.feature{display:flex;flex-wrap:wrap;gap:40px;align-items:center;text-decoration:none}
+.feature img{flex:0 1 660px;min-width:0;width:100%;aspect-ratio:1364/754;object-fit:cover;border-radius:10px;border:1px solid #e5e5e5}
+.feature>div{flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:12px}
+.feature h3{margin:0;font:500 clamp(28px,3vw,40px)/1.12 Newsreader,Georgia,serif;letter-spacing:-.015em}
+.feature .dek{margin:0;font:21px/1.4 Newsreader,Georgia,serif;color:#333}.feature .meta{margin:0;font-size:14px;color:#555}
+.read{margin-top:4px;font-size:15px;font-weight:500;display:inline-flex;align-items:center;gap:8px}.feature:hover .read{text-decoration:underline}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 32px;max-width:1200px;width:100%;margin:0 auto;padding:16px 24px;text-align:left;font-size:14px;color:#555;border:0}
+.site>.foot{max-width:none;border-top:1px solid #e5e5e5;padding:16px max(24px,calc(50% - 576px))}.foot b{font:600 17px Newsreader,Georgia,serif;color:#1a1a1a}.foot a{color:#444;text-decoration:none}
