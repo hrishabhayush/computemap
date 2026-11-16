@@ -9,7 +9,7 @@ class SceneBoundary extends Component<{children:ReactNode},{failed:boolean}>{sta
 const isPart=(s?:string):s is ComponentId=>!!s&&s in focus;
 const fmt=(d:string)=>new Date(d+'T00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
 const trail=(id:ComponentId):ComponentId[]=>focus[id].parent?[...trail(focus[id].parent!),id]:[id];
-// Which post is open and which component its link asked for (#/p/<slug>/<component>).
+// Which post is open and which component its link asked for (/p/<slug>/<component>).
 const Deep=createContext<{slug:string;want?:ComponentId}>({slug:''});
 
 // One system's map inside a post. Clicks stay inside that system; orbit/zoom only after a click so the page still scrolls.
@@ -32,7 +32,7 @@ return <figure ref={box} className="post-map" data-root={root}><div className="m
 const kit:Kit={
 Video:()=><figure className="video"><video controls playsInline preload="metadata" poster="media/intro-poster.jpg" src="media/intro.mp4"/></figure>,
 MapEmbed,
-C:({id,children})=>{const {slug}=useContext(Deep);return <a href={'#/p/'+slug+'/'+id}>{children??byId[id].name}</a>}};
+C:({id,children})=>{const {slug}=useContext(Deep);return <a href={'/p/'+slug+'/'+id}>{children??byId[id].name}</a>}};
 
 const names=(p:Post)=>(p.authors??site.authors).join(' and ');
 const Byline=({p}:{p:Post})=><div className="byline"><span className="avatars">{(p.authors??site.authors).map(a=>site.photos[a]?<img key={a} className="avatar" src={site.photos[a]} alt={a}/>:<span key={a} className="avatar">{a.split(' ').map(w=>w[0]).join('')}</span>)}</span><div><div className="author">{names(p)}</div><div className="meta">{fmt(p.date)}</div></div></div>;
@@ -48,16 +48,21 @@ function Home(){const [first,...rest]=posts;
 return <main className="landing"><section className="hero"><h1>{site.name}</h1><p className="hero-sub">A new initiative to understand the Economics driving{' '}<br/>Artificial Intelligence (AI)</p>
 {site.substack&&<form className="signup" action={site.substack+'/subscribe'} method="get" target="_blank" onSubmit={popup}><input type="email" name="email" required aria-label="Email address for new essays" placeholder="name@gmail.com" autoComplete="email"/><button>Subscribe</button></form>}</section>
 <section className="feature-wrap"><div className="kicker"><h2>Featured essay</h2><span/></div>
-<a className="feature" href={'#/p/'+first.slug}><img src={first.cover} alt="Isometric illustration of a prompt's path from a laptop through Wi-Fi, fiber-optic cable and a data center to GPUs"/><div><h3>{first.title}</h3><p className="dek">{first.subtitle}</p><p className="meta">{fmt(first.date)} · {names(first)}{first.minutes?` · ${first.minutes} min read`:''}</p><span className="read">Read the essay <ArrowRight size={16}/></span></div></a>
-{rest.length>0&&<><h4 className="list-head">Latest</h4>{rest.map(p=><a key={p.slug} className="row" href={'#/p/'+p.slug}><div><h3>{p.title}</h3><p>{p.subtitle}</p><div className="meta">{fmt(p.date)}</div></div><img src={p.cover} alt=""/></a>)}</>}</section></main>}
+<a className="feature" href={'/p/'+first.slug}><img src={first.cover} alt="Isometric illustration of a prompt's path from a laptop through Wi-Fi, fiber-optic cable and a data center to GPUs"/><div><h3>{first.title}</h3><p className="dek">{first.subtitle}</p><p className="meta">{fmt(first.date)} · {names(first)}{first.minutes?` · ${first.minutes} min read`:''}</p><span className="read">Read the essay <ArrowRight size={16}/></span></div></a>
+{rest.length>0&&<><h4 className="list-head">Latest</h4>{rest.map(p=><a key={p.slug} className="row" href={'/p/'+p.slug}><div><h3>{p.title}</h3><p>{p.subtitle}</p><div className="meta">{fmt(p.date)}</div></div><img src={p.cover} alt=""/></a>)}</>}</section></main>}
 
-// Hash routes (GitHub Pages has no SPA fallback): #/ · #/p/<slug> · #/p/<slug>/<component>. Old #/map/<component> links open the first post.
-const parse=()=>location.hash.slice(1)||'/';
+// Path routes: / · /p/<slug> · /p/<slug>/<component>. GitHub Pages serves 404.html (a copy of index.html) for those paths.
+// Old #/… links are rewritten to the path once; old #/map/<component> links open the first post.
+if(location.hash.startsWith('#/'))history.replaceState(null,'',location.hash.slice(1));
+const parse=()=>location.pathname;
 export default function App(){
 const [route,setRoute]=useState(parse);
-useEffect(()=>{const f=()=>setRoute(parse());addEventListener('hashchange',f);return()=>removeEventListener('hashchange',f)},[]);
+useEffect(()=>{const f=()=>setRoute(parse());
+// Same-site links change the route without reloading the page.
+const click=(e:MouseEvent)=>{const a=(e.target as Element).closest?.('a');const h=a?.getAttribute('href');if(!h?.startsWith('/')||e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;e.preventDefault();if(h!==location.pathname)history.pushState(null,'',h);f()};
+addEventListener('popstate',f);addEventListener('click',click);return()=>{removeEventListener('popstate',f);removeEventListener('click',click)}},[]);
 const [,page,arg,part]=route.split('/');const post=page==='map'?posts[0]:page==='p'&&posts.find(p=>p.slug===arg);const want=page==='map'?arg:part;
 useEffect(()=>{if(!isPart(want))scrollTo(0,0)},[page,arg]);
-return <div className="site"><header className="masthead"><a className="pub" href="#/"><img className="pub-logo" src="media/logo.svg" alt=""/><span className="pub-name">{site.name}</span></a><nav><a href="#/" className="on">Home</a></nav>{site.substack&&<a className="subscribe" href={site.substack}>Subscribe</a>}</header>
+return <div className="site"><header className="masthead"><a className="pub" href="/"><img className="pub-logo" src="media/logo.svg" alt=""/><span className="pub-name">{site.name}</span></a><nav><a href="/" className="on">Home</a></nav>{site.substack&&<a className="subscribe" href={site.substack}>Subscribe</a>}</header>
 {post?<PostPage p={post} want={isPart(want)?want:undefined}/>:<Home/>}
 <footer className="foot"><span><b>{site.name}</b> · © 2026 {site.authors.join(' and ')}</span>{site.substack&&<a href={site.substack}>Subscribe</a>}</footer></div>}
