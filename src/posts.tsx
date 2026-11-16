@@ -42,7 +42,7 @@ const sources:[string,string,string][]=[
 ['2025 announcement: ','IEA, Data centre electricity use surged in 2025','https://www.iea.org/news/data-centre-electricity-use-surged-in-2025-even-with-tightening-bottlenecks-driving-a-scramble-for-solutions'],
 ];
 export const posts:Post[]=[
-{slug:'how-a-prompt-travels',title:'How a prompt travels through the AI physical stack',subtitle:'The round trip behind every AI answer.',date:'2026-11-12',cover:'media/cover.jpg',minutes:4,
+{slug:'how-a-prompt-travels',title:'How a prompt travels through the AI physical stack',subtitle:'The round trip behind every AI answer.',date:'2026-11-15',cover:'media/cover.jpg',minutes:4,
 body:({Video,MapEmbed})=><>
 <Video/>
 <p className="video-caption">Every prompt you enter goes on a journey, a round trip, across the physical world of AI, through radio, light, silicon, electricity, water and then light and radio back again. This short video essay follows one such prompt through this world, and the text below covers each step on the map.</p>
