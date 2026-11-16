@@ -40,10 +40,13 @@ const Byline=({p}:{p:Post})=><div className="byline"><span className="avatars">{
 function PostPage({p,want}:{p:Post;want?:ComponentId}){const [done,setDone]=useState(false);
 return <article className="post"><h1>{p.title}</h1><p className="subtitle">{p.subtitle}</p><div className="post-head"><Byline p={p}/><button className="ghost" onClick={()=>navigator.clipboard?.writeText(location.href).then(()=>{setDone(true);setTimeout(()=>setDone(false),1500)})}><Link2 size={14}/>{done?'Copied':'Share'}</button></div><div className="prose"><Deep.Provider value={{slug:p.slug,want}}>{p.body(kit)}</Deep.Provider></div></article>}
 
+// Substack confirms sign-ups on its own page (its API refuses other sites), so open that page in a small window; the form's new-tab submit is the fallback if popups are blocked.
+const popup=(e:React.FormEvent<HTMLFormElement>)=>{const email=new FormData(e.currentTarget).get('email') as string;
+if(window.open(site.substack+'/subscribe?email='+encodeURIComponent(email),'substack','popup,width=520,height=680'))e.preventDefault();};
 // Landing (design: claude.ai/artifact/QQ6FQQwcWvDKbD8viyg8EG). The signup form shows once `site.substack` is set.
 function Home(){const [first,...rest]=posts;
 return <main className="landing"><section className="hero"><h1>{site.name}</h1><p className="hero-sub">A new initiative to understand the Economics driving{' '}<br/>Artificial Intelligence (AI)</p>
-{site.substack&&<form className="signup" action={site.substack+'/subscribe'} method="get" target="_blank"><input type="email" name="email" required aria-label="Email address for new essays" placeholder="name@gmail.com" autoComplete="email"/><button>Subscribe</button></form>}</section>
+{site.substack&&<form className="signup" action={site.substack+'/subscribe'} method="get" target="_blank" onSubmit={popup}><input type="email" name="email" required aria-label="Email address for new essays" placeholder="name@gmail.com" autoComplete="email"/><button>Subscribe</button></form>}</section>
 <section className="feature-wrap"><div className="kicker"><h2>Featured essay</h2><span/></div>
 <a className="feature" href={'#/p/'+first.slug}><img src={first.cover} alt="Isometric illustration of a prompt's path from a laptop through Wi-Fi, fiber-optic cable and a data center to GPUs"/><div><h3>{first.title}</h3><p className="dek">{first.subtitle}</p><p className="meta">{fmt(first.date)} · {names(first)}{first.minutes?` · ${first.minutes} min read`:''}</p><span className="read">Read the essay <ArrowRight size={16}/></span></div></a>
 {rest.length>0&&<><h4 className="list-head">Latest</h4>{rest.map(p=><a key={p.slug} className="row" href={'#/p/'+p.slug}><div><h3>{p.title}</h3><p>{p.subtitle}</p><div className="meta">{fmt(p.date)}</div></div><img src={p.cover} alt=""/></a>)}</>}</section></main>}

@@ -111,3 +111,4 @@ form{background:#fff;border:1px solid #e3dfd5;box-shadow:var(--lift);border-radi
 .pub-name{white-space:nowrap}
 @media(max-width:600px){.pub-name{font-size:18px}.masthead{gap:14px}.subscribe{padding:8px 14px}.hero-sub br{display:none}}
 .avatar{object-fit:cover}
+.signup:focus-within{box-shadow:none;border:0}
