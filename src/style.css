@@ -93,7 +93,7 @@ form{background:#fff;border:1px solid #e3dfd5;box-shadow:var(--lift);border-radi
 .landing{flex:1 0 auto;display:flex;flex-direction:column;justify-content:center;font-family:Inter,system-ui,sans-serif;color:#1a1a1a}
 .hero{max-width:760px;margin:0 auto;padding:32px 24px 28px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px}
 .hero h1{margin:0;font:500 clamp(38px,4.4vw,52px)/1 Newsreader,Georgia,serif;letter-spacing:-.02em}
-.hero-sub{margin:0;font:clamp(17px,1.6vw,19px)/1.4 Newsreader,Georgia,serif;color:#333;max-width:620px}
+.hero-sub{margin:0;font:clamp(17px,1.6vw,19px)/1.4 Newsreader,Georgia,serif;color:#333;max-width:720px}
 .signup{margin-top:4px;width:100%;max-width:440px;display:flex;flex-wrap:wrap;gap:8px;padding:0;border:0;box-shadow:none;background:none}
 .signup input{flex:1 1 240px;height:44px;padding:0 14px;font:inherit;font-size:15px;border:1px solid #c8c8c8;border-radius:6px;background:#fff;color:#1a1a1a}
 .signup button{height:44px;padding:0 20px;font-size:15px;font-weight:500;color:#fff;background:var(--accent-ink);border:0;border-radius:6px}
@@ -109,7 +109,7 @@ form{background:#fff;border:1px solid #e3dfd5;box-shadow:var(--lift);border-radi
 .site>.foot{max-width:none;border-top:1px solid #e5e5e5;padding:16px max(24px,calc(50% - 576px))}.foot b{font:600 17px Newsreader,Georgia,serif;color:#1a1a1a}.foot a{color:#444;text-decoration:none}
 .masthead,.site>.foot{padding-left:max(24px,calc(50% - 600px));padding-right:max(24px,calc(50% - 600px))}.masthead{height:64px}
 .pub-name{white-space:nowrap}
-@media(max-width:600px){.pub-name{font-size:18px}.masthead{gap:14px}.subscribe{padding:8px 14px}.hero-sub br{display:none}}
+@media(max-width:600px){.pub-name{font-size:18px}.masthead{gap:14px}.subscribe{padding:8px 14px}}
 .avatar{object-fit:cover}
 .signup:focus-within{box-shadow:none;border:0}
 .post-signup{margin:48px 0 0;padding:32px 24px;border:1px solid #e5e5e5;border-radius:12px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px;font-family:Inter,system-ui,sans-serif}

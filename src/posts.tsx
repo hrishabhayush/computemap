@@ -1,7 +1,7 @@
 import type {ReactNode} from 'react';
 import type {ComponentId} from './graph';
 // The publication. Set `substack` to your Substack URL to show the Subscribe button.
-export const site={name:'Project AI Econ',tagline:'A new initiative to understand the Economics driving Artificial Intelligence (AI)',authors:['Rohit Lamba','Hrishabh Ayush'],substack:'https://projectaiecon.substack.com',
+export const site={name:'Project AI Econ',tagline:'A new initiative to understand the Economics driving Artificial Intelligence',authors:['Hrishabh Ayush','Rohit Lamba'],substack:'https://projectaiecon.substack.com',
 // Same profile photos as their Substack accounts.
 photos:{'Rohit Lamba':'media/authors/rohit-lamba.jpg','Hrishabh Ayush':'media/authors/hrishabh-ayush.jpg'} as Record<string,string>};
 // One entry per post, newest first. `body` is JSX so posts can drop in <Video/>, <MapEmbed id/> and <C id/> links.

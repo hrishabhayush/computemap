@@ -48,7 +48,7 @@ function SubscribeDialog(){return site.substack?<dialog id="subscribe" className
 <iframe src={site.substack+'/embed'} title="Subscribe to Project AI Econ" loading="lazy"/></dialog>:null}
 // Landing (design: claude.ai/artifact/QQ6FQQwcWvDKbD8viyg8EG). Subscribe shows once `site.substack` is set.
 function Home(){const [first,...rest]=posts;
-return <main className="landing"><section className="hero"><h1>{site.name}</h1><p className="hero-sub">A new initiative to understand the Economics driving{' '}<br/>Artificial Intelligence (AI)</p>
+return <main className="landing"><section className="hero"><h1>{site.name}</h1><p className="hero-sub">A new initiative to understand the Economics driving Artificial Intelligence</p>
 <Sub className="cta"/></section>
 <section className="feature-wrap"><div className="kicker"><h2>Featured essay</h2><span/></div>
 <a className="feature" href={'/p/'+first.slug}><img src={first.cover} alt="Isometric illustration of a prompt's path from a laptop through Wi-Fi, fiber-optic cable and a data center to GPUs"/><div><h3>{first.title}</h3><p className="dek">{first.subtitle}</p><p className="meta">{fmt(first.date)} · {names(first)}{first.minutes?` · ${first.minutes} min read`:''}</p><span className="read">Read the essay <ArrowRight size={16}/></span></div></a>
