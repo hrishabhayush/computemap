@@ -85,3 +85,38 @@ Not changed:
 
 Round-1 render: `problem/problem.mp4` re-rendered 07:56–08:09 UTC from the fixed code (last code edit 07:38), 3111 frames, no audio. deliver.py / film_gate on it with the bed slice: green (fast-motion share 0.233, longest blank 0 s, longest still 4.5 s, 4.34 events per 10 s, longest gap 5.25 s). qa.py was not re-run for this round. `sheet.jpg` and `keys/sheet.jpg` regenerated. `sfx.json` unchanged (no cue moved by more than a few frames; the shot-20 whoosh already sits on the new cut at 76.0).
 Left: during the shot-21 camera move (about 136.6–138.3 film) the "HOW MUCH IS PROVED?" label slides out through the left edge; it is fully out when the camera rests.
+
+## Revision 2 (user feedback: zoom out, less text, no AI-looking overlays, more drawings)
+
+The beats table and "Choices" above describe the earlier cut where they differ; this section is the current state.
+
+Cut (written text):
+- Typed cards: the question card (shot 05), the translation card (14a), "A proof has to cover every one." (20), "examples don't count." card (19), "in a day and a half" (24b).
+- Labels: "UP TO 10:", "UP TO 100:", "RIEMANN'S OWN DRAFT", "ONE ZERO · ONE WAVE", "THE RIEMANN HYPOTHESIS" plaque, "HOW MUCH IS PROVED?", "1974", "THIS AUGUST · AN AI MODEL", and the ruler's printed legend.
+- Hand notes: "never evenly", "together", "infinitely many".
+- Kept: chapter card; BERNHARD RIEMANN (one label, on his portrait); hand-cut 4, 25, 1859, $1,000,000, 2000, 12,000,000,000,000, 1/3, 42% (with the small "ABOUT"), 67%, THE WHOLE THING; "never exactly" (two-word caption on the curve drawing); "unproved" (one red-pen word on a slip beside the Clay title); "?" and "proved" as one-mark captions on drawings.
+
+Cut (document text):
+- Clay: the two paragraph close-ups are gone. One wide frame: grey header clipping, the Millennium title strip, one prize clipping seen whole with one highlighter mark, numerals.
+- Platt–Trudgian: the full page of paragraphs is gone; only the theorem clipping, whole, with one highlight, lying on graph paper.
+- PRZZ: the full first page is gone; title strip plus the κ clipping with one highlight. Levinson: smaller, one highlight (date circle removed).
+- The Werke clipping copies used as dressing in the timeline are gone; the Alpöge note is back to its short crop.
+
+Zoom:
+- Shot 08 ("never exactly") now frames about two thirds of the graph instead of a 44-unit crop; shot 15 (highlighter along the curve) frames a 56-unit window instead of 28.
+- Shot 10 shows Riemann's draft as a page (about 75 % of frame width, portrait and name in the opening frame) and tilts down it; the red circle finds the line.
+- Shot 14a: clipping at 70 % of frame width. Shot 18a (zeros table): body text about 30 px instead of 53 px. Timeline frames are 2300–2400 wide instead of 1900–2100. The only punches left are on hand-cut numerals/curve match (shots 11, 24b).
+
+Drawn instead:
+- Shot 05: a red-pen arrow sweeps along the strip from 1 ("how many primes up to a given number") and a "?" is written in the margin; the cut "4" then lands beside it, "25" below.
+- Shot 19: on graph paper, seven ink circles ("examples") each get a red tick, three dots follow, and one red stroke goes through the "…" on "don't"; underline on "count". The big X over the printout is gone.
+- Shot 20: a red arrow runs up beside the string and off the desk edge, an ∞ is drawn on "many", and a long red brace is drawn down the side of the pins on "a proof that covers every one".
+- Shots 21–25: the progress bar is now a hand-drawn ink frame on a wide strip of graph paper, filled with red pen hatching at 12 fps (six small steps on "chipped away … more and more", then 1/3, 41.7 %, 67 %, full). It is the top third of every timeline frame; documents are small beneath it, tied to their mark by a string.
+- No green anywhere; ticks on the zeros table are red pen on the real first 100 zeros.
+
+Not done / left:
+- Shot 24a rests for about 1.5 s on a frame that is roughly 45 % bare desk (bar, "42%", the Anthropic page) before "67%" lands in the gap.
+- Shot 09 has two written elements at once (name label and cut "1859").
+- qa.py not re-run; film_gate result is in the line below.
+
+Revision-2 render: `problem/problem.mp4`, 13:24–13:41 UTC, 3111 frames, no audio. deliver.py / film_gate with the bed slice: green (fast-motion share 0.185, longest blank 0 s, longest still 4.58 s, 3.76 events per 10 s, longest gap 6.5 s). `sheet.jpg`, `keys/sheet.jpg`, `sfx.json` (card-typing and X-slash cues removed, six quiet pen cues added) and `镜头表.md` (lint: one yellow, the Clay numerals shot) updated. Also left: shot 17 holds for about 2 s with its lower half bare before the numerals land.

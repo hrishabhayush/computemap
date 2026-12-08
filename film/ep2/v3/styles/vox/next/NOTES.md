@@ -67,3 +67,30 @@ Protected: 360–361 (four scorekeeper cards + YOURS?) is unchanged apart from t
 - Shot 6: the blank card is visible for ~3 s before its line is typed.
 - Shot 14: the backing documents under the cards are small; the three field labels sit at the very top of the frame before the punch.
 - `style-frames/next-build-yours.jpg` was followed for shot 14; the other style frames were not compared in detail.
+
+## Revision 2 (user feedback: zoom out, less text, no green/"AI-looking" overlays, more drawings)
+
+This section describes the current film; the Beats table and Choices above describe revision 1 and are superseded where they differ. The revision-1 scene file is kept as `next/_rev1-next.js.bak`.
+
+| Time (chunk s) | Shot | Now |
+|---|---|---|
+| 0–14.35 | s8a, one shot | One sheet of graph paper, about 75 % of the frame, real prints tucked at its edges. Chapter card "What's next" (0–3.1). The pen draws a red arrow captioned "fast"; then three line sketches on their words: ∑ "math", </> "code", a 3×3 grid with an X and an O "games". At 8.5 the camera eases in slightly; red circle round the code sketch on "Code is next", a red zigzag on "tell", two quick opposite arrows on "instantly". |
+| 14.35–20.1 | s8b | The three real prints (new crops, finer halftone) with an hourglass sketched on a blank card, caption "slow"; one red loop round the prints on "people". No labels. |
+| 20.1–25.2 | skill | One torn sheet: a drawn "?" captioned "finding", a red arrow on "shifts", a drawn ruler with ticks captioned "checking", underlined on "them". |
+| 25.2–38.85 | s9a, one shot | The AI Index takeaway seen whole (65 % of frame width), source tag on its corner. Red bracket beside the headline on "best"; highlighter on the headline over "win gold at the Math Olympiad"; hand-cut GOLD beside the page. The pen draws an analog clock (face, 12 ticks, two hands) on a taped sheet below the page over "read an analog clock"; highlighter on "the top model reads analog clocks / correctly just 50.1% of the time."; hand-cut HALF with the chapter's only document punch-in. The clock sheet also covers the takeaway's "12% to ~66%". |
+| 38.85–46.6 | s9b, one shot | The real Lean statement seen whole (about 70 % of frame width). Red underline under "We hereby certify that both the" on "the one place"; red circle on "are correct." on "right". No tick, no cut words. |
+| 46.6–56.75 | s10a + scorekeeper | Tao print with 2050; pull out along the string to the note; 36 DAYS. Then, staying wide: underline on Alpöge's sentence on "the math", string to the Lean statement, red circle round it on "scorekeeper". One easy move toward the right half at 54.1. Only label: "Terence Tao". |
+| 56.75–61.25 | s10b | Lean statement (red circle on "are correct.") beside the three field prints; under the prints a paper strip where the pen draws three empty frames on "every / other / field"; hand-cut, highlighted YOURS? with a punch-in on "yours". |
+| 61.25–66.97 | end card | Unchanged (cut letters + logo chip), without the green stamp and Go board in the dressing. |
+
+**Cut:** the test printout, the Go board, every green mark (ticks, CHECKED stamps, "Lean ✓"), the scorekeeper cards with "?", the struck index cards, the cut-word thesis line, the moving tag, the masking slip, and 17 of 19 black labels (two remain: "Stanford AI Index 2026" on the takeaway, "Terence Tao" on the print).
+
+**Drawn (pen on paper, 12 fps, seeded wobble):** fast arrow, ∑, </>, 3×3 grid, circle + zigzag + double arrow on code, hourglass, "?" → ruler, bracket, analog clock, three empty frames. Hand-written captions: fast, math, code, games, slow, finding, checking.
+
+**Zoom:** no line-level close-ups remain. Camera zoom is 0.83–1.28 throughout (was up to 2.5); documents stay whole in frame.
+
+**Written elements on screen:** hand-cut GOLD, HALF, 2050, 36 DAYS, YOURS?, PROJECT AI ECON; the chapter card; two labels; the seven one-word captions. The s8a sheet shows up to four captions at once (they name the sketches), which is over the "one written element at a time" target.
+
+**Gates:** 2009 frames; film_gate result in `next/deliver/`. `qa.py` was not re-run for revision 2; `next/qa/` is from revision 1.
+
+**Weak spots (rev 2):** 25.2–38.85 and 38.85–46.6 are long single framings (13.6 s and 7.8 s) carried by pen events only; the circle on "are correct." is small at this zoom; the three empty frames in s10b are plain rectangles on a strip; the lilac AI Index page still peeks in at the right of s9a; `镜头表.md` still describes the Stage A shot list.

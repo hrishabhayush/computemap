@@ -88,3 +88,36 @@ Fixed:
 Not changed: 263.7–265 (100,000 YEARS), 288.6–291.5 (empty taped frame) and the 297–300 ending are as before, apart from the earlier start of the red line.
 Not fixed: shot 8 leaves the bottom ~15 % of the frame as desk; shot 18 has a bare band along the top; the new shots 17–18 were not run through qa.py (only the gate).
 - Second pass (09:00 UTC): the long labels got a longer lead so they are complete on their word ("THE MISTAKES THAT MATTER", "A HUGE NUMBER OF TRIES", "SELF-DRIVING CARS", "IN THE REAL WORLD", "ECONOMIC POLICY?"), without starting before their shot's cut. The chunk was rendered again after 09:12 UTC (to `_new.mp4`, checked, then moved over `realworld.mp4`).
+
+## Revision 2 (2026-12-08, the user's feedback: zoom out, less text, no green or "AI-looking" overlays, more drawings)
+
+The beat table and choices above describe the earlier cut; this section is the current one. `镜头表.md` and `keys/` are rewritten for it. Same 22 cut points, 2333 frames.
+
+**Cut**
+- All labels that repeated the narration: BRUTE FORCE, ONE SCORE, A WHOLE ATTEMPT, A HUGE NUMBER OF TRIES, IT EATS COMPUTE, IN MATH, IN THE REAL WORLD, EVERY TRY COSTS SOMETHING (as a label), ROBOTS, BY ONE ESTIMATE, JUST TO MAKE TRAINING DATA, SELF-DRIVING CARS, THE MISTAKES THAT MATTER, ECONOMIC POLICY?, DID IT WORK?, THE JUDGE'S SCORE, ACTUALLY BETTER?.
+- All kraft tags, the "try 0001" feed with green ticks, the "Lean checks every try" card, the typed MODEL / JUDGE cards, the red margin note on the Grok page, the numbered mile strips, the calendar pad with month pages. No green anywhere in the chapter.
+- Documents: the NPR transcript clippings, the Dawn body sentence, the eWeek body and dek, the Science Robotics passage, the Grok title-only close-up and the second Goldberg clipping are gone or tucked under as objects. One clipping per source is read: Karpathy's quote, the Grok paragraph, Goldberg's answer, the eWeek headline, Waymo's "271.3M" line, RAND's "rare events" passage.
+- Written elements left: the chapter card, "ANDREJ KARPATHY", three small source tags (xAI, Goldberg, eWeek.com), hand-cut "NEARLY FREE", "EVERY TRY COSTS" and "100,000 YEARS", and one- or two-word pen captions on drawings (practice / building, text / robots, training data, model / judge, judge's score / actually better?).
+
+**Drawn (pen on paper, stroke by stroke at 12 fps, on the words)**
+- Shot 3: one long wandering ink path, a single red dot at its end ("one score"), circled, then a bracket under the whole path. Shot 4: sixteen more path slips land as the camera pulls out over the strips.
+- Shot 6: a straw in two red strokes on a slip beside Karpathy's quote.
+- Shots 7–8: two rows of small squares ("eats compute"), then a red bar and an ink bar of the same height ("at the same scale").
+- Shot 9: fourteen quick little paths fill a sheet ("tries are nearly free").
+- Shots 12–14: a tall hatched ink bar ("text") and a sliver of a red bar ("robots"), circled.
+- Shots 15–16: a camera sketched in ink, a red field-of-view cone over a plate, a cup and a nut, an arrow to a stack of frames.
+- Shots 17–18: a road drawn along a long strip of paper; the camera travels its length to one red X, drawn on "rare".
+- Shot 19: a calendar grid in ink and red tally strokes for the years.
+- Shot 20: the fork with the undrawn branch, kept, without its tags.
+- Shots 21–22: two circles joined by arrows, then the two freehand curves parting, with the gap circled.
+
+**Zoom**
+- Every shot rests at zoom 1.0–1.22 (before: up to 3.4 on the strips and about 3 on the Goldberg line). The only punch is 1.0 → 1.2 for the hand-cut "100,000 YEARS". Clippings stay whole in frame; the line is found by the highlighter.
+
+**Not done / weak spots**
+- No pen-scratch sounds: `assets/sfx/` has none, so `sfx.json` now carries only paper and placement cues (20, down from 28).
+- Shot 2 opens on a nearly bare desk for about half a second before the strips fill it.
+- Shot 20 opens with bare desk on the right until the empty taped place appears on "never".
+- Shots 7–8 still hold a full page of body text (the Grok clipping, about 64 % of the frame width).
+- The robot / injection / Fed prints are still the same three photos (no new photos could be fetched); shot 11 and shot 19 use different crops with a finer halftone.
+- qa.py was not re-run on this cut; the gate (deliver.py) was.

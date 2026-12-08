@@ -2,31 +2,37 @@
  {
   "t": 224.618,
   "file": "page-scuffle.mp3",
-  "gain": 0.22,
+  "gain": 0.2,
   "len": 1.2
  },
  {
-  "t": 229.468,
-  "file": "ui-click-soft-1.mp3",
-  "gain": 0.14,
-  "len": 0.4
+  "t": 227.968,
+  "file": "page-turn-soft.mp3",
+  "gain": 0.18,
+  "len": 0.9
  },
  {
   "t": 231.268,
   "file": "whoosh-low-air.mp3",
-  "gain": 0.14,
+  "gain": 0.13,
   "len": 1.5
+ },
+ {
+  "t": 231.668,
+  "file": "page-scuffle.mp3",
+  "gain": 0.16,
+  "len": 1.6
  },
  {
   "t": 233.868,
   "file": "page-turn-soft.mp3",
-  "gain": 0.2,
+  "gain": 0.18,
   "len": 0.9
  },
  {
   "t": 237.668,
   "file": "page-turn-quick.mp3",
-  "gain": 0.18,
+  "gain": 0.16,
   "len": 0.7
  },
  {
@@ -36,40 +42,22 @@
   "len": 0.9
  },
  {
-  "t": 243.868,
+  "t": 249.368,
   "file": "page-turn-quick.mp3",
   "gain": 0.16,
   "len": 0.7
  },
  {
-  "t": 249.368,
-  "file": "page-scuffle.mp3",
-  "gain": 0.16,
-  "len": 1.2
- },
- {
   "t": 251.368,
   "file": "impact-soft-heavy-1.mp3",
-  "gain": 0.16,
-  "len": 0.6
- },
- {
-  "t": 252.418,
-  "file": "whoosh-low-air.mp3",
-  "gain": 0.13,
-  "len": 1.4
- },
- {
-  "t": 253.938,
-  "file": "impact-soft-heavy-2.mp3",
   "gain": 0.15,
   "len": 0.5
  },
  {
-  "t": 254.368,
-  "file": "impact-soft-heavy-1.mp3",
-  "gain": 0.15,
-  "len": 0.5
+  "t": 252.368,
+  "file": "page-turn-soft.mp3",
+  "gain": 0.18,
+  "len": 0.9
  },
  {
   "t": 254.778,
@@ -92,7 +80,7 @@
  {
   "t": 263.568,
   "file": "impact-wood-heavy-1.mp3",
-  "gain": 0.2,
+  "gain": 0.18,
   "len": 0.7
  },
  {
@@ -102,28 +90,16 @@
   "len": 0.7
  },
  {
-  "t": 271.368,
+  "t": 275.968,
   "file": "page-turn-soft.mp3",
   "gain": 0.16,
   "len": 0.9
  },
  {
-  "t": 275.968,
-  "file": "page-turn-quick.mp3",
-  "gain": 0.16,
-  "len": 0.7
- },
- {
-  "t": 279.988,
+  "t": 280.018,
   "file": "swoosh-fast-light.mp3",
   "gain": 0.12,
-  "len": 2.0
- },
- {
-  "t": 282.068,
-  "file": "impact-soft-heavy-1.mp3",
-  "gain": 0.15,
-  "len": 0.5
+  "len": 1.6
  },
  {
   "t": 283.668,
@@ -132,39 +108,15 @@
   "len": 0.9
  },
  {
-  "t": 285.318,
-  "file": "page-scuffle.mp3",
-  "gain": 0.18,
-  "len": 2.0
- },
- {
   "t": 287.968,
   "file": "page-turn-quick.mp3",
   "gain": 0.16,
   "len": 0.7
  },
  {
-  "t": 290.518,
-  "file": "impact-soft-heavy-1.mp3",
-  "gain": 0.15,
-  "len": 0.5
- },
- {
   "t": 292.368,
   "file": "page-turn-soft.mp3",
   "gain": 0.18,
   "len": 0.9
- },
- {
-  "t": 292.928,
-  "file": "typing-mechanical-keyboard.mp3",
-  "gain": 0.12,
-  "len": 2.4
- },
- {
-  "t": 295.768,
-  "file": "page-turn-quick.mp3",
-  "gain": 0.16,
-  "len": 0.7
  }
 ]

@@ -24,6 +24,7 @@ const stroke = (c, pts, t, at, dur, o = {}) => { const q = q01(t, at, dur); if (
 const slash = (c, x0, y0, x1, y1, t, at, dur = 0.3, o = {}) => stroke(c, [[x0, y0], [lerp(x0, x1, .5) + 3, lerp(y0, y1, .5) - 4], [x1, y1]], t, at, dur, { col: C.redHi, lw: 6, ...o });
 const penTick = (c, x, y, s, t, at) => stroke(c, [[x - s * .5, y], [x - s * .15, y + s * .4], [x + s * .55, y - s * .5]], t, at, 0.17, { col: C.redHi, lw: 3.4 });
 const handNote = (c, text, x, y, size, o = {}) => { if (o.t != null && !on(o.t, o.at)) return; c.save(); c.translate(x, y); c.rotate(o.r || 0); c.font = VX.font('hand', size); c.fillStyle = o.col || C.redHi; c.textBaseline = 'alphabetic'; c.fillText(text, 0, 0); c.restore(); };
+const arrow = (c, x0, y0, x1, y1, t, at, dur = 0.5, o = {}) => { stroke(c, [[x0, y0], [lerp(x0, x1, .5) + (o.bow || 4), lerp(y0, y1, .5) + (o.bow || 4)], [x1, y1]], t, at, dur, { col: C.redHi, lw: o.lw || 6 }); const a = Math.atan2(y1 - y0, x1 - x0), h = o.head || 34; stroke(c, [[x1 - h * Math.cos(a - .45), y1 - h * Math.sin(a - .45)], [x1, y1], [x1 - h * Math.cos(a + .45), y1 - h * Math.sin(a + .45)]], t, at + dur, 0.17, { col: C.redHi, lw: o.lw || 6 }); };
 const arcPts = (x0, x1, y, hgt) => { const o = []; for (let i = 0; i <= 14; i++) { const a = Math.PI * i / 14; o.push([lerp(x0, x1, (1 - Math.cos(a)) / 2), y - Math.sin(a) * hgt]); } return o; };
 
 // own parallax: a raised piece shifts against the desk by its distance from the camera centre (VX.layer shifts by the camera's absolute position)
@@ -46,7 +47,7 @@ const pieces = () => { if (P) return P; P = {};
   P.back = VX.sheet({ key: 'back', x: 1190, y: 915, w: 2480, h: 1340, r: 0.003, tint: '#D9CFBC', tape: [[60, 10, -0.6, 120], [2420, 12, 0.6, 120]] });
   P.title = VX.doc({ key: 'title', src: F + 's3c-riemann1859-werke-p136-title.jpg', crop: [120, 600, 1320, 420], x: 1480, y: 150, w: 1050, r: 0.02, torn: true, res: 2 });
   P.qcard = VX.card({ key: 'qcard', x: 560, y: 170, w: 880, h: 210, r: -0.025 });
-  P.n4 = VX.cutNumerals({ key: 'n4', text: '4', x: 2090, y: 500, size: 210, r: 0.05, seed: 9 });
+  P.n4 = VX.cutNumerals({ key: 'n4', text: '4', x: 2200, y: 470, size: 210, r: 0.05, seed: 9 });
   P.n25 = VX.cutNumerals({ key: 'n25', text: '25', x: 2120, y: 900, size: 270, r: -0.04, seed: 12, style: 'mix' });
   // --- shot 3: seven and its slips
   P.n7 = VX.cutNumerals({ key: 'n7', text: '7', x: 470, y: -900, size: 470, r: -0.05, seed: 5, style: 'black' });
@@ -88,31 +89,28 @@ const pieces = () => { if (P) return P; P = {};
   P.pcard = VX.card({ key: 'pcard', x: 8950, y: 430, w: 900, h: 230, r: -0.02 });
   // --- zone E: Clay, the printout, Platt–Trudgian
   const grey = (() => { const im = VX.img(F + 's3e-clay-rh-page.png'), cv = PAINT.canvas(1500, 580), g = cv.getContext('2d'); g.filter = 'grayscale(1) contrast(1.15) brightness(1.25)'; g.drawImage(im, 540, 840, 1500, 580, 0, 0, 1500, 580); return cv; })();
-  P.slipU = VX.sheet({ key: 'slipU', x: 1125, y: 2990, w: 470, h: 200, r: 0.04, torn: 2.5, tape: [[60, 6, -0.3, 90]] });
-  P.clayRH = VX.doc({ key: 'clayRHg', src: grey, _x: F + 's3e-clay-rh-page.png', crop: [0, 0, 1500, 580], x: 540, y: 3100, w: 1300, r: -0.02, res: 3, torn: true });
-  P.clayA = VX.doc({ key: 'clayA', src: F + 's3e-clay-millennium-page.png', crop: [560, 1960, 1480, 240], x: 2230, y: 2890, w: 1500, r: 0.012, res: 3, torn: true });
-  P.clayB = VX.doc({ key: 'clayB', src: F + 's3e-clay-millennium-page.png', crop: [560, 3880, 1480, 290], x: 2260, y: 3190, w: 1500, r: -0.01, res: 3, torn: true });
-  P.nM = VX.cutNumerals({ key: 'nM', text: '$1,000,000', x: 2250, y: 3470, size: 210, r: -0.02, seed: 14, style: 'mix' });
+  P.slipU = VX.sheet({ key: 'slipU', x: 1125, y: 2925, w: 470, h: 200, r: 0.04, torn: 2.5, tape: [[60, 6, -0.3, 90]] });
+  P.clayRH = VX.doc({ key: 'clayRHg', src: grey, crop: [0, 0, 1500, 580], x: 540, y: 3040, w: 1300, r: -0.02, res: 3, torn: true });
+  P.clayB = VX.doc({ key: 'clayB', src: F + 's3e-clay-millennium-page.png', crop: [560, 3880, 1480, 290], x: 1600, y: 3310, w: 1150, r: 0.012, res: 3, torn: true });
+  P.clayPg = VX.doc({ key: 'clayPg', src: F + 's3e-clay-millennium-page.png', crop: [500, 700, 1900, 280], x: 1620, y: 3080, w: 1150, r: -0.03, res: 2, torn: true });
+  P.nM = VX.cutNumerals({ key: 'nM', text: '$1,000,000', x: 760, y: 3620, size: 210, r: -0.02, seed: 14, style: 'mix' });
+  P.n2000 = VX.cutNumerals({ key: 'n2000', text: '2000', x: 1840, y: 3600, size: 160, r: 0.04, seed: 16 });
   P.feed = VX.feed({ key: 'feed', x: 4150, y: 2620, w: 640, r: 0.035, rowH: 34 });
-  P.ptPage = VX.doc({ key: 'ptpage', src: F + 's3e-platt-trudgian-p2-theorem.png', crop: [120, 100, 1760, 2400], x: 5520, y: 3560, w: 1900, r: 0.02, res: 2 });
-  P.pt = VX.doc({ key: 'ptthm', src: F + 's3e-platt-trudgian-p2-theorem.png', crop: [215, 770, 1120, 130], x: 5450, y: 2990, w: 1760, r: -0.012, res: 3, torn: true });
-  P.xcard = VX.card({ key: 'xcard', x: 5430, y: 3790, w: 1560, h: 290, r: -0.03 });
-  P.n12 = VX.cutNumerals({ key: 'n12', text: '12,000,000,000,000', x: 5440, y: 3420, size: 165, r: 0.012, seed: 33, style: 'mix' });
-  // --- zone F: the timeline
-  P.bar = VX.sheet({ key: 'bar', x: 4050, y: 4010, w: 7500, h: 260, res: 1, tint: '#E4DCCF', paint: (g, w, h) => { g.fillStyle = 'rgba(29,26,22,.85)'; for (let i = 0; i <= 100; i++) { const x = 20 + i * (w - 40) / 100 - 1, l = i % 10 ? (i % 5 ? 16 : 24) : 40; g.fillRect(x, 0, 2, l); g.fillRect(x, h - l, 2, l); }
-    g.font = VX.font('cap', 30); g.letterSpacing = '4px'; g.textBaseline = 'middle'; for (let x = 60; x < w - 500; x += 1490) g.fillText('ZEROS PROVED TO BE ON THE LINE', x, h - 64); } });
-  P.lev = VX.doc({ key: 'lev', src: F + 's4a-levinson1974-pmc-scan-crop.png', crop: [70, 130, 1340, 540], x: 2950, y: 4360, w: 1240, r: -0.02, res: 3, tape: [[620, 6, 0.05, 110]] });
-  P.przzPage = VX.doc({ key: 'przzpage', src: F + 's4a-przz-p1.png', crop: [200, 250, 1600, 1150], x: 4180, y: 4900, w: 1500, r: 0.02, res: 2 });
-  P.przz1 = VX.doc({ key: 'przz1', src: F + 's4a-przz-p1.png', crop: [300, 300, 1400, 170], x: 4050, y: 4215, w: 1150, r: 0.02, res: 3, torn: true });
-  P.przz9 = VX.doc({ key: 'przz9', src: F + 's4a-przz-p9-kappa.png', crop: [200, 1200, 1600, 240], x: 4050, y: 4480, w: 1300, r: -0.015, res: 3, torn: true });
-  P.anth = VX.doc({ key: 'anth', src: 'anthropic67.jpg', crop: [0, 300, 1520, 1100], x: 6050, y: 4500, w: 1100, r: 0.02, res: 2, tape: [[550, 6, -0.04, 110]] });
-  P.cal = VX.sheet({ key: 'cal', x: 6690, y: 4430, w: 460, h: 540, r: -0.035, tape: [[230, 4, 0.03, 100]], paint: (g, w, h) => { g.fillStyle = C.redFill; g.fillRect(0, 0, w, 130); g.fillStyle = '#EEEDED'; g.font = VX.font('label', 56); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('NOVEMBER', w / 2, 70); g.fillStyle = C.ink; g.font = VX.font('num', 330); g.fillText('20', w / 2, 345); } });
-  P.remark = VX.doc({ key: 'remark', src: 'alpoge-remark.pdf.png', crop: [250, 60, 890, 640], x: 7520, y: 4580, w: 1250, r: 0.014, res: 3, torn: true });
-  P.n13 = VX.cutNumerals({ key: 'n13', text: '1/3', x: 3180, y: 4600, size: 200, r: -0.04, seed: 41 });
-  P.n42 = VX.cutNumerals({ key: 'n42', text: '42%', x: 4430, y: 4665, size: 210, r: 0.03, seed: 43, style: 'mix' });
-  P.n67 = VX.cutNumerals({ key: 'n67', text: '67%', x: 5380, y: 4500, size: 330, r: -0.03, seed: 47, style: 'black' });
-  P.dcard = VX.card({ key: 'dcard', x: 6180, y: 4640, w: 640, h: 150, r: 0.03 });
-  P.nW = VX.cutNumerals({ key: 'nW', text: 'THE WHOLE THING', x: 7380, y: 4640, size: 170, r: -0.015, seed: 53, style: 'mix' });
+  P.gpE = VX.graph({ key: 'gpE', x: 5230, y: 3330, w: 1900, h: 1060, r: -0.008 });
+  P.pt = VX.doc({ key: 'ptthm', src: F + 's3e-platt-trudgian-p2-theorem.png', crop: [215, 770, 1120, 130], x: 5200, y: 2990, w: 1300, r: -0.012, res: 3, torn: true });
+  P.n12 = VX.cutNumerals({ key: 'n12', text: '12,000,000,000,000', x: 5240, y: 3270, size: 150, r: 0.012, seed: 33, style: 'mix' });
+  // --- zone F: the timeline — a hand-shaded bar on graph paper is the hero
+  P.bar = VX.graph({ key: 'barG', x: 4050, y: 4040, w: 7700, h: 440, res: 1, r: 0.001 });
+  P.lev = VX.doc({ key: 'lev', src: F + 's4a-levinson1974-pmc-scan-crop.png', crop: [70, 130, 1340, 540], x: 2900, y: 4500, w: 900, r: -0.02, res: 3, tape: [[450, 6, 0.05, 110]] });
+  P.przz1 = VX.doc({ key: 'przz1', src: F + 's4a-przz-p1.png', crop: [300, 300, 1400, 170], x: 4080, y: 4385, w: 900, r: 0.02, res: 3, torn: true });
+  P.przz9 = VX.doc({ key: 'przz9', src: F + 's4a-przz-p9-kappa.png', crop: [200, 1200, 1600, 240], x: 4110, y: 4580, w: 1000, r: -0.015, res: 3, torn: true });
+  P.anth = VX.doc({ key: 'anth', src: 'anthropic67.jpg', crop: [0, 300, 1520, 1100], x: 6580, y: 4650, w: 900, r: 0.02, res: 2, tape: [[450, 6, -0.04, 110]] });
+  P.cal = VX.sheet({ key: 'cal', x: 7200, y: 4590, w: 420, h: 500, r: -0.035, tape: [[210, 4, 0.03, 100]], paint: (g, w, h) => { g.fillStyle = C.redFill; g.fillRect(0, 0, w, 120); g.fillStyle = '#EEEDED'; g.font = VX.font('label', 52); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('NOVEMBER', w / 2, 64); g.fillStyle = C.ink; g.font = VX.font('num', 300); g.fillText('20', w / 2, 320); } });
+  P.remark = VX.doc({ key: 'remark', src: 'alpoge-remark.pdf.png', crop: [250, 60, 890, 420], x: 7960, y: 4610, w: 1080, r: 0.014, res: 3, torn: true });
+  P.n13 = VX.cutNumerals({ key: 'n13', text: '1/3', x: 3480, y: 4570, size: 200, r: -0.04, seed: 41 });
+  P.n42 = VX.cutNumerals({ key: 'n42', text: '42%', x: 5010, y: 4540, size: 200, r: 0.03, seed: 43, style: 'mix' });
+  P.n67 = VX.cutNumerals({ key: 'n67', text: '67%', x: 5770, y: 4450, size: 300, r: -0.03, seed: 47, style: 'black' });
+  P.nW = VX.cutNumerals({ key: 'nW', text: 'THE WHOLE THING', x: 7900, y: 4740, size: 160, r: -0.015, seed: 53, style: 'mix' });
   return P; };
 
 // ------------------------------------------------------------------ zone drawers
@@ -128,13 +126,13 @@ function zoneA(c, cam, lt, o = {}) { const p = pieces();
     // "up to": red underline along the rows
     const u10 = W('s3b', 'Up', 1); p.rows[0].local(c, () => VX.underline(c, 6, CHh + 14, 10 * CW - 6, lt, u10, 0.7));
     const u100 = W('s3b', 'Up', 2) + 0.05; for (let i = 0; i < 4; i++) p.rows[i].local(c, () => VX.underline(c, i ? 6 : 10 * CW, CHh + 14, 25 * CW - 6, lt, u100 + i * 0.3, 0.3, { seed: 3 + i }));
-    if (lt > 13.9) { p.qcard.draw(c); p.qcard.local(c, () => VX.type(c, 'How many primes are there\nup to a given number?', 50, 88, { t: lt, at: W('s3b', 'how') - 0.1, size: 52, font: VX.font('serifB', 52), rate: 18 })); }
+    p.rows[0].local(c, () => { arrow(c, 8, CHh + 30, 19 * CW - 10, CHh + 32, lt, W('s3b', 'how'), 1.9, { lw: 4.5, bow: 2 }); }); handNote(c, '?', 1990, 400, 190, { t: lt, at: W('s3b', 'number') + 0.1, r: 0.06 });
     p.chips.forEach((ch, k) => { if (on(lt, tChip[PR[k]])) ch.draw(c); });
     if (o.chapter) VX.chapterCard(c, 'The problem', 130, 150, { t: lt });
   });
   if (on(lt, W('s3b', 'four'))) lift(c, cam, 3, p.n4); if (on(lt, W('s3b', 'twenty'))) lift(c, cam, 3, p.n25);
   VX.world(c, cam, () => {
-    if (on(lt, W('s3b', 'Up', 1) + 0.1)) VX.label(c, 'UP TO 10:', 1985, 345, { size: 48, r: -0.01 }); if (on(lt, u100t() + 0.1)) VX.label(c, 'UP TO 100:', 1985, 715, { size: 48, r: 0.008 }); });
+  });
 }
 const u100t = () => W('s3b', 'Up', 2) + 0.05;
 // graph state: stairs, smooth curve, tracing overlays
@@ -160,39 +158,39 @@ function zoneD(c, cam, lt, o = {}) { const p = pieces();
     zsheet(c, lt, p.ZV, { full: o.full }); if (o.feed) p.feed2.drawLen(c, 4800, feedRow(lt, -60));
     p.hunch.draw(c); p.hunch.local(c, () => { const a = p.hunch.S(1158, 658, 297, 49), b = p.hunch.S(109, 711, 854, 51); VX.hl(c, a, lt, 50.7, 51.15); VX.hl(c, b, lt, 51.2, 52.4); VX.underline(c, b.x + b.w * .72, b.y + b.h + 8, b.x + b.w, lt, 52.5, 0.5); });
     p.riem.at(7930, 3085, -0.05).draw(c);
-    if (on(lt, 50.85)) p.hcard.draw(c); p.hcard.local(c, () => VX.type(c, '“…very probable that all roots are real.”', 34, 100, { t: lt, at: 50.9, size: 38, font: VX.font('serifB', 38), rate: 30 }));
-    if (o.proof && on(lt, W('s3e', 'proof') - 0.6)) { p.pcard.draw(c); p.pcard.local(c, () => VX.type(c, 'A proof has to cover\nevery one.', 50, 96, { t: lt, at: W('s3e', 'proof') - 0.4, size: 56, font: VX.font('serifB', 56), rate: 16 })); handNote(c, 'infinitely many', 9560, 330, 120, { t: lt, at: W('s3e', 'infinitely'), r: -0.04 }); }
+    if (o.proof) { const t0 = W('s3e', 'infinitely'); arrow(c, 9640, 700, 9650, 235, lt, t0 - 0.1, 0.7, { lw: 8, head: 50 });
+      const inf = []; for (let k = 0; k <= 40; k++) { const a = k / 40 * Math.PI * 2, d = 1 + Math.sin(a) ** 2; inf.push([9850 + 92 * Math.cos(a) / d, 420 + 92 * Math.sin(a) * Math.cos(a) / d * 1.5]); } stroke(c, inf, lt, W('s3e', 'many') - 0.1, 0.6, { col: C.redHi, lw: 7 });
+      const tb = W('s3e', 'proof'), br = [[9330, 1330], [9295, 1300], [9290, 760], [9262, 720], [9290, 680], [9294, 250], [9330, 215]]; stroke(c, br, lt, tb, WE('s3e', 'one') - tb, { col: C.redHi, lw: 7 }); }
   }); }
 const feedRow = (lt, tk) => (c, i, y, rh) => { if (i < 1 || i > 100) return; c.fillStyle = C.ink; c.font = VX.font('cap', 24); c.textBaseline = 'middle'; c.textAlign = 'right'; c.fillText(String(i), 120, y + rh / 2); c.textAlign = 'left'; c.fillText('½  +  ' + M.zeros[i - 1].toFixed(6) + ' i', 160, y + rh / 2); c.fillText('ON THE LINE', 420, y + rh / 2); if (tk) penTick(c, 590, y + rh / 2, 22, lt, tk + i * 0.105); };
 function zoneE(c, cam, lt, o = {}) { const p = pieces();
-  VX.world(c, cam, () => { p.clayRH.draw(c); p.clayA.draw(c); p.clayB.draw(c);
-    p.clayA.local(c, () => { const r = p.clayA.S(1629, 2055, 247, 45); VX.circle(c, r.x + r.w * .72, r.y + r.h / 2, r.w * .34, r.h * .95, lt, W('s3e', 'two'), 0.6); });
+  VX.world(c, cam, () => { p.clayPg.draw(c); p.clayRH.draw(c); p.clayB.draw(c);
     p.clayB.local(c, () => { VX.hl(c, p.clayB.S(893, 4037, 898, 46), lt, W('s3e', 'a') - 0.1, WE('s3e', 'dollars')); });
-    p.ptPage.draw(c); p.feed.drawLen(c, 3400, feedRow(lt, 68.0)); p.pt.draw(c);
-    p.pt.local(c, () => { VX.hl(c, p.pt.S(231, 837, 717, 47), lt, W('s3e', 'twelve') - 0.1, WE('s3e', 'zeros')); const r = p.pt.S(965, 837, 330, 47); VX.underline(c, r.x, r.y + r.h + 6, r.x + r.w, lt, W('s3e', 'all'), 0.5); });
-    if (o.strike) { const a = p.feed.pt(-60, 260), b = p.feed.pt(700, 1450), a2 = p.feed.pt(700, 300), b2 = p.feed.pt(-60, 1400); slash(c, a[0], a[1], b[0], b[1], lt, W('s3e', 'But') + 0.1, 0.4, { lw: 13 }); slash(c, a2[0], a2[1], b2[0], b2[1], lt, W('s3e', 'math') , 0.4, { lw: 13 });
-      if (on(lt, W('s3e', 'math'))) p.xcard.draw(c); ['examples', 'don’t', 'count.'].forEach((w, i) => handNote(c, w, 4780 + [0, 600, 950][i], 3880 - [0, 18, 28][i], 190, { t: lt, at: [73.95, 74.42, 74.78][i], r: -0.04 })); }
+    p.gpE.draw(c); p.feed.drawLen(c, 3400, feedRow(lt, 68.0)); if (!o.no12) p.pt.draw(c);
+    if (!o.no12) p.pt.local(c, () => { VX.hl(c, p.pt.S(231, 837, 717, 47), lt, W('s3e', 'twelve') - 0.1, WE('s3e', 'zeros')); });
+    if (o.sketch) { const y = 3640, t0 = W('s3e', 'But'); c.save(); c.lineCap = 'round';
+      for (let i = 0; i < 7; i++) { const x = 4560 + i * 132; const cp = DG.ellipsePts ? null : null; stroke(c, arcPts(x - 36, x + 36, y, 36).concat(arcPts(x - 36, x + 36, y, -36).reverse()), lt, t0 + i * 0.1, 0.2, { col: C.ink, lw: 5 }); penTick(c, x + 8, y - 70, 40, lt, W('s3e', 'examples') - 0.35 + i * 0.09); }
+      [0, 1, 2].forEach(k => { if (on(lt, t0 + 0.8 + k * 0.1)) { c.fillStyle = C.ink; c.beginPath(); c.arc(5500 + k * 62, y + 4, 9, 0, 7); c.fill(); } }); c.restore();
+      slash(c, 5440, y + 80, 5700, y - 90, lt, W('s3e', 'don'), 0.3, { lw: 14 }); slash(c, 4500, y + 78, 5400, y + 74, lt, W('s3e', 'count'), 0.35, { lw: 7 }); }
   });
-  if (on(lt, W('s3e', 'million'))) lift(c, cam, 2.5, p.nM); if (!o.no12 && on(lt, W('s3e', 'trillion'))) lift(c, cam, 2.5, p.n12); }
-const BAR = (f) => 300 + 20 + f * 7460;
+  if (on(lt, W('s3e', 'million'))) lift(c, cam, 2.5, p.nM); if (on(lt, W('s3e', 'two'))) lift(c, cam, 2.5, p.n2000); if (!o.no12 && on(lt, W('s3e', 'trillion'))) lift(c, cam, 2.5, p.n12); }
+const BX0 = 320, BAR = (f) => BX0 + f * 7460, BY0 = 3950, BY1 = 4130;
 const barFrac = (lt) => { const s = (at, a, b, d = 0.7) => lerp(a, b, MO.cubicOut(q01(lt, at, d))); let f = 0; [['chipped', 0], ['away', 0], ['proving', 0], ['more', 0], ['more', 1], ['zeros', 0]].forEach(([w, n], i) => { f = s(W('s4a', w, n), f, 0.012 * (i + 1), 0.25); }); f = s(W('s4a', 'third') - 0.1, f, 1 / 3); f = s(W('s4a', 'forty') - 0.05, f, 0.417); f = s(W('s4a', 'sixty'), f, 0.67, 0.4); f = s(W('s4b', 'whole'), f, 1, 0.34); return f; };
 function zoneF(c, cam, lt, o = {}) { const p = pieces();
-  VX.world(c, cam, () => { p.ms.at(330, 4950, -0.06).draw(c); const ZHp = p.ZV.at(1700, 4570, Math.PI / 2 + 0.008), pts = zsheet(c, lt, ZHp, { full: true, top: -260 }); const h3 = p.hunch.at(1560, 4290, 0.02); h3.draw(c); h3.local(c, () => { VX.hl(c, h3.S(1158, 658, 297, 49), 99, 0, 1); VX.hl(c, h3.S(109, 711, 854, 51), 99, 0, 1); });
-    [[18, 'more', 0], [44, 'more', 1], [72, 'zeros', 0]].forEach(([k, w, n], i) => slash(c, pts[i ? [0, 18, 44][i] + 1 : 0][0] - 8, 4640 + i * 3, pts[k][0] + 8, 4642 + i * 3, lt, W('s4a', w, n), 0.4, { lw: 9 }));
-    p.bar.draw(c);
-    const f = barFrac(lt); if (f > 0) { c.save(); c.globalCompositeOperation = 'multiply'; c.fillStyle = 'rgba(182,70,72,.92)'; const R = rng(77); for (let i = 0; i < 3; i++) c.fillRect(BAR(0) - 6 + R() * 10, 3948 + i * 42, BAR(f) - BAR(0) + (i === 1 ? 0 : -4 - R() * 16), 46); c.restore(); c.fillStyle = C.redFill; c.fillRect(BAR(f) - 5, 3940, 5, 140); }
-    VX.label(c, 'How much is proved?', 410, 4688, { t: lt, at: W('s4a', 'chipped'), size: 40, r: -0.01 });
+  VX.world(c, cam, () => { p.ms.at(330, 5050, -0.06).draw(c); const ZHp = p.ZV.at(1700, 4770, Math.PI / 2 + 0.008), pts = zsheet(c, lt, ZHp, { full: true, top: -260 });
+    [[18, 'more', 0], [44, 'more', 1], [72, 'zeros', 0]].forEach(([k, w, n], i) => slash(c, pts[i ? [0, 18, 44][i] + 1 : 0][0] - 8, 4840 + i * 3, pts[k][0] + 8, 4842 + i * 3, lt, W('s4a', w, n), 0.4, { lw: 9 }));
+    p.bar.draw(c); handNote(c, 'proved', 345, 3925, 84, { t: lt, at: W('s4a', 'proving'), r: -0.03 });
+    // the bar: ink outline drawn by hand, red pen hatching for the proved share (12 fps)
+    const R = rng(91), jit = () => (R() - .5) * 5; stroke(c, [[BX0 + jit(), BY0 + jit()], [BAR(.5), BY0 - 3], [BAR(1) + jit(), BY0 + jit()], [BAR(1) + 2, BY1 + jit()], [BAR(.5), BY1 + 3], [BX0 + jit(), BY1 + jit()], [BX0 - 2, BY0 - 6]], lt, 80.7, 1.3, { col: C.ink, lw: 6 });
+    const f = barFrac(lt); if (f > 0) { const xe = BAR(f); c.save(); c.beginPath(); c.rect(BX0 + 4, BY0 + 4, xe - BX0 - 4, BY1 - BY0 - 8); c.clip(); c.strokeStyle = C.redHi; c.lineCap = 'round'; c.lineWidth = 5; c.globalAlpha = 0.92; const H = rng(5); c.beginPath(); for (let x = BX0 - 180; x < xe + 10; x += 19) { const j = (H() - .5) * 7; c.moveTo(x + j, BY1 + 6); c.lineTo(x + 176 + j, BY0 - 6); } c.stroke(); c.restore(); c.fillStyle = C.redHi; c.fillRect(xe - 4, BY0 - 14, 6, BY1 - BY0 + 28); }
     const card = (pc, at, pen) => { const s = lt < at + 0.62 ? VX.slide(lt, at) : {}; if (!s) return; pc.draw(c, s); if (lt >= at + 0.62 && pen) pc.local(c, pen); };
-    card(p.lev, W('s4a', 'In') - 0.3, () => { VX.hl(c, p.lev.S(122, 295, 1065, 38), lt, W('s4a', 'third') - 0.3, WE('s4a', 'third') + 0.2); const r = p.lev.S(310, 169, 194, 49); VX.circle(c, r.x + r.w * .6, r.y + r.h * .75, r.w * .55, r.h * .5, lt, W('s4a', 'nineteen') + 0.2, 0.6); });
-    if (on(lt, W('s4a', 'nineteen'))) VX.label(c, '1974', 2330, 4150, { size: 54, r: -0.02 });
-    card(p.przzPage, W('s4a', 'Nearly') - 0.25, null); card(p.przz1, W('s4a', 'Nearly') - 0.1, null); card(p.przz9, W('s4a', 'Nearly') + 0.15, () => { VX.hl(c, p.przz9.S(1574, 1234, 195, 41), lt, W('s4a', 'about'), W('s4a', 'forty') + 0.3); const r = p.przz9.S(231, 1335, 1537, 41); VX.underline(c, r.x + r.w * .12, r.y + r.h + 4, r.x + r.w * .62, lt, W('s4a', 'percent'), 0.6); });
+    card(p.lev, W('s4a', 'In') - 0.3, () => { VX.hl(c, p.lev.S(122, 295, 1065, 38), lt, W('s4a', 'third') - 0.3, WE('s4a', 'third') + 0.2); });
+    card(p.przz1, W('s4a', 'Nearly') - 0.1, null); card(p.przz9, W('s4a', 'Nearly') + 0.15, () => { VX.hl(c, p.przz9.S(1574, 1234, 195, 41), lt, W('s4a', 'about'), W('s4a', 'forty') + 0.3); });
     card(p.anth, 93.32, () => { VX.hl(c, p.anth.S(64, 376, 812, 60), lt, W('s4a', 'AI') - 0.27, W('s4a', 'model')); VX.hl(c, p.anth.S(64, 442, 704, 60), lt, W('s4a', 'model'), WE('s4a', 'model') + 0.2); });
-    if (on(lt, 93.95)) VX.label(c, 'This August · an AI model', 5530, 4100, { size: 40, r: 0.012 });
     card(p.remark, W('s4b', 'And') - 0.3, () => { VX.hl(c, p.remark.S(728, 218, 357, 30), lt, W('s4b', 'the'), W('s4b', 'thing')); VX.hl(c, p.remark.S(304, 246, 130, 30), lt, W('s4b', 'thing'), WE('s4b', 'thing')); }); card(p.cal, W('s4b', 'And') - 0.15, null);
-    if (on(lt, W('s4a', 'day'))) { p.dcard.draw(c); p.dcard.local(c, () => VX.type(c, 'in a day and a half', 40, 92, { t: lt, at: W('s4a', 'day'), size: 54, font: VX.font('serifB', 54), rate: 22 })); }
-    [[1 / 3, W('s4a', 'third'), p.lev.pt(430, 44)], [0.417, W('s4a', 'forty'), p.przz1.pt(160, 40)], [0.67, W('s4a', 'sixty'), p.anth.pt(90, 60)], [1, W('s4b', 'whole'), p.remark.pt(1000, 50)]].forEach(([fr, at, a]) => { if (on(lt, at + 0.3)) VX.string(c, [BAR(fr) - 3, 4078], a, lt, at + 0.3, 0.4, { sag: 0.02 }); });
+    [[1 / 3, W('s4a', 'third'), p.lev.pt(330, 30)], [0.417, W('s4a', 'forty'), p.przz1.pt(120, 30)], [0.67, W('s4a', 'sixty'), p.anth.pt(120, 40)], [1, W('s4b', 'whole'), p.remark.pt(900, 40)]].forEach(([fr, at, a]) => { if (on(lt, at + 0.3)) VX.string(c, [BAR(fr) - 2, BY1 + 16], a, lt, at + 0.3, 0.4, { sag: 0.02 }); });
   });
-  if (on(lt, W('s4a', 'third'))) lift(c, cam, 2.5, p.n13); if (on(lt, W('s4a', 'forty'))) lift(c, cam, 2.5, p.n42, () => { p.n42.draw(c); VX.label(c, 'about', p.n42.x - 430, p.n42.y - 10, { size: 36, r: -0.03 }); }); if (on(lt, W('s4a', 'sixty'))) lift(c, cam, 2.5, p.n67); if (on(lt, W('s4b', 'whole'))) lift(c, cam, 2.5, p.nW); }
+  if (on(lt, W('s4a', 'third'))) lift(c, cam, 2.5, p.n13); if (on(lt, W('s4a', 'forty'))) lift(c, cam, 2.5, p.n42, () => { p.n42.draw(c); VX.label(c, 'about', p.n42.x - 250, p.n42.y - 168, { size: 36, r: -0.03 }); }); if (on(lt, W('s4a', 'sixty'))) lift(c, cam, 2.5, p.n67); if (on(lt, W('s4b', 'whole'))) lift(c, cam, 2.5, p.nW); }
 
 // ------------------------------------------------------------------ shots
 const WIDE_A = [-60, 40, 2560, 1440];
@@ -201,52 +199,51 @@ function sh02(c, s, lt) { const p = pieces(), cam = VX.camera([20, 230, 700, 300
 function sh03(c, s, lt) { const p = pieces(), cam = VX.camera([190, -1240, 1900, 700], [])(lt); VX.desk(c, cam);
   VX.world(c, cam, () => { const r0 = p.rows[0].at(1000, -1215, -0.02); r0.draw(c); [2, 3, 5, 7, 11].forEach((n, k) => { r0.local(c, () => { c.fillStyle = '#121211'; c.fillRect((n - 1) * CW + 5, 6, CW - 10, CHh - 12); }); if (n !== 7) { const q = r0.pt((n - 1) * CW + CW / 2 - 4, CHh / 2 - 14); p.chips[k].at(q[0], q[1]).draw(c); } }); p.rows[1].at(1200, -565, 0.012).draw(c); p.gp7.draw(c);
     p.slips.forEach((sl, i) => { sl.draw(c); const ws = ['can', 'divide', 'evenly', 'evenly', 'except']; sl.local(c, () => { if (i < 5) slash(c, 16, sl.h - 22, sl.w - 16, 22, lt, i < 3 ? W('s3a', ws[i]) : WE('s3a', 'evenly') - 0.5 + (i - 3) * 0.28, 0.22, { lw: 7 }); else VX.circle(c, sl.w / 2, sl.h / 2, sl.w * .43, sl.h * .4, lt, W('s3a', i === 5 ? 'one' : 'themselves'), 0.6, { seed: i }); }); });
-    handNote(c, 'never evenly', 1560, -905, 78, { t: lt, at: WE('s3a', 'evenly'), r: -0.03 }); });
+    });
   lift(c, cam, 3, p.n7); }
 function sh04(c, s, lt) { const cam = VX.camera([20, 230, 1100, 300], [{ at: 10.42, to: WIDE_A, dur: 1.5, ease: 'pull', fill: 1 }])(lt); VX.desk(c, cam); zoneA(c, cam, lt); }
-function sh05(c, s, lt) { const p = pieces(), cam = VX.camera(VX.frame(WIDE_A, { fill: 1 }), [{ at: 14.3, to: [60, 30, 1300, 520], dur: 1.3, ease: 'find' }])(lt); VX.desk(c, cam); zoneA(c, cam, lt); }
+function sh05(c, s, lt) { const cam = VX.camera(VX.frame(WIDE_A, { fill: 1 }), [{ at: 14.3, to: [10, 190, 2450, 560], dur: 1.4, ease: 'find', fill: 1 }])(lt); VX.desk(c, cam); zoneA(c, cam, lt); }
 function sh06a(c, s, lt) { const cam = VX.camera(VX.frame([10, 190, 2450, 560], { fill: 1 }), [])(lt); VX.desk(c, cam); zoneA(c, cam, lt); }
 function sh06b(c, s, lt) { const cam = VX.camera(VX.frame([10, 190, 2450, 560], { fill: 1 }), [{ at: 20.84, to: WIDE_A, dur: 1.2, ease: 'pull', fill: 1 }])(lt); VX.desk(c, cam); zoneA(c, cam, lt); }
 const GR = () => pieces().G.rect();
 const WIDE_C = [2520, 60, 2560, 1220];
 function sh07(c, s, lt) { const cam = VX.camera(VX.frame(WIDE_C, { fill: 1 }), [])(lt); VX.desk(c, cam); zoneC(c, cam, lt, { name: 1e9, y1859: 1e9 }); }
-function sh08(c, s, lt) { const p = pieces(), G = p.G, tgt = G.rect(G.X(52), G.Y(22), G.X(96) - G.X(52), G.Y(13) - G.Y(22));
+function sh08(c, s, lt) { const p = pieces(), G = p.G, tgt = G.rect(G.X(34), G.Y(26.5), G.X(102) - G.X(34), G.Y(9) - G.Y(26.5));
   const cam = VX.camera(VX.frame(GR(), { fill: 0.98 }), [{ at: W('s3c', 'but') - 0.75, to: tgt, dur: 1.2, ease: 'find', fill: 0.92 }])(lt); VX.desk(c, cam);
   zoneC(c, cam, lt, { name: 1e9, y1859: 1e9, pen: () => G.local(c, () => { const t0 = W('s3c', 'never'); [[59, 61], [71.5, 73], [79.3, 83], [89.5, 97]].forEach(([a, b], i) => { const xm = (a + b) / 2, k = M.x.findIndex(v => v >= xm); VX.circle(c, G.X(xm), G.Y((M.pi[k] + M.R[k]) / 2), Math.max(26, (G.X(b) - G.X(a)) * .62), 30, lt, t0 + i * 0.3, 0.45, { seed: 20 + i }); }); handNote(c, 'never exactly', G.X(72), G.Y(14.3), 74, { t: lt, at: W('s3c', 'exactly'), r: -0.04 }); }) }); }
 function sh09(c, s, lt) { const p = pieces(), cam = VX.camera(VX.frame(WIDE_C, { fill: 1 }), [{ at: 33.5, to: [4240, 40, 1300, 700], dur: 1.1, ease: 'find' }])(lt); VX.desk(c, cam); zoneC(c, cam, lt, { full: true, name: W('s3c', 'Bernhard') - 0.1, y1859: W('s3c', 'eighteen') }); }
-function sh10(c, s, lt) { const p = pieces(), a = p.ms.rectS(700, 1650, 1250, 520), b = p.ms.rectS(900, 2330, 1250, 520), cam = VX.camera(VX.frame(a, { fill: 1 }), [{ at: 37.55, to: b, dur: 2.4, ease: 'find', fill: 1 }])(lt); VX.desk(c, cam);
-  VX.world(c, cam, () => { p.ms.draw(c); p.ms.local(c, () => { const r = p.ms.S(1010, 2540, 760, 150); VX.circle(c, r.x + r.w / 2, r.y + r.h / 2, r.w * .56, r.h * .7, lt, W('s3c', 'zeros') - 0.1, 0.8); }); });
-  VX.world(c, cam, () => VX.label(c, 'Riemann’s own draft', b[0] + 150, b[1] + 40, { size: 13 })); }
+function sh10(c, s, lt) { const p = pieces(), cam = VX.camera(VX.frame([4150, -100, 1560, 878], { fill: 1 }), [{ at: 37.55, to: [4150, 600, 1560, 878], dur: 2.2, ease: 'find', fill: 1 }])(lt); VX.desk(c, cam);
+  zoneC(c, cam, lt, { full: true, pen: (p) => p.ms.local(c, () => { const r = p.ms.S(1010, 2540, 760, 150); VX.circle(c, r.x + r.w / 2, r.y + r.h / 2, r.w * .56, r.h * .7, lt, W('s3c', 'zeros') - 0.1, 0.8); }) }); }
 function sh11(c, s, lt) { const cam = VX.camera(VX.frame(GR(), { fill: 0.98 }), [{ at: W('s3c', 'exactly', 1) - 0.3, to: VX.frame(GR(), { fill: 1.12 }), ease: 'punch' }])(lt); VX.desk(c, cam); zoneC(c, cam, lt, { full: true, trace: true, name: 0 }); }
 function sh12(c, s, lt) { const p = pieces(), cam = VX.camera([4640, 420, 1460, 560], [{ at: 44.5, to: [4640, 900, 1460, 700], dur: 2.3, ease: 'find', fill: 0.97 }])(lt); VX.desk(c, cam); zoneC(c, cam, lt, { full: true, trace: true, strips: 44.5, slide: true });
-  VX.world(c, cam, () => { p.strips.forEach((sp, i) => { if (on(lt, 45.0 + i * 0.42)) VX.pin(c, sp.pt(sp.w - 26, 28)[0], sp.pt(sp.w - 26, 28)[1]); }); VX.label(c, 'one zero · one wave', 4730, 548, { t: lt, at: 45.4, size: 40, r: -0.015 }); }); }
+  VX.world(c, cam, () => { p.strips.forEach((sp, i) => { if (on(lt, 45.0 + i * 0.42)) VX.pin(c, sp.pt(sp.w - 26, 28)[0], sp.pt(sp.w - 26, 28)[1]); }); }); }
 function sh13(c, s, lt) { const p = pieces(), G = p.G, tS = W('s3c', 'play'), cam = VX.camera(VX.frame([4640, 900, 1460, 700], { fill: 0.97 }), [{ at: 47.52, to: GR(), dur: 1.2, ease: 'pull', fill: 0.98 }])(lt); VX.desk(c, cam);
-  zoneC(c, cam, lt, { full: true, pile: W('s3c', 'Together') - 0.05, snap: tS, pen: () => G.local(c, () => { handNote(c, 'together', 1090, 660, 96, { t: lt, at: W('s3c', 'Together') + 0.7, r: -0.05 }); VX.circle(c, G.X(88), G.Y(23.2), 150, 74, lt, tS + 0.15, 0.6, { seed: 9 }); }) }); }
-function sh14a(c, s, lt) { const cam = VX.camera(VX.frame([7560, 2800, 2150, 1209], { fill: 1 }), [])(lt); VX.desk(c, cam); zoneD(c, cam, lt); }
+  zoneC(c, cam, lt, { full: true, pile: W('s3c', 'Together') - 0.05, snap: tS, pen: () => G.local(c, () => { VX.circle(c, G.X(88), G.Y(23.2), 150, 74, lt, tS + 0.15, 0.6, { seed: 9 }); }) }); }
+function sh14a(c, s, lt) { const cam = VX.camera(VX.frame([7440, 2740, 2380, 1339], { fill: 1 }), [])(lt); VX.desk(c, cam); zoneD(c, cam, lt); }
 function sh14b(c, s, lt) { const cam = VX.camera(VX.frame([8500, 2540, 2500, 1406], { fill: 1 }), [{ at: W('s3d', 'single') - 0.05, to: [8500, 480, 2500, 1406], dur: 1.85, ease: 'find', fill: 1 }])(lt); VX.desk(c, cam); zoneD(c, cam, lt); }
-function sh15(c, s, lt) { const p = pieces(), G = p.G, t0 = W('s3d', 'the') - 0.2, t1 = WE('s3d', 'staircase'), f = (v) => G.rect(G.X(v), G.Y(M.R[M.x.findIndex(z => z >= v + 14)] + 5), G.X(28) - G.X(0), 330);
-  const cam = VX.camera(VX.frame(f(4), { fill: 1 }), [{ at: t0, to: f(72), dur: t1 - t0, ease: 'find', fill: 1 }])(lt); VX.desk(c, cam);
+function sh15(c, s, lt) { const p = pieces(), G = p.G, t0 = W('s3d', 'the') - 0.2, t1 = WE('s3d', 'staircase'), f = (v) => G.rect(G.X(v), G.Y(M.R[M.x.findIndex(z => z >= v + 28)] + 9), G.X(56) - G.X(0), 560);
+  const cam = VX.camera(VX.frame(f(2), { fill: 1 }), [{ at: t0, to: f(44), dur: t1 - t0, ease: 'find', fill: 1 }])(lt); VX.desk(c, cam);
   zoneC(c, cam, lt, { full: true, pile: 0, pen: () => G.local(c, () => { c.save(); c.globalCompositeOperation = 'multiply'; VX.plot(c, p.smooth, q01(lt, t0, t1 - t0), { col: 'rgba(218,207,8,.75)', lw: 62 }); c.restore(); }) }); }
 function sh16(c, s, lt) { const p = pieces(), cam = VX.camera(VX.frame(GR(), { fill: 1 }), [{ at: 59.92, to: [1050, 20, 5150, 2897], dur: 1.6, ease: 'pull', fill: 1 }])(lt); VX.desk(c, cam);
   zoneA(c, cam, 23.5); const ZH2 = p.ZV.at(4500, 2060, Math.PI / 2 - 0.01);
   VX.world(c, cam, () => { p.draft.draw(c); zsheet(c, lt, ZH2, { full: true, top: -200 }); });
   zoneC(c, cam, lt, { full: true, pile: 0, snap: 0 });
-  VX.world(c, cam, () => { const h2 = p.hunch.at(2750, 1790, -0.03); h2.draw(c); h2.local(c, () => { VX.hl(c, h2.S(1158, 658, 297, 49), 99, 0, 1); VX.hl(c, h2.S(109, 711, 854, 51), 99, 0, 1); }); p.rhs.draw(c);
+  VX.world(c, cam, () => { const h2 = p.hunch.at(2750, 1790, -0.03); h2.draw(c); h2.local(c, () => { VX.hl(c, h2.S(1158, 658, 297, 49), 99, 0, 1); VX.hl(c, h2.S(109, 711, 854, 51), 99, 0, 1); }); p.ms.at(1750, 2330, -0.05).draw(c);
     VX.string(c, [2260, 760], p.G.pt(60, 500), lt, 60.5, 0.5); VX.string(c, p.G.pt(900, 960), ZH2.pt(zX(.5), zY(150)), lt, 60.8, 0.5); VX.string(c, h2.pt(1500, 300), ZH2.pt(zX(.5), zY(20)), lt, 61.1, 0.5); VX.string(c, p.G.pt(1560, 300), [5300, 640], lt, 61.4, 0.5);
-    VX.label(c, 'The Riemann', 1210, 2200, { t: lt, at: W('s3d', 'orderly') - 0.3, size: 120, r: -0.02 }); VX.label(c, 'hypothesis', 1215, 2400, { t: lt, at: W('s3d', 'orderly') + 0.5, size: 120, r: -0.02 }); }); }
-function sh17(c, s, lt) { const p = pieces(), cam = VX.camera(VX.frame([-160, 2740, 1600, 740], { fill: 1 }), [{ at: 64.78, to: [1400, 2740, 1760, 1010], dur: 0.85, ease: 'find', fill: 1 }])(lt); VX.desk(c, cam); zoneE(c, cam, lt);
+  }); }
+function sh17(c, s, lt) { const p = pieces(), cam = VX.camera(VX.frame([-150, 2620, 2420, 1361], { fill: 1 }), [])(lt); VX.desk(c, cam); zoneE(c, cam, lt);
   VX.world(c, cam, () => { const r = p.clayRH.S(86, 81, 1072, 125); p.clayRH.local(c, () => VX.underline(c, r.x, r.y + r.h + 10, r.x + r.w, lt, 63.4, 0.5)); p.slipU.draw(c);
     p.slipU.local(c, () => { handNote(c, 'unproved', 38, 132, 124, { t: lt, at: W('s3e', 'could') - 0.05, r: -0.03 }); VX.circle(c, 235, 100, 215, 84, lt, W('s3e', 'prove'), 0.5, { seed: 31 }); }); }); }
-function sh18a(c, s, lt) { const p = pieces(), f = (i) => { const a = p.feed.pt(-40, i * 34), b = p.feed.pt(680, i * 34); return [a[0] - 60, Math.min(a[1], b[1]), 860, 480]; }, cam = VX.camera(VX.frame(f(0), { fill: 1 }), [{ at: 68.5, to: f(13), dur: 1.7, ease: 'find', fill: 1 }])(lt); VX.desk(c, cam); zoneE(c, cam, lt, { no12: true }); }
-function sh18b(c, s, lt) { const cam = VX.camera(VX.frame([4330, 2700, 2100, 1050], { fill: 1 }), [])(lt); VX.desk(c, cam); zoneE(c, cam, lt); }
-function sh19(c, s, lt) { const cam = VX.camera(VX.frame([4330, 2700, 2100, 1050], { fill: 1 }), [{ at: 72.62, to: [3700, 2590, 2800, 1575], dur: 1.1, ease: 'pull', fill: 1 }])(lt); VX.desk(c, cam); zoneE(c, cam, lt, { strike: true }); }
+function sh18a(c, s, lt) { const cam = VX.camera(VX.frame([3440, 2560, 1700, 956], { fill: 1 }), [{ at: 68.5, to: [3440, 2900, 1700, 956], dur: 1.7, ease: 'find', fill: 1 }])(lt); VX.desk(c, cam); zoneE(c, cam, lt, { no12: true }); }
+function sh18b(c, s, lt) { const cam = VX.camera(VX.frame([3740, 2640, 2460, 1384], { fill: 1 }), [])(lt); VX.desk(c, cam); zoneE(c, cam, lt); }
+function sh19(c, s, lt) { const cam = VX.camera(VX.frame([3740, 2640, 2460, 1384], { fill: 1 }), [{ at: 72.62, to: [3900, 2800, 2300, 1294], dur: 1.0, ease: 'find', fill: 1 }])(lt); VX.desk(c, cam); zoneE(c, cam, lt, { sketch: true }); }
 function sh20(c, s, lt) { const cam = VX.camera(VX.frame([8500, 480, 2500, 1406], { fill: 1 }), [{ at: 76.05, to: [8500, -40, 2500, 1406], dur: 1.6, ease: 'pull', fill: 1 }])(lt); VX.desk(c, cam); zoneD(c, cam, lt, { full: true, proof: true, feed: true }); }
-const TL = (x, w = 2000) => [x - w / 2, 3860, w, w * 0.5625];
+const TL = (x, w = 2300) => [x - w / 2, 3790, w, w * 0.5625];
 function tlShot(start, moves) { return (c, s, lt) => { const cam = VX.camera(VX.frame(start, { fill: 1 }), moves.map(m => ({ fill: 1, ...m })))(lt); VX.desk(c, cam); zoneF(c, cam, lt); }; }
-const sh21 = tlShot(TL(1250, 1800), [{ at: W('s4a', 'proving') - 0.2, to: TL(2060, 2100), dur: 2.6, ease: 'find' }]);
-const sh22 = tlShot(TL(2060, 2100), [{ at: 86.4, to: TL(2950, 1900), dur: 0.9, ease: 'find' }]);
-const sh23 = tlShot(TL(2950, 1900), [{ at: 89.25, to: TL(4300, 2000), dur: 1.2, ease: 'pull' }]);
-const sh24a = tlShot(TL(4300, 2000), [{ at: 93.35, to: TL(5850, 1900), dur: 1.2, ease: 'pull' }]);
-const sh24b = tlShot(TL(5850, 1900), [{ at: W('s4a', 'sixty') - 0.05, to: [4790, 3880, 1750, 984], ease: 'punch' }]);
-const sh25 = tlShot(TL(7250, 1900), [{ at: WE('s4b', 'thing') + 0.3, to: TL(7200, 2100), dur: 1.0, ease: 'pull' }]);
+const sh21 = tlShot(TL(1400), [{ at: W('s4a', 'proving') - 0.2, to: TL(2000), dur: 2.6, ease: 'find' }]);
+const sh22 = tlShot(TL(2000), [{ at: 86.4, to: TL(2950), dur: 0.9, ease: 'find' }]);
+const sh23 = tlShot(TL(2950), [{ at: 89.25, to: TL(4350), dur: 1.2, ease: 'pull' }]);
+const sh24a = tlShot(TL(4350), [{ at: 93.35, to: TL(5850, 2400), dur: 1.2, ease: 'pull' }]);
+const sh24b = tlShot(TL(5850, 2400), [{ at: W('s4a', 'sixty') - 0.05, to: [5290, 3790, 1800, 1012], ease: 'punch' }]);
+const sh25 = tlShot(TL(7580), []);
 })();

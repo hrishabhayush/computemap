@@ -69,3 +69,27 @@ Not changed, and why:
 - The small Tao print at the right of the calendar/remark frames is cut by the frame edge (a photo, not text).
 - The 8.5–9.5 s frame (Tao + circled 2050) is untouched.
 - `sfx.json` timings moved with the picture (calendar 21.3, "36 DAYS" 22.5, parchment 18.9, four soft hits for the title words).
+
+## Revision 2 (the user's feedback: zoom out, less text, no green, more drawings)
+
+Cut:
+- All green: the ticks and the CHECKED stamp on the Lean statement and in the title collage. No green in the chunk.
+- Black labels: "LEAN", "THIS HYPOTHESIS?", "LEAN?", "BERNHARD RIEMANN, 1859", the Numberphile credit under Tao, the reaction label on the full-frame clip. Left: TERENCE TAO (one object, the clip and its print), the reaction tag on the desk print, LEVENT ALPÖGE.
+- Typed text: both quote strips ("…they couldn't touch it."), the index card, the handwritten "or something" / "or so".
+- The printed year ruler, the red string along it, the Lean tweet clipping, the highlighter on the Lean statement.
+
+Drawn (pen on paper, 12 fps):
+- 12.5–19.0: an ink line along a blank paper strip from a "2026" tick under the Tao print, past the forecast, to "2050" at the far end, with year ticks appearing as the pen passes.
+- 21.5–22.9: red pen crosses off the calendar pages Oct 15 → Nov 19 as they land (36 slashes) and rings Nov 20.
+- 25.4–27.3: beside the reaction print, a sheet with the contrast drawn to scale: a long bar "to 2050" and a dot "36 days".
+- 41.1–43.0: red-pen underlines under "We hereby certify … are correct." and a ring on "are correct.", on "checked every single step".
+- 46.4 and 48.6: the two questions as red-pen question marks drawn on Riemann's page and on the Lean statement.
+
+Zoom:
+- No push-ins on document text any more. The punch on Alpöge's sentence is gone: the camera eases down so the whole note (72 % of the frame width) is in frame and the highlighter and circle find the words. The Alpöge shot holds that same frame. The Lean statement is cropped to its headline-to-certify part and shown whole (68 % of the width) with the remark's edge at left; one frame serves 39–45.5 s and the "Lean?" beat.
+- 12–15 s is wider (the whole Tao print plus the start of the strip).
+
+Not done / to know:
+- No pen-scratch cues were added: the sfx library has no pen sound. The stamp thud was removed from `sfx.json`.
+- qa.py was not re-run for this revision; `镜头表.md` still describes the round-1 shots.
+- The hook now has no punch at all; the hand-cut numerals land with their one-step oversize only.

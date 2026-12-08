@@ -44,3 +44,12 @@
 ## Process notes
 - `git push` was refused all night (403, no write access for the Claude GitHub App), on `vox-film` and on `claude/vox-film-cloud`. Everything is committed locally in the cloud session only.
 - Playwright had to be pinned to 1.63.0 to use the pre-installed Chromium.
+
+## Revision 2 (2026-12-08 17:56 UTC, from the user's feedback on the first delivery)
+The user asked for a wider camera, less text (written and document), no green ticks/stamps or similar overlays, and more drawings. All five chapters were revised and re-rendered; the delivery files and `sheet.jpg` are this version. The sections above describe the first delivery.
+- **Camera:** pushes reduced by about a third; documents stay whole objects, and the pen finds the line.
+- **Text cut:** most black labels, all typed index cards, price tags, "SCOREKEEPER" cards, hand notes. Kept: chapter cards, title, one name tag per person, a few source tags, the hand-cut numerals.
+- **Removed:** all green (ticks, CHECKED/YES/NO stamps, "Lean ✓"), stamp boxes, fan-fold printouts with invented rows, the test printout, the Go board. Lean's yes is now a red-pen circle on the real "We hereby certify … are correct".
+- **Drawn instead:** the try → score → again loop with tallies and a stopwatch; one squiggly attempt ending in one dot; practice vs. building bars for Grok; a camera with its view cone over a plate and cup; a road with dashes for real miles; model and judge as two circles with arrows, and the two diverging curves; math / code / games as three line sketches; an analog clock beside HALF; a hand-hatched progress bar for 1/3 → 42% → 67% → the whole thing; red ticks on zeros then one stroke through "…".
+- **Realworld** now also has its missed review fixes (new self-driving beat, "EWEEK.COM", subtitle cropped).
+- **Not checked:** no independent review of this version; film_gate not re-run for checker, realworld or the whole film; checker and realworld `NOTES.md`/`sfx.json` may lag their final code (their agents were cut off by the usage limit after rendering). Weak spots the problem agent flagged: about 1.5–2 s of half-bare desk before "67%" and before "$1,000,000" land.

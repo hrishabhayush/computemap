@@ -1,12 +1,14 @@
-REVISION 2 IN PROGRESS (started 2026-12-08 13:08 UTC; the first delivery below is on the branch)
-
-DONE (with one open item: the real world chapter is still its first-cut render; see VOX-REPORT.md)
+DONE (revision 2 delivered 2026-12-08 17:56 UTC; see VOX-REPORT.md "Revision 2")
 
 Last alive: 2026-12-08 12:40 UTC, delivered. Push to GitHub is still refused (403): the commits exist only in the cloud session; the review cut was also sent as files from the session.
 
 # STATUS: Vox-style "Why Math Fell First"
 
 Newest first.
+
+## 2026-12-08 17:56 UTC · Revision 2 delivered
+- All five chapters re-rendered to the user's feedback (wider camera, far fewer labels and typed cards, no green ticks or stamps, pen drawings added) and re-assembled: 11013 frames. `delivery/vox-film-part1.mp4` (51 MB), `delivery/vox-film-part2.mp4` (45 MB), `sheet.jpg`.
+- The usage limit hit a third time (13:55–17:43 UTC). The checker and realworld revision renders had finished to side files before it; I checked both on contact sheets and swapped them in. Their agents never wrote final notes, and film_gate was not re-run on those two chapters or on the whole film.
 
 ## 2026-12-08 13:08 UTC · Revision 2 from the user's feedback
 - The user watched the delivered cut and asked for: a wider camera, less text (written labels and document walls), no green ticks/stamps or other "AI-generated-looking" overlays, and more hand drawings.
