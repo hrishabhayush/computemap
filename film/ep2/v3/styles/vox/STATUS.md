@@ -1,3 +1,5 @@
+REVISION 2 IN PROGRESS (started 2026-12-08 13:08 UTC; the first delivery below is on the branch)
+
 DONE (with one open item: the real world chapter is still its first-cut render; see VOX-REPORT.md)
 
 Last alive: 2026-12-08 12:40 UTC, delivered. Push to GitHub is still refused (403): the commits exist only in the cloud session; the review cut was also sent as files from the session.
@@ -5,6 +7,12 @@ Last alive: 2026-12-08 12:40 UTC, delivered. Push to GitHub is still refused (40
 # STATUS: Vox-style "Why Math Fell First"
 
 Newest first.
+
+## 2026-12-08 13:08 UTC · Revision 2 from the user's feedback
+- The user watched the delivered cut and asked for: a wider camera, less text (written labels and document walls), no green ticks/stamps or other "AI-generated-looking" overlays, and more hand drawings.
+- Brief for all chapters: `_tmp/rev2.md` (not committed) — pushes reduced by about a third, labels and typed cards cut by at least half, all green removed (Lean's yes becomes a red-pen circle on the real words), fake printouts and stamp cards removed, pen drawings on paper added in about every third shot.
+- All five chapter agents resumed on it (60 min each). The realworld chapter also gets its missed review fixes in this pass.
+- Pushes work now (GitHub reconnected at 12:45 UTC).
 
 ## 2026-12-08 12:40 UTC · Delivered
 - Review cut: `delivery/vox-film-part1.mp4` (0–156.5 s, 56 MB) and `delivery/vox-film-part2.mp4` (156.5 s–end, 55 MB). Full film `why-math-fell-first-vox-1080p.mp4` (11013 frames, −19.5 LUFS, peak −2.8 dBFS; not committed). `sheet.jpg`, `VOX-REPORT.md`, `render-master.sh`.
