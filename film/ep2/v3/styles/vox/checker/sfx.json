@@ -1,0 +1,98 @@
+[
+ {
+  "t": 159.168,
+  "file": "page-turn-soft.mp3",
+  "gain": 0.16,
+  "len": 0.8
+ },
+ {
+  "t": 162.568,
+  "file": "page-scuffle.mp3",
+  "gain": 0.14,
+  "len": 1.0
+ },
+ {
+  "t": 168.188,
+  "file": "ui-click-soft-1.mp3",
+  "gain": 0.1,
+  "len": 0.3
+ },
+ {
+  "t": 171.718,
+  "file": "page-scuffle.mp3",
+  "gain": 0.18,
+  "len": 1.6
+ },
+ {
+  "t": 174.318,
+  "file": "impact-soft-heavy-1.mp3",
+  "gain": 0.2,
+  "len": 0.7
+ },
+ {
+  "t": 179.048,
+  "file": "impact-wood-heavy-1.mp3",
+  "gain": 0.24,
+  "len": 0.6
+ },
+ {
+  "t": 181.568,
+  "file": "swoosh-fast-light.mp3",
+  "gain": 0.1,
+  "len": 0.6
+ },
+ {
+  "t": 185.808,
+  "file": "typing-mechanical-fast.mp3",
+  "gain": 0.12,
+  "len": 1.5
+ },
+ {
+  "t": 203.068,
+  "file": "page-turn-soft.mp3",
+  "gain": 0.14,
+  "len": 0.8
+ },
+ {
+  "t": 208.478,
+  "file": "page-turn-quick.mp3",
+  "gain": 0.12,
+  "len": 0.4
+ },
+ {
+  "t": 209.418,
+  "file": "page-turn-quick.mp3",
+  "gain": 0.12,
+  "len": 0.4
+ },
+ {
+  "t": 210.388,
+  "file": "page-turn-quick.mp3",
+  "gain": 0.12,
+  "len": 0.4
+ },
+ {
+  "t": 212.968,
+  "file": "typing-mechanical-fast.mp3",
+  "gain": 0.12,
+  "len": 1.1
+ },
+ {
+  "t": 215.938,
+  "file": "swoosh-fast-light.mp3",
+  "gain": 0.1,
+  "len": 0.5
+ },
+ {
+  "t": 218.738,
+  "file": "impact-wood-heavy-1.mp3",
+  "gain": 0.22,
+  "len": 0.6
+ },
+ {
+  "t": 219.188,
+  "file": "impact-soft-heavy-2.mp3",
+  "gain": 0.18,
+  "len": 0.6
+ }
+]

@@ -1,0 +1,6 @@
+That was Terence Tao, maybe the most famous mathematician alive, saying humans and AI together might make real progress on this by 2050 or so.
+However, thirty-six days later, there was a proof.
+A mathematician named Levent Alpöge found it, working with Claude. And people believed it for one reason: a program called Lean had checked every single step.
+So what is this hypothesis? And what exactly is Lean?
+Why Math Fell First
+Clip sound and credits, not narration. Tao: and they couldn't touch it. So maybe some combination of humans and AIs in 2050 or something will make further progress. Who knows? Numberphile, October 15, 2026. It took 36 days, from October 15, 2026 to November 20, 2026.

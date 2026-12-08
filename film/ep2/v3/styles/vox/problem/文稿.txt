@@ -1,0 +1,7 @@
+Start with prime numbers: two, three, five, seven, eleven. Numbers you can't divide evenly, except by one and themselves. They go on forever, with no obvious pattern.
+So ask a simpler question: how many primes are there up to a given number? Up to ten, four. Up to a hundred, twenty-five. Plot that count, and you get a staircase that steps up at every prime.
+A smooth curve follows that staircase pretty well, but never exactly. In 1859, Bernhard Riemann found what was missing: a formula whose zeros correct the curve, wave by wave, until it matches the staircase exactly. Think of each zero as a note in a chord. Together, they play the primes.
+His hunch: every one of those zeros sits on a single straight line. If he's right, the curve never strays far from the staircase. The primes are as orderly as they can be.
+Nobody could prove it. Clay offered a million dollars in 2000. Computers have checked twelve trillion zeros, all on the line. But in math, examples don't count. There are infinitely many zeros, and you need a proof that covers every one.
+So mathematicians chipped away, proving that more and more of the zeros sit on the line. In 1974, a third. Nearly fifty years later, about forty-two percent. Then this August, an AI model got it to sixty-seven percent in a day and a half.
+And on November 20th, the whole thing.

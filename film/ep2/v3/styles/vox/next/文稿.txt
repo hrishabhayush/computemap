@@ -1,0 +1,7 @@
+So here's where this goes. AI will move fastest wherever checking is cheap: math, code, games. Code is next, because programmers' tests already tell you instantly whether it works.
+Where checking is slow, like medicine, robots or the economy, people stay in the loop. And the valuable skill shifts from finding answers to checking them.
+You can already see it in today's AI. It's best where grading is easy. This year, Stanford's AI Index found models that can win gold at the Math Olympiad, but read an analog clock right only about half the time.
+Math didn't fall first because it's easy. It fell first because it's the one place a computer can tell when it's right.
+Tao thought real progress might take until twenty fifty (2050). It took thirty-six days (36 days).
+Maybe the hard part was never the math. Maybe it was building the scorekeeper. So, for every other field: who's going to build yours?
+This is Project AI Econ. Subscribe for the next one.

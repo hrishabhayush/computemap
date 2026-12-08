@@ -85,7 +85,9 @@ VX.camera = (start, moves) => { const s0 = VX.frame(start), ms = moves.map(m => 
   return (t) => { let cam = s0; for (const m of ms) { if (t < m.at) break; const p = m.dur ? m.fn(clamp((t - m.at) / m.dur)) : 1; cam = { x: lerp(cam.x, m.cam.x, p), y: lerp(cam.y, m.cam.y, p), z: CAM.zlerp(cam.z, m.cam.z, p), moving: p < 1 }; } return cam; }; };
 VX.world = (c, cam, fn) => CAM.with(c, cam, fn);
 // parallax: h = height above the desk in "sheets" (0 = on the desk, 1 = a print on top, 3 = magnifier / foreground). Higher pieces travel faster.
-VX.layer = (c, cam, h, fn) => CAM.layer(c, cam, 1 + 0.035 * h, fn);
+VX.layer = (c, cam, h, fn, o) => { if (!o) return CAM.layer(c, cam, 1 + 0.035 * h, fn);
+  // optional pivot {ax, ay} (world point, e.g. the layout's centre): parallax relative to that point, for desks laid out far from the origin
+  const d = 1 + 0.035 * h; c.save(); CAM.apply(c, { x: cam.x, y: cam.y, z: cam.z }); c.translate((o.ax - cam.x) * (d - 1), (o.ay - cam.y) * (d - 1)); fn(c); c.restore(); };
 VX.viewRect = (cam) => { const a = CAM.toWorld(cam, 0, 0), b = CAM.toWorld(cam, W, H); return [a[0], a[1], b[0] - a[0], b[1] - a[1]]; };
 
 // ---------------------------------------------------------------- desk

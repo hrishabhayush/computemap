@@ -1,8 +1,13 @@
-Last alive: 2026-12-08 06:18 UTC, doing phase 2 stage A (5 chapter agents on key stills)
+Last alive: 2026-12-08 06:28 UTC, doing phase 2 stage B (hook, checker, realworld, next building; problem still on key stills)
 
 # STATUS: Vox-style "Why Math Fell First"
 
 Newest first.
+
+## 2026-12-08 06:28 UTC · Key-still gate: hook, checker, realworld, next reviewed
+- Key sheets: `hook/keys/sheet.jpg`, `checker/keys/sheet.jpg`, `realworld/keys/sheet.jpg`, `next/keys/sheet.jpg`. Problem chapter still rendering its keys.
+- Notes sent (main points): hook: rebuild the bare timeline stretch 15–21 s on dense evidence, fix the magnifier on "proof", two medium beats instead of a tiny whole-desk. Checker: do not strike through a correct line of a real proof (make the failed step hypothetical); rebuild the 11 s of index cards around Tao's own slide and one dense loop. Realworld: rebuild the judge ending, make "huge number of tries" a flood. Next: rebuild "who's going to build yours?" bigger, keep the AI Index purple cover out of the palette.
+- Decision: Vakil's post stays in the checker (it honestly shows experts reading a human proof for months) but is not tied to Alpöge.
 
 ## 2026-12-08 06:18 UTC · Phase 1 done
 - Sheets: `directions/directions.jpg`, `style-frames/style.jpg`, `assets/found/found.jpg`; manifest `assets/found/MANIFEST.md` (42 items, with conflicts), credits `SOURCES-ADDED.md`.

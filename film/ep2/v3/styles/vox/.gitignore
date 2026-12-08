@@ -10,3 +10,8 @@ engine/films/_kit/frames/
 *.mp4
 !assets/clips/*.mp4
 !delivery/*.mp4
+problem/keys/_t/
+problem/keys/_t2/
+problem/keys/_k/
+*/keys/_*/
+*/keys/*.png
