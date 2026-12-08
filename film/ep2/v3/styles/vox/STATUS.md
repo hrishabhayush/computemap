@@ -1,8 +1,14 @@
-Last alive: 2026-12-08 07:26 UTC, doing phase 4 (independent review of the first full cut)
+Last alive: 2026-12-08 07:35 UTC, doing phase 5 (fix round 1 in all five chapters after the independent review)
 
 # STATUS: Vox-style "Why Math Fell First"
 
 Newest first.
+
+## 2026-12-08 07:35 UTC · Review round 1: 7/10, fix round started
+- Review: `审片/review.md` (36 timecoded problems, worst first; best frames; facts table: no on-screen number contradicts the narration). Contact sheet of the first cut: `sheet.jpg`.
+- Main findings: labels were half-typed on their word (systemic), several labels/numerals clipped by the frame edge, the Harvard clip is a static slide for 9 s, the self-driving beat and the last 30 s are thin, the same three photos recur four times.
+- Decisions: (1) kit change: labels now start up to 0.45 s early and type at 30 chars/s (the bible's 13 chars/s left them unfinished on their word); chapter cards keep 13. (2) Keep the exact 17,374,215: it is sourced in `ref/sources.md` (MIT and Waterloo check pages). (3) "EWEEK" is the real outlet (the reviewer read it as a cut-off Newsweek); label becomes "EWEEK.COM". (4) No "OpenAI founding member" tag on screen: the page shown does not say it. (5) Vakil's post stays, labelled "another proof, checked by hand". (6) New photos could not be fetched (the network refuses Wikimedia Commons), so repeated photos get different crops and a finer halftone.
+- Fix notes sent to all five chapter agents (40 min each), then re-assembly and a second, shorter review.
 
 ## 2026-12-08 07:26 UTC · First full cut assembled, independent review started
 - All five chapters rendered with exact frame counts (1583 / 3111 / 1977 / 2333 / 2009) and green film_gate; per-chapter `sheet.jpg`, `NOTES.md`, `sfx.json` are in each chapter folder.

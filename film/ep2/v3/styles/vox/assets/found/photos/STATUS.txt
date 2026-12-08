@@ -1,0 +1,1 @@
+photos blocked: network proxy refused commons.wikimedia.org (CONNECT tunnel failed, 403) at 07:34 UTC; no photos fetched

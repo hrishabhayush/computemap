@@ -202,7 +202,7 @@ VX.cutNumerals = (o) => { const size = o.size || VX.TYPE.num, text = String(o.te
 VX.typed = (text, t, at, rate = 13) => t == null || at == null ? text : t < at ? '' : [...text].slice(0, TY.typedCount(t, at, rate, 12)).join('');
 // Borders-style black bar, bold white caps. Typed at 13 chars/s (12 fps) when {t, at} given; the bar grows with the text.
 // o = { size=VX.TYPE.label, r, t, at, rate, align:'left'|'center'|'right', inv (paper bar, ink text: for use ON black cards) }. Returns {w,h} of the full label.
-VX.label = (c, text, x, y, o = {}) => { const size = o.size || VX.TYPE.label, full = String(text).toUpperCase(), s = VX.typed(full, o.t, o.at, o.rate); c.save(); c.font = VX.font('label', size); c.letterSpacing = (size * 0.035).toFixed(2) + 'px';
+VX.label = (c, text, x, y, o = {}) => { const size = o.size || VX.TYPE.label, full = String(text).toUpperCase(), rate = o.rate || 30, lead = o.lead ?? Math.min(0.45, [...full].length / rate), s = VX.typed(full, o.t, o.at == null ? o.at : o.at - lead, rate);   /* director fix after review: labels start early and type fast so they are complete on their word; pass {lead: 0, rate: 13} for the old behaviour */ c.save(); c.font = VX.font('label', size); c.letterSpacing = (size * 0.035).toFixed(2) + 'px';
   const padX = size * 0.42, hh = Math.round(size * 1.52), fw = c.measureText(full).width + padX * 2, w = c.measureText(s).width + padX * 2;
   if (s) { c.translate(x, y); c.rotate(o.r || 0); const x0 = o.align === 'center' ? -fw / 2 : o.align === 'right' ? -fw : 0;
     c.fillStyle = o.inv ? VX.C.paper : '#0b0b0a'; c.fillRect(x0, -hh / 2, w, hh); if (!o.inv) { c.fillStyle = 'rgba(238,237,237,.13)'; c.fillRect(x0, -hh / 2, w, 1.2); c.fillRect(x0, hh / 2 - 1.2, w, 1.2); }
@@ -272,7 +272,7 @@ VX.clipPrint = (c, n, filmT, o) => { const im = o.frame || (o.still != null ? VX
 
 // ---------------------------------------------------------------- chapter card / title (Vox-native, not centred slides)
 // chapter card: a big black label typed onto the desk (world space), then a red underline. o = { t, at=0.08, size, r }
-VX.chapterCard = (c, text, x, y, o = {}) => { const at = o.at ?? 0.08, size = o.size || VX.TYPE.chapter, m = VX.label(c, text, x, y, { size, t: o.t, at, r: o.r ?? -0.012 }); const tEnd = at + [...text].length / 13;
+VX.chapterCard = (c, text, x, y, o = {}) => { const at = o.at ?? 0.08, size = o.size || VX.TYPE.chapter, m = VX.label(c, text, x, y, { size, t: o.t, at, r: o.r ?? -0.012, lead: 0, rate: 13 }); const tEnd = at + [...text].length / 13;
   c.save(); c.translate(x, y); c.rotate(o.r ?? -0.012); VX.underline(c, 6, m.h / 2 + 16, m.w * 0.62, o.t, tEnd + 0.08, 0.5, { seed: text.length }); c.restore(); return m; };
 // title: typed over a black card that sits on the desk (screen space; the desk shows around it). o = { t, at=0.15, sub }
 VX.titleCard = (c, text, o = {}) => { const t = o.t ?? 1e9, at = o.at ?? 0.15, size = o.size || VX.TYPE.title; const card = VX.sheet({ key: 'titlecard', x: W / 2, y: H / 2 - 10, w: 1560, h: 720, r: -0.008, tint: VX.C.card, torn: 2.4, res: 1 }); card.draw(c);
