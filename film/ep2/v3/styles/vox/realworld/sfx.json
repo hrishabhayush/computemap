@@ -114,10 +114,16 @@
   "len": 0.7
  },
  {
-  "t": 280.018,
+  "t": 279.988,
   "file": "swoosh-fast-light.mp3",
   "gain": 0.12,
-  "len": 1.2
+  "len": 2.0
+ },
+ {
+  "t": 282.068,
+  "file": "impact-soft-heavy-1.mp3",
+  "gain": 0.15,
+  "len": 0.5
  },
  {
   "t": 283.668,

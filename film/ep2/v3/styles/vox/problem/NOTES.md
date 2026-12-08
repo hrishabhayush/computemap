@@ -27,8 +27,8 @@ Code: `engine/films/problem/eras.js`, `engine/films/problem/problem.js`. Storybo
 | 63.3–67.9 | 17 | Clay RH page header, "unproved" in red pen → Millennium page: "$1 million allocated…" highlighted, "2000" circled, cut "$1,000,000". |
 | 67.9–70.4 | 18a | Continuous-feed table of the real zeros, red pen ticks marching down, camera follows. |
 | 70.4–72.6 | 18b | Platt–Trudgian Theorem 1: "lowest 12 363 153 437 138 non-trivial zeroes" highlighted, cut "12,000,000,000,000", underline on "ℜρ = 1/2" for "all on the line". |
-| 72.6–75.3 | 19 | Pull out; big red X across the printout on "But in math"; card "examples don't count." written word by word. |
-| 75.3–80.6 | 20 | Top of the pins sheet with the zeros table alongside; camera tilts up as the string runs off the paper and over the desk edge; "infinitely many"; card "A proof has to cover every one." |
+| 72.6–76.0 | 19 | Pull out; big red X across the printout on "But in math"; card "examples don't count." written word by word. |
+| 76.0–80.6 | 20 | Top of the pins sheet with the zeros table alongside; camera tilts up as the string runs off the paper and over the desk edge; "infinitely many"; card "A proof has to cover every one." |
 | 80.6–86.4 | 21 | Timeline. Wide printed paper ruler ("ZEROS PROVED TO BE ON THE LINE") over the pins sheet laid sideways; red pen underlines longer and longer runs of pins on "more / and more / zeros"; "HOW MUCH IS PROVED?" |
 | 86.4–89.2 | 22 | Levinson 1974 scan slides in; "April 1974" circled; title highlighted; ruler filled in red marker to a third; cut "1/3". |
 | 89.2–93.3 | 23 | PRZZ page + title + p.9 clipping slide in; "κ > 0.417293" highlighted; cut "42%" with "ABOUT"; fill to 41.7 %. |
@@ -65,3 +65,20 @@ Code: `engine/films/problem/eras.js`, `engine/films/problem/problem.js`. Storybo
 - Shot 23: the cut "42%" sits close to the right frame edge.
 - Shot 20: the proof card lies empty for about 2.5 s before its text is typed on "proof".
 - Slide-in cards (22–25) arrive while the camera is still settling; pen work starts 0.6 s after each lands.
+
+## Review round 1 (after `审片/review.md`, film seconds)
+
+Fixed:
+- **#8, 126.9–128.1** "examples don't count." is now written at 126.7 / 127.2 / 127.5 and the cut to the next shot moved from 128.06 to 128.76, so the finished phrase holds about 1.2 s. The card lies there from "math".
+- **#11, 74.3–76.4** Labels are now "UP TO 10:" and "UP TO 100:" (slapped on at their words, no rolling count), with the cut "4" and "25" parked under them in the right margin of the backing sheet, clear of the number rows; "25" lands on the word (75.09). Both shots were reframed so labels and numerals are fully inside. Also found and fixed: `VX.W('s3b','Up')` was matching the earlier "up to a given number", so the "up to ten / up to a hundred" red lines were being drawn about 1.5 s early.
+- **#15/#16, 116.1–118** The Clay header is printed as a greyscale clipping (no teal block). "unproved" is written large in red pen on a taped paper slip beside the title on "could", boxed in red on "prove", and held until 117.5 before the camera leaves; the slip is out of frame at rest in the prize framing.
+- **#17 labels** Checked every label against the kit change. Names and source tags are now simply there (Bernhard Riemann on his name, "Riemann's own draft" at the cut, "THIS AUGUST · AN AI MODEL" as soon as the page lands, 0.25 s before "August", 1974, ABOUT, UP TO …). Typed ones ("one zero · one wave", the plaque, "How much is proved?") finish on or before their word.
+- **#31, 76.0–78.0** The staircase starts drawing at "Plot" (76.4) and finishes on "prime".
+- **#32, 53–55 / 64–66** The grid ends at 200 (eight equal rows of 25), numerals are larger (50 px type, about 27 px tall at the widest framing), and the opening shot uses the same wide frame so no row is sliced.
+- **Director 6, 133.9–139** The timeline opens closer: ruler large with its legend readable, the Werke clipping (highlighted) overlapping the ruler and the pins sheet, and the red marker fills in six small 12 fps steps on "chipped / away / proving / more / more / zeros" before the 1974 jump. "How much is proved?" types on "chipped" and is out of frame before the camera rests.
+- **Director 7, 147–151** Label is complete before "August"; the cut "42%" moved down onto the PRZZ page so nothing peeks from under "67%"; "67%" is fully in frame.
+- Shot 20's proof card now appears just before it is typed.
+
+Not changed:
+- The six small marker steps in shot 21 are illustrative (no narrated numbers; they stay under 8 % of the ruler).
+- Shot 13's continuity cheat and the sparse top of shot 14b stay as they were (reviewer rated that stretch highest; left alone).

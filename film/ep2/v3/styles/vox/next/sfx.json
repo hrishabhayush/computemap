@@ -36,9 +36,15 @@
   "len": 0.9
  },
  {
+  "t": 341.338,
+  "file": "page-scuffle.mp3",
+  "gain": 0.14,
+  "len": 1.0
+ },
+ {
   "t": 345.698,
   "file": "impact-wood-heavy-1.mp3",
-  "gain": 0.18,
+  "gain": 0.2,
   "len": 0.9
  },
  {
@@ -54,7 +60,7 @@
   "len": 1.0
  },
  {
-  "t": 361.188,
+  "t": 361.388,
   "file": "page-turn-soft.mp3",
   "gain": 0.14,
   "len": 1.0

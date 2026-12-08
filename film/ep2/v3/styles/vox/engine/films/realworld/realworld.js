@@ -4,7 +4,7 @@ const IMG = (n) => 'films/realworld/img/' + n + '.png';
 const OFF = { kt: [650, 120], ks: [640, 200], gt: [950, 300], gs: [1000, 20], gbT: [760, 690], gbA: [760, 4440], gbQ: [760, 2780], sci: [100, 1260], nprH: [780, 460], nprT: [780, 2180], nprT2: [780, 3620], ewD: [500, 820], dawnH: [900, 1930], dawnB: [920, 4800], ewH: [500, 370], ewB: [500, 1590], randT: [400, 330], randP: [1100, 1580], wayT: [520, 380], wayM: [520, 2210] };
 const T0 = [0, 2.2, 5.6, 8.8, 11.5, 15.3, 18.4, 21.5, 27, 30, 34.4, 36.6, 40.7, 43.3, 45.7, 49, 53.6, 57.6, 61.3, 65.6, 70, 73.4];
 VX.chunk('realworld', {
-  assets: ['robot.jpg', 'drug.jpg', 'fed.jpg', 'riemann.jpg', IMG('robot'), ...Object.keys(OFF).map(IMG)],
+  assets: ['robot.jpg', 'drug.jpg', 'fed.jpg', 'riemann.jpg', IMG('robot'), IMG('robot2'), IMG('fed2'), ...Object.keys(OFF).map(IMG)],
   shots: [s01, s02, s03, s04, s05, s06, s07, s08, s09, s10, s11, s12, s13, s14, s15, s16, s17, s18, s19, s20, s21, s22].map((draw, i) => ({ from: T0[i], draw })),
 });
 const W = VX.W, WE = VX.WE, C = VX.C;
@@ -44,7 +44,7 @@ const flood = (k) => P('flood' + k, () => VX.sheet({ key: 'rw_flood' + k, x: 960
 // 02 brute force: attempt strips pile up
 function s02(c, s, lt) { const cm = cam(960, 540, 1.12); VX.desk(c, cm);
   VX.world(c, cm, () => { for (let i = 0; i < NS; i++) { const o = (i * 7) % NS; if (i < 3 || VX.on(lt, 2.2 + (i - 2) * 0.1)) strip(o).draw(c); } });
-  VX.layer(c, cm, 2, () => VX.label(c, 'Brute force', 960, 520, { size: 120, t: lt, at: W('s7a', 'brute') - 0.5, align: 'center', r: -0.02 })); }
+  VX.layer(c, cm, 2, () => VX.label(c, 'Brute force', 960, 520, { size: 58, t: lt, at: W('s7a', 'brute'), align: 'center', r: -0.02 })); }
 
 // 03 one score for a whole attempt
 function s03(c, s, lt) { const h = strip(HERO, true), sx = SW - SH * 2.0 + SH * 0.87, e = h.pt(sx, SH / 2), a = h.pt(60, SH / 2);
@@ -52,19 +52,19 @@ function s03(c, s, lt) { const h = strip(HERO, true), sx = SW - SH * 2.0 + SH * 
   VX.world(c, cm, () => { for (let i = 0; i < NS; i++) (i === HERO ? h : strip(i)).draw(c, i === HERO ? {} : { alpha: 1 });
     h.local(c, () => { c.save(); c.translate(sx, SH * 0.52); c.textAlign = 'center'; if (VX.on(lt, W('s7a', 'one'))) { c.fillStyle = C.redHi; c.font = VX.font('hand', SH * 0.8); c.textBaseline = 'middle'; c.fillText('1', 0, 0); } c.restore(); VX.circle(c, sx, SH * 0.5, SH * 0.62, SH * 0.4, lt, W('s7a', 'score'), 0.6, { lw: 3 });
       const q = Math.min(1, Math.max(0, (VX.st(lt) - W('s7a', 'whole')) / 0.7)); if (q > 0) { c.strokeStyle = C.redHi; c.lineWidth = 3.5; c.beginPath(); c.moveTo(8, SH + 10); c.lineTo(8, SH + 22); c.lineTo(8 + (SW - SH * 2.3) * q, SH + 22); if (q >= 1) c.lineTo(SW - SH * 2.3 + 8, SH + 10); c.stroke(); } }); });
-  VX.layer(c, cm, 2, () => { VX.label(c, 'One score', e[0] - 250, e[1] - 62, { size: 24, t: lt, at: W('s7a', 'score') + 0.1, r: -0.02 }); if (lt > W('s7a', 'whole')) VX.label(c, 'a whole attempt', 640, e[1] + 105, { size: 44, t: lt, at: W('s7a', 'whole') - 0.05, r: 0.012, rate: 26 }); }); }
+  VX.layer(c, cm, 2, () => { VX.label(c, 'One score', e[0] - 850 / cm.z, e[1] - 210 / cm.z, { size: 56 / cm.z, t: lt, at: W('s7a', 'score'), r: -0.02 }); if (lt > W('s7a', 'whole')) VX.label(c, 'a whole attempt', 640, e[1] + 105, { size: 44, t: lt, at: W('s7a', 'whole'), r: 0.012 }); }); }
 
 // 04 a huge number of tries
 // 05 Karpathy on Dwarkesh
-function s05(c, s, lt) { const kt = doc('kt', { x: 720, y: 560, w: 1340, r: -0.014, tape: [[90, 4, -0.5], [1250, 4, 0.5]] }), ks = doc('ks', { key: 'ks5', x: 1440, y: 640, w: 900, r: 0.035, torn: true });
+function s05(c, s, lt) { const kt = doc('kt', { key: 'ktA', crop: [0, 0, 2300, 1040], x: 720, y: 430, w: 1340, r: -0.014, tape: [[90, 4, -0.5], [1250, 4, 0.5]] }), kb = doc('kt', { key: 'ktB', crop: [0, 1300, 2300, 350], x: 700, y: 820, w: 1340, r: 0.012, torn: true }), ks = doc('ks', { key: 'ks5', x: 1440, y: 640, w: 900, r: 0.035, torn: true });
   const cm = VX.camera(cam(960, 540, 1.0), [{ at: W('s7a', 'called') - 0.75, to: wr(ks, 'ks', [713, 547, 1358, 170]), ease: 'find', dur: 0.9, fill: 0.62 }])(lt); VX.desk(c, cm);
-  VX.world(c, cm, () => { strip(3).at(1500, 150, 0.06).draw(c); strip(5).at(1640, 205, -0.03).draw(c); strip(7).at(1500, 1010, 0.02).draw(c); strip(9).at(1620, 1060, -0.02).draw(c); kt.draw(c);
-    VX.string(c, kt.pt(760, 810), ks.pt(60, 40), lt, W('s7a', 'founding'), 0.8, { sag: 0.1 }); ks.draw(c); VX.pin(c, ...ks.pt(60, 40));
+  VX.world(c, cm, () => { strip(3).at(1500, 150, 0.06).draw(c); strip(5).at(1640, 205, -0.03).draw(c); strip(7).at(1500, 1010, 0.02).draw(c); strip(9).at(1620, 1060, -0.02).draw(c); kt.draw(c); kb.draw(c);
+    VX.string(c, kb.pt(700, 60), ks.pt(60, 40), lt, W('s7a', 'founding'), 0.8, { sag: 0.1 }); ks.draw(c); VX.pin(c, ...ks.pt(60, 40));
     ks.local(c, () => { const r = sr(ks, 'ks', [1700, 485, 371, 46]); VX.underline(c, r.x, r.y + r.h + 2, r.x + r.w, lt, W('s7a', 'called'), 0.6, { lw: 3 }); }); });
-  VX.layer(c, cm, 2, () => { VX.label(c, 'Andrej Karpathy', 90, 100, { size: 60, t: lt, at: W('s7a', 'Andrej') - 0.1, r: -0.02 }); VX.label(c, 'Dwarkesh Podcast · Oct 17, 2025', 94, 180, { size: 24, t: lt, at: W('s7a', 'Andrej') + 0.6, r: -0.02, rate: 24 }); }); }
+  VX.layer(c, cm, 2, () => { VX.label(c, 'Andrej Karpathy', 90, 100, { size: 58, r: -0.02 }); VX.label(c, 'Dwarkesh Podcast · Oct 17, 2025', 94, 180, { size: 30, r: -0.02 }); }); }
 
 // 06 the straw sentence, word by word
-function s06(c, s, lt) { const ks = doc('ks', { key: 'ks6', x: 960, y: 590, w: 1830, r: -0.006, torn: true }), kt = doc('kt', { key: 'kt6', x: 520, y: -330, w: 1500, r: 0.02 });
+function s06(c, s, lt) { const ks = doc('ks', { key: 'ks6', x: 960, y: 590, w: 1830, r: -0.006, torn: true }), kt = doc('kt', { key: 'kt6', crop: [0, 1300, 2300, 350], x: 560, y: 20, w: 1500, r: 0.02 });
   const cm = cam(960, 540, 1.0); VX.desk(c, cm);
   VX.world(c, cm, () => { kt.draw(c); strip(2).at(1500, 60, -0.02).draw(c); strip(4).at(1560, 110, 0.015).draw(c); ks.draw(c);
     ks.local(c, () => { const L1 = [1577, 607, 453, 46]; const a = sr(ks, 'ks', [1700, 485, 371, 46]); VX.underline(c, a.x, a.y + a.h + 3, a.x + a.w, lt, 0, 0.01);
@@ -78,17 +78,17 @@ function s07(c, s, lt) { const gt = doc('gt', { x: 640, y: 200, w: 1000, r: -0.0
   VX.world(c, cm, () => { strip(1).at(1500, 80, -0.05).draw(c); strip(6).at(1560, 140, 0.03).draw(c); strip(10).at(1480, 200, -0.01).draw(c); gs.draw(c); gt.draw(c);
     gt.local(c, () => { const r = sr(gt, 'gt', [1078, 355, 198, 56]); VX.circle(c, r.x + r.w / 2, r.y + r.h / 2, r.w * 0.72, r.h * 0.95, lt, W('s7a', 'X'), 0.7); });
     gs.local(c, () => { const r = sr(gs, 'gs', part([1079, 546, 1423, 39], 0.265, 0.605)); VX.underline(c, r.x, r.y + r.h + 1, r.x + r.w, lt, W('s7a', 'eats'), 0.7, { lw: 3.5 }); }); });
-  VX.layer(c, cm, 2, () => { VX.label(c, 'It eats compute', 1180, 180, { size: 46, t: lt, at: W('s7a', 'eats') - 0.3, r: 0.02 }); VX.label(c, 'xAI · Jul 9, 2025', 1184, 250, { size: 24, t: lt, at: 19.9, r: 0.02, rate: 20 }); }); }
+  VX.layer(c, cm, 2, () => { VX.label(c, 'It eats compute', 1180, 180, { size: 46, t: lt, at: W('s7a', 'eats'), r: 0.02 }); VX.label(c, 'xAI · Jul 9, 2025', 1184, 250, { size: 30, r: 0.02 }); }); }
 
 // 08 "reinforcement learning training … at pretraining scale"
-function s08(c, s, lt) { const gs = doc('gs', { key: 'gs8', x: 960, y: 400, w: 1760, r: -0.004 }), gt = doc('gt', { key: 'gt8', x: 420, y: -60, w: 760, r: 0.04 });
+function s08(c, s, lt) { const gs = doc('gs', { key: 'gs8', crop: [0, 470, 1600, 480], x: 960, y: 610, w: 1760, r: -0.004 }), gt = doc('gt', { key: 'gt8', x: 740, y: 150, w: 1300, r: -0.012 });
   const cm = cam(960, 540, 1.0); VX.desk(c, cm);
   VX.world(c, cm, () => { gs.draw(c); gt.draw(c);
     gs.local(c, () => { hl(c, gs, 'gs', [1946, 546, 556, 39], lt, W('s7a', 'ran'), W('s7a', 'Grok')); hl(c, gs, 'gs', [1628, 602, 294, 39], lt, W('s7a', 'at', 1), WE('s7a', 'scale'));
       const r = sr(gs, 'gs', [1628, 602, 294, 39]); const t1 = W('s7a', 'building'); const q = Math.min(1, Math.max(0, (VX.st(lt) - t1 + 0.4) / 0.4)); if (q > 0) { c.strokeStyle = C.redHi; c.lineWidth = 4; c.lineCap = 'round'; c.beginPath(); c.moveTo(r.x + r.w / 2, r.y + r.h + 10); c.quadraticCurveTo(r.x + r.w / 2 - 10, r.y + r.h + 10 + 60 * q, r.x + r.w / 2 + 40 * q, r.y + r.h + 10 + 110 * q); c.stroke(); } });
   });
-  VX.layer(c, cm, 2, () => { const nt = P('note8', () => VX.sheet({ key: 'rw_note8', x: 1150, y: 800, w: 940, h: 150, r: -0.025, tint: '#E4DCCF', torn: 2 })); if (VX.on(lt, W('s7a', 'building') - 0.1)) { nt.draw(c); nt.local(c, () => hand(c, '= building the model in the first place', 40, 95, lt, W('s7a', 'building'), 58, 0, 30)); }
-    VX.label(c, 'xAI · Grok 4', 110, 52, { size: 40, r: 0.03 }); }); }
+  VX.layer(c, cm, 2, () => { const nt = P('note8', () => VX.sheet({ key: 'rw_note8', x: 1150, y: 835, w: 940, h: 140, r: -0.025, tint: '#E4DCCF', torn: 2 })); if (VX.on(lt, W('s7a', 'building') - 0.1)) { nt.draw(c); nt.local(c, () => hand(c, '= building the model in the first place', 40, 95, lt, W('s7a', 'building'), 58, 0, 30)); }
+    VX.label(c, 'xAI · Grok 4', 1440, 250, { size: 44, r: 0.02 }); }); }
 
 // 09–10 math is nearly free; the real world costs
 const W9 = () => P('w9', () => ({
@@ -101,7 +101,7 @@ const drawW9 = (c, lt, wide) => { const p = W9(), tk = W('s7b', 'tries') - 0.9, 
   p.rie.draw(c); p.lean.draw(c); p.lean.local(c, () => { VX.type(c, 'Lean checks\nevery try', 36, 118, { size: 42 }); VX.tick(c, 350, 190, 64, lt, 27.2); }); VX.string(c, p.rie.pt(215, 30), p.free.hole(), lt, W('s7b', 'nearly') - 0.5, 0.5, { sag: 0.15 }); if (VX.on(lt, W('s7b', 'nearly') - 0.05)) p.free.draw(c);
   return p; };
 function s09(c, s, lt) { const cm = cam(760, 580, 1.3); VX.desk(c, cm); VX.world(c, cm, () => { const p = drawW9(c, lt, false); p.robot.draw(c); });
-  VX.layer(c, cm, 2, () => VX.label(c, 'In math', 870, 230, { size: 64, t: lt, at: W('s7b', 'In') - 0.1, r: -0.02 })); }
+  VX.layer(c, cm, 2, () => VX.label(c, 'In math', 870, 230, { size: 48, t: lt, at: W('s7b', 'In'), r: -0.02 })); }
 // 11 robots, the clearest case
 // 12–14 the 100,000-year estimate
 const W12 = () => P('w12', () => ({ gbA: doc('gbA', { x: 860, y: 590, w: 1560, r: -0.008 }), gbT: doc('gbT', { x: 700, y: 310, w: 1180, r: 0.012, tape: [[80, 4, -0.5], [1090, 4, 0.5]] }), sci: doc('sci', { x: 1600, y: 270, w: 640, r: 0.05, torn: true }), gbQ: doc('gbQ', { x: 700, y: 905, w: 1240, r: 0.014, torn: true }),
@@ -114,7 +114,7 @@ const drawW12 = (c, lt, stage) => { const p = W12(); PUNCH13(); p.gbQ.draw(c); p
 const CAM12 = cam(960, 600, 1.1); const PUNCH13 = () => { const p = W12(), tr = wr(p.gbA, 'gbA', LA), cx = tr[0] + tr[2] / 2; p.num.x = cx + 10; return VX.frame([cx - 440, tr[1] - 60, 880, 330], { fill: 1, sy: 540 }); };
 function s12(c, s, lt) { const cm = VX.camera(cam(960, 580, 0.98), [{ at: 36.62, to: CAM12, ease: 'find', dur: 0.8 }])(lt); VX.desk(c, cm);
   VX.world(c, cm, () => drawW12(c, lt, 1));
-  VX.layer(c, cm, 2, () => { VX.label(c, 'By one estimate', 180, 130, { size: 44, t: lt, at: W('s7c', 'By') - 0.1, r: 0.02 }); VX.label(c, 'Ken Goldberg · UC Berkeley', 184, 196, { size: 24, t: lt, at: W('s7c', 'estimate'), r: 0.02 }); }); }
+  VX.layer(c, cm, 2, () => { VX.label(c, 'By one estimate', 180, 130, { size: 44, t: lt, at: W('s7c', 'By'), r: 0.02 }); VX.label(c, 'Ken Goldberg · UC Berkeley', 184, 200, { size: 30, r: 0.02 }); }); }
 function s13(c, s, lt) { const p = W12(), tr = wr(p.gbA, 'gbA', LA), cm = VX.camera(CAM12, [{ at: W('s7c', 'hundred') - 0.34, to: PUNCH13(), ease: 'punch' }])(lt); VX.desk(c, cm);
   VX.world(c, cm, () => drawW12(c, lt, 1));
   VX.layer(c, cm, 3, () => { if (VX.on(lt, W('s7c', 'hundred'))) p.num.draw(c); }); }
@@ -125,30 +125,16 @@ function s14(c, s, lt) { const p = W12(), tr = wr(p.gbA, 'gbA', LA), cm = VX.cam
 // 15 three headlines
 // 16 hands, chores, factory work
 // 17 Waymo: real miles
-function s17(c, s, lt) { const wm = doc('wayM', { x: 900, y: 640, w: 1560, r: -0.008 }), wt = doc('wayT', { x: 760, y: 330, w: 1300, r: 0.012 }), rt = doc('randT', { x: 1560, y: 250, w: 640, r: 0.05, torn: true }), rp = doc('randP', { key: 'randP17', x: 1120, y: 1030, w: 1050, r: 0.02, torn: true });
-  const cm = VX.camera(cam(960, 540, 1.0), [{ at: W('s7d', 'need') - 0.3, to: cam(930, 600, 1.15), ease: 'find', dur: 0.7 }])(lt); VX.desk(c, cm);
-  VX.world(c, cm, () => { rt.draw(c); rp.draw(c); wm.draw(c); wt.draw(c);
-    wm.local(c, () => { const r = sr(wm, 'wayM', [1354, 2350, 142, 53]); VX.circle(c, r.x + r.w / 2, r.y + r.h / 2, r.w * 0.72, r.h * 0.95, lt, W('s7d', 'enormous'), 0.75, { col: '#e0524d' }); const u = sr(wm, 'wayM', part([740, 2575, 1118, 38], 0.27, 0.69)); VX.underline(c, u.x, u.y + u.h + 2, u.x + u.w, lt, W('s7d', 'real'), 0.6, { col: '#e0524d', lw: 3.5 }); }); });
-  VX.layer(c, cm, 2, () => VX.label(c, 'Self-driving cars', 170, 190, { size: 54, t: lt, at: W('s7d', 'Self') - 0.1, r: 0.02 })); }
-
 // 18 the long strip of miles, one red circle
-const road = () => P('road', () => [0, 1, 2].map(k => VX.sheet({ key: 'rw_road' + k, x: 2700 + k * 60, y: 560 + k * 170, w: 5600, h: 140, r: [0.004, -0.003, 0.005][k], res: 1.6, tint: k === 1 ? '#EEEDED' : '#E4DCCF', paint(g, w, h) { g.fillStyle = C.ink; for (let x = 20, i = 0; x < w; x += 14, i++) g.fillRect(x, 0, i % 10 ? 1.5 : 3, i % 10 ? (i % 5 ? 16 : 28) : 44); g.strokeStyle = 'rgba(29,26,22,.6)'; g.lineWidth = 4; g.setLineDash([46, 34]); g.beginPath(); g.moveTo(0, h * 0.66); g.lineTo(w, h * 0.66); g.stroke(); g.setLineDash([]); g.font = VX.font('cap', 20); g.fillStyle = 'rgba(29,26,22,.7)'; for (let x = 20; x < w; x += 560) g.fillText('REAL MILES', x + 8, 66); } })));
-function s18(c, s, lt) { const rd = road(), rp = doc('randP', { x: 4500, y: 250, w: 1180, r: 0.014, torn: true }), rt = doc('randT', { key: 'randT18', x: 760, y: 240, w: 1000, r: -0.02, torn: true });
-  const X = 4620, cm = VX.camera(cam(900, 560, 1.12), [{ at: 57.65, to: cam(X - 120, 560, 1.12), ease: 'pull', dur: 1.75 }])(lt); VX.desk(c, cm);
-  VX.world(c, cm, () => { rd.forEach(r => r.draw(c)); rt.draw(c); doc('wayM', { key: 'wayM18', x: 1850, y: 260, w: 1150, r: 0.015 }).draw(c); doc('wayT', { key: 'wayT18', x: 2980, y: 270, w: 1000, r: -0.02 }).draw(c); doc('randP', { key: 'randP18b', x: 3700, y: 1010, w: 900, r: -0.02, torn: true }).draw(c); rp.draw(c);
-    const m = rd[1].pt(X - 2760 + 2800, 92); c.fillStyle = C.redHi; c.beginPath(); c.arc(m[0], m[1], 7, 0, 7); c.fill(); VX.circle(c, m[0], m[1], 58, 46, lt, W('s7d', 'most') - 0.1, 0.8);
-    rp.local(c, () => hl(c, rp, 'randP', part([1142, 1671, 1228, 50], 0.2, 0.385), lt, W('s7d', 'rare'), WE('s7d', 'rare'))); VX.string(c, [m[0] + 30, m[1] - 40], rp.pt(380, 330), lt, W('s7d', 'are'), 0.5, { sag: 0.04 }); });
-  VX.layer(c, cm, 2, () => { VX.label(c, 'RAND · 2016', 300, 420, { size: 24, r: -0.02 }); VX.label(c, 'The mistakes that matter', X - 760, 815, { size: 46, t: lt, at: W('s7d', 'mistakes') + 0.6, r: -0.012 }); }); }
-
 // 19 economic policy: years later
 const MON = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
 const calPage = (m) => P('cal' + m, () => VX.sheet({ key: 'rw_cal' + m, x: 1500, y: 430, w: 520, h: 560, r: 0.03, paint(g, w, h) { g.fillStyle = C.redFill; g.fillRect(0, 0, w, 120); g.fillStyle = '#EEEDED'; g.font = VX.font('label', 74); g.textAlign = 'center'; g.fillText(MON[m], w / 2, 92); g.strokeStyle = 'rgba(29,26,22,.35)'; g.lineWidth = 1.5; for (let i = 0; i <= 7; i++) { g.beginPath(); g.moveTo(30 + i * 66, 150); g.lineTo(30 + i * 66, 530); g.stroke(); } for (let j = 0; j <= 5; j++) { g.beginPath(); g.moveTo(30, 150 + j * 76); g.lineTo(492, 150 + j * 76); g.stroke(); } g.fillStyle = '#171716'; for (const x of [130, 390]) { g.beginPath(); g.arc(x, 22, 9, 0, 7); g.fill(); } } }));
-function s19(c, s, lt) { const fed = P('fed3', () => VX.print({ key: 'rw_fed3', src: 'fed.jpg', x: 660, y: 520, w: 1180, r: -0.015 })), tal = P('tally', () => VX.card({ key: 'rw_tally', x: 1500, y: 880, w: 560, h: 230, r: -0.03 }));
+function s19(c, s, lt) { const fed = P('fed3', () => VX.print({ key: 'rw_fed3', src: IMG('fed2'), x: 650, y: 530, w: 1140, r: -0.015, cell: 3.5 })), tal = P('tally', () => VX.card({ key: 'rw_tally', x: 1500, y: 880, w: 560, h: 230, r: -0.03 }));
   const t0 = W('s7e', 'You') , n = Math.max(0, Math.floor((VX.st(lt) - t0) * 24)), m = n % 12, yrs = Math.floor(n / 12);
   const cm = cam(960, 540, 1.0); VX.desk(c, cm);
   VX.world(c, cm, () => { fed.draw(c); const R = U.rng(5); for (let i = 0; i < Math.min(n, 14); i++) calPage((i * 5) % 12).at(1640 + (R() - .5) * 420, 640 + R() * 330, (R() - .5) * 0.9).draw(c); tal.draw(c); calPage((m + 1) % 12).at(1506, 436, 0.045).draw(c); calPage(m).draw(c);
     tal.local(c, () => { c.strokeStyle = C.redHi; c.lineWidth = 7; c.lineCap = 'round'; for (let i = 0; i < Math.min(yrs, 5); i++) { c.beginPath(); if (i < 4) { c.moveTo(170 + i * 52, 80); c.lineTo(164 + i * 52, 190); } else { c.moveTo(130, 170); c.lineTo(370, 95); } c.stroke(); } VX.type(c, 'years', 400, 160, { font: VX.font('hand', 54), size: 54, col: C.redHi, t: lt, at: W('s7e', 'years') }); }); });
-  VX.layer(c, cm, 2, () => { VX.label(c, 'Economic policy?', 110, 120, { size: 70, t: lt, at: W('s7e', 'economic') - 0.15, r: -0.018 }); VX.label(c, 'Did it work?', 150, 900, { size: 46, t: lt, at: W('s7e', 'whether') - 0.1, r: 0.012, rate: 22 }); }); }
+  VX.layer(c, cm, 2, () => { VX.label(c, 'Economic policy?', 110, 120, { size: 60, t: lt, at: W('s7e', 'economic'), r: -0.018 }); VX.label(c, 'Did it work?', 150, 900, { size: 46, t: lt, at: W('s7e', 'whether'), r: 0.012 }); }); }
 
 // 20 the fork: the world you never see
 // 21–22 another AI as the judge
@@ -164,21 +150,21 @@ function s04(c, s, lt) { const h = strip(HERO), e = h.pt(SW - 60, SH / 2);
   VX.world(c, cm, () => { flood(0).draw(c); for (let i = 0; i < NS; i++) strip(i).draw(c);
     const R = U.rng(31); for (let i = 0; i < 14; i++) { const x = 300 + R() * 1320, y = 60 + R() * 960, r = (R() < .5 ? -1 : 1) * (0.05 + R() * 0.09); if (VX.on(lt, 9.0 + i * 0.12)) strip((i * 5) % NS).at(x, y, r).draw(c); } });
   VX.layer(c, cm, 2, () => flood(1).draw(c));
-  VX.layer(c, cm, 4, () => VX.label(c, 'A huge number of tries', 960, 560, { size: 132, t: lt, at: W('s7a', 'huge') - 0.15, align: 'center', r: -0.015, rate: 20 })); }
+  VX.layer(c, cm, 4, () => VX.label(c, 'A huge number of tries', 960, 560, { size: 100, t: lt, at: W('s7a', 'huge'), align: 'center', r: -0.015 })); }
 
 // 10 the real world: every try costs something
 function s10(c, s, lt) { const p = W9(), cm = VX.camera(cam(760, 580, 1.3), [{ at: 30.0, to: [-40, -30, 3180, 1790], ease: 'pull', dur: 1.45, fill: 1, sy: 540 }])(lt); VX.desk(c, cm);
   const ts = [[p.t1, p.robot.pt(1090, 70), W('s7b', 'every')], [p.t2, p.drug.pt(330, 150), W('s7b', 'try')], [p.t3, p.fed.pt(960, 120), W('s7b', 'costs')]];
   VX.world(c, cm, () => { drawW9(c, lt, false); p.robot.draw(c); p.fed.draw(c); p.drug.draw(c); if (VX.on(lt, W('s7b', 'nearly') - 0.05)) p.free.draw(c); });
   VX.layer(c, cm, 2, () => { ts.forEach(([t, a, at]) => { if (VX.on(lt, at)) t.draw(c); VX.string(c, a, t.hole(), lt, at - 0.4, 0.4, { sag: 0.1 }); });
-    VX.label(c, 'In math', 870, 230, { size: 64, r: -0.02 }); VX.label(c, 'In the real world', 1360, 100, { size: 120, t: lt, at: W('s7b', 'In', 1), r: -0.012 });
-    const m = VX.label(c, 'Every try costs something', 1480, 950, { size: 84, t: lt, at: W('s7b', 'every'), r: -0.008, rate: 18 }); VX.underline(c, 1490, 950 + m.h / 2 + 22, 1480 + m.w * 0.97, lt, W('s7b', 'something') + 0.3, 0.5, { lw: 8 }); }); }
+    VX.label(c, 'In math', 870, 230, { size: 48 * 1.3 / cm.z, r: -0.02 }); VX.label(c, 'In the real world', 1360, 100, { size: 104, t: lt, at: W('s7b', 'In', 1), r: -0.012 });
+    const m = VX.label(c, 'Every try costs something', 1480, 950, { size: 84, t: lt, at: W('s7b', 'every'), r: -0.008, lead: 0, rate: 20 }); VX.underline(c, 1490, 950 + m.h / 2 + 22, 1480 + m.w * 0.97, lt, W('s7b', 'something') + 0.3, 0.5, { lw: 8 }); }); }
 
 // 11 robots, the clearest case
-function s11(c, s, lt) { const rb = P('robot3', () => VX.print({ key: 'rw_robot3', src: IMG('robot'), x: 830, y: 540, w: 1400, r: -0.012, cell: 6 })), gbT = doc('gbT', { key: 'gbT11', x: 1600, y: 860, w: 760, r: 0.05, torn: true }), sci = doc('sci', { key: 'sci11', x: 1650, y: 230, w: 600, r: -0.04, torn: true });
+function s11(c, s, lt) { const rb = P('robot3', () => VX.print({ key: 'rw_robot3', src: IMG('robot2'), x: 830, y: 540, w: 1400, r: -0.012, cell: 3.5 })), gbT = doc('gbT', { key: 'gbT11', x: 1600, y: 860, w: 760, r: 0.05, torn: true }), sci = doc('sci', { key: 'sci11', x: 1650, y: 230, w: 600, r: -0.04, torn: true });
   const cm = cam(960, 540, 1.0); VX.desk(c, cm);
-  VX.world(c, cm, () => { rb.draw(c); sci.draw(c); gbT.draw(c); rb.local(c, () => VX.circle(c, 925, 850, 130, 105, lt, W('s7c', 'clearest') - 0.2, 0.7)); });
-  VX.layer(c, cm, 2, () => VX.label(c, 'Robots', 190, 130, { size: 110, t: lt, at: W('s7c', 'Robots') - 0.1, r: -0.02 })); }
+  VX.world(c, cm, () => { rb.draw(c); sci.draw(c); gbT.draw(c); rb.local(c, () => VX.circle(c, 905, 790, 150, 120, lt, W('s7c', 'clearest') - 0.2, 0.7)); });
+  VX.layer(c, cm, 2, () => VX.label(c, 'Robots', 190, 130, { size: 62, r: -0.02 })); }
 
 // 15 headlines + NPR transcript: strap cameras to people's heads
 function s15(c, s, lt) { const ew = doc('ewH', { x: 690, y: 350, w: 1260, r: -0.02, tape: [[80, 4, -0.5], [1170, 4, 0.5]] }), dw = doc('dawnH', { key: 'dawnH15', x: 1500, y: 215, w: 800, r: 0.03, torn: true }), nt = doc('nprT', { key: 'nprT15', x: 1340, y: 815, w: 1100, r: 0.012, torn: true }), np = doc('nprH', { x: 440, y: 890, w: 820, r: -0.015, torn: true });
@@ -187,11 +173,11 @@ function s15(c, s, lt) { const ew = doc('ewH', { x: 690, y: 350, w: 1260, r: -0.
     ew.local(c, () => { hl(c, ew, 'ewH', part([547, 403, 1038, 100], 0.56, 1), lt, W('s7c', 'strap'), W('s7c', 'cameras')); hl(c, ew, 'ewH', [544, 503, 921, 80], lt, W('s7c', 'cameras'), W('s7c', 'heads')); hl(c, ew, 'ewH', part([547, 603, 766, 80], 0, 0.33), lt, W('s7c', 'heads'), WE('s7c', 'heads')); });
     nt.local(c, () => hl(c, nt, 'nprT', [812, 2407, 476, 42], lt, W('s7c', 'strap'), WE('s7c', 'heads')));
     VX.string(c, ew.pt(1100, 440), nt.pt(60, 200), lt, 46.2, 0.6, { sag: 0.12 }); });
-  VX.layer(c, cm, 2, () => { VX.label(c, 'eWeek · Jul 6, 2026', 80, 96, { size: 28, r: -0.02 }); VX.label(c, 'Dawn / AFP · Jun 11, 2026', 1230, 395, { size: 28, r: 0.03, t: lt, at: 46.2 }); VX.label(c, 'NPR · May 27, 2026', 1380, 622, { size: 28, r: 0.012, t: lt, at: 46.5 }); }); }
+  VX.layer(c, cm, 2, () => { VX.label(c, 'eWeek.com · Jul 6, 2026', 80, 92, { size: 32, r: -0.02 }); VX.label(c, 'Dawn / AFP · Jun 11, 2026', 1200, 395, { size: 32, r: 0.03 }); VX.label(c, 'NPR · May 27, 2026', 1380, 620, { size: 32, r: 0.012 }); }); }
 
 // 16 hands, chores, factory work, training data
 function s16(c, s, lt) { const n1 = doc('nprT', { key: 'nprT16', x: 780, y: 320, w: 1300, r: -0.012, torn: true }), n2 = doc('nprT2', { x: 850, y: 730, w: 1300, r: 0.014, torn: true }),
-    dh = doc('dawnH', { key: 'dawnH16', x: 2170, y: 330, w: 1250, r: -0.012, torn: true }), db = doc('dawnB', { x: 2250, y: 590, w: 1340, r: 0.012, torn: true }), ed = doc('ewD', { x: 2050, y: 720, w: 1150, r: -0.02 }), eb = doc('ewB', { x: 2210, y: 870, w: 1340, r: 0.01, torn: true });
+    dh = doc('dawnH', { key: 'dawnH16', x: 2170, y: 262, w: 1250, r: -0.012, torn: true }), db = doc('dawnB', { x: 2250, y: 640, w: 1340, r: 0.012, torn: true }), ed = doc('ewD', { x: 2050, y: 765, w: 1150, r: -0.02 }), eb = doc('ewB', { x: 2210, y: 900, w: 1340, r: 0.01, torn: true });
   const cm = VX.camera(cam(810, 520, 1.3), [{ at: W('s7c', 'and', 1) - 0.25, to: cam(2190, 580, 1.2), ease: 'find', dur: 0.75 }])(lt); VX.desk(c, cm);
   VX.world(c, cm, () => { doc('nprH', { key: 'nprH16', x: 420, y: 980, w: 800, r: -0.03, torn: true }).draw(c); doc('ewH', { key: 'ewH16', x: 1360, y: 1010, w: 700, r: 0.04 }).draw(c);
     n1.draw(c); n2.draw(c); dh.draw(c); ed.draw(c); eb.draw(c); db.draw(c);
@@ -201,7 +187,7 @@ function s16(c, s, lt) { const n1 = doc('nprT', { key: 'nprT16', x: 780, y: 320,
     db.local(c, () => hl(c, db, 'dawnB', part([945, 4823, 1571, 42], 0.31, 0.5), lt, W('s7c', 'factory'), WE('s7c', 'work')));
     ed.local(c, () => hl(c, ed, 'ewD', part([543, 844, 1309, 47], 0.37, 1), lt, W('s7c', 'just'), W('s7c', 'training')));
     eb.local(c, () => { const r = sr(eb, 'ewB', part([540, 1816, 1461, 44], 0.5, 1)); VX.underline(c, r.x, r.y + r.h + 1, r.x + r.w, lt, W('s7c', 'training'), 0.6, { lw: 3.5 }); }); });
-  VX.layer(c, cm, 2, () => VX.label(c, 'Just to make training data', 1610, 505, { size: 44, t: lt, at: W('s7c', 'just') - 0.2, r: -0.012, rate: 22 })); }
+  VX.layer(c, cm, 2, () => VX.label(c, 'Just to make training data', 1640, 540, { size: 40, t: lt, at: W('s7c', 'training'), r: -0.008, lead: 0.7, rate: 36 })); }
 
 // 20 the fork: the world you never see (the empty place is the biggest thing on the desk)
 function s20(c, s, lt) { const fed = P('fed4', () => VX.print({ key: 'rw_fed4', src: 'fed.jpg', x: 380, y: 570, w: 680, r: -0.02 })), got = P('got', () => VX.graph({ key: 'rw_got', x: 1090, y: 215, w: 540, h: 330, r: 0.03, dom: [0, 1], rng: [0, 1] })), ft = tag('tgot', '', 'WHAT HAPPENED', 1420, 110, -0.02, 54), ne = tag('tne', 'THE WORLD WHERE YOU DID', 'SOMETHING ELSE', 1420, 690, -0.025, 88), nv = tag('tnv', '', 'NEVER SEEN', 1640, 872, 0.03, 54);
@@ -229,9 +215,31 @@ const drawW21 = (c, lt, graphs) => { const p = W21(); STR21.forEach(([x, y, r], 
   if (VX.on(lt, W('s7f', 'judge'))) p.sc.draw(c);
   if (!graphs) return p; const X = p.g.X, Y = p.g.Y, up = (i) => 0.3 + 0.62 * Math.pow(i / 30, 0.85);
   p.g.draw(c); p.g.local(c, () => { const R = U.rng(9), pts = []; for (let i = 0; i <= 30; i++) pts.push([X(i / 30 * 0.93), Y(0.3 + (R() - .5) * 0.035)]); VX.plot(c, pts, Math.min(1, Math.max(0, (VX.st(lt) - W('s7f', 'without')) / (WE('s7f', 'better') - 0.25 - W('s7f', 'without')))), { col: C.ink, lw: 6 }); });
-  p.g.local(c, () => { const R = U.rng(8), pts = []; for (let i = 0; i <= 30; i++) pts.push([X(i / 30 * 0.93), Y(up(i) + (i ? (R() - .5) * 0.04 : 0))]); VX.plot(c, pts, Math.min(1, Math.max(0, (VX.st(lt) - W('s7f', 'learn')) / (WE('s7f', 'judge', 1) - W('s7f', 'learn')))), { lw: 7 });
+  p.g.local(c, () => { const R = U.rng(8), pts = []; for (let i = 0; i <= 30; i++) pts.push([X(i / 30 * 0.93), Y(up(i) + (i ? (R() - .5) * 0.04 : 0))]); VX.plot(c, pts, Math.min(1, Math.max(0, (VX.st(lt) - 73.45) / (WE('s7f', 'judge', 1) - 73.45))), { lw: 7 });
     VX.circle(c, X(0.93) + 2, (Y(0.92) + Y(0.3)) / 2, 78, (Y(0.3) - Y(0.92)) / 2 + 40, lt, WE('s7f', 'better') - 0.55, 0.5); });
-  const a = p.g.pt(X(0.12), Y(0.9)), b = p.g.pt(X(0.36), Y(0.14)); VX.label(c, "The judge's score", a[0], a[1], { size: 40, t: lt, at: 73.7, r: -0.01 }); VX.label(c, 'Actually better?', b[0], b[1], { size: 40, t: lt, at: W('s7f', 'without'), r: -0.01, rate: 20 }); return p; };
+  const a = p.g.pt(X(0.12), Y(0.9)), b = p.g.pt(X(0.36), Y(0.14)); VX.label(c, "The judge's score", a[0], a[1], { size: 40, r: -0.01 }); VX.label(c, 'Actually better?', b[0], b[1], { size: 40, t: lt, at: W('s7f', 'actually'), r: -0.01 }); return p; };
 function s21(c, s, lt) { const cm = cam(960, 370, 1.12); VX.desk(c, cm); VX.world(c, cm, () => drawW21(c, lt, false)); }
 function s22(c, s, lt) { const cm = cam(950, 850, 1.22); VX.desk(c, cm); VX.world(c, cm, () => drawW21(c, lt, true)); }
+// 17–18 self-driving: real miles, and the one that matters is rare
+const mileStrip = (c, y, h, pos, tint, sp, x0 = -40, x1 = 1960) => { c.save(); c.shadowColor = 'rgba(0,0,0,.3)'; c.shadowBlur = 10; c.shadowOffsetX = 3; c.shadowOffsetY = 6; c.fillStyle = tint; c.fillRect(x0, y - h / 2, x1 - x0, h); c.restore();
+  c.save(); c.beginPath(); c.rect(x0, y - h / 2, x1 - x0, h); c.clip(); c.fillStyle = C.ink; const t = sp / 10, i0 = Math.floor((x0 + pos) / t);
+  for (let i = i0; i * t - pos < x1; i++) { const x = i * t - pos, big = i % 10 === 0; c.fillRect(x, y - h / 2, big ? h * 0.022 : h * 0.01, big ? h * 0.36 : i % 5 ? h * 0.13 : h * 0.22); if (big && i >= 0) { c.font = VX.font('num', h * 0.3); c.textBaseline = 'alphabetic'; c.fillText(VX.fmt(i / 10 + 1), x + h * 0.06, y + h * 0.2); c.save(); c.globalAlpha = 0.7; c.font = VX.font('cap', h * 0.1); c.letterSpacing = (h * 0.012) + 'px'; c.fillText('REAL MILES', x + h * 0.07, y + h * 0.38); c.restore(); } }
+  c.strokeStyle = 'rgba(29,26,22,.45)'; c.lineWidth = h * 0.012; c.setLineDash([h * 0.2, h * 0.14]); c.lineDashOffset = pos; c.beginPath(); c.moveTo(x0, y + h * 0.44); c.lineTo(x1, y + h * 0.44); c.stroke(); c.restore(); };
+function s17(c, s, lt) { const rt = doc('randT', { x: 640, y: 330, w: 1200, r: -0.012, tape: [[80, 4, -0.5], [1110, 4, 0.5]] }), wm = doc('wayM', { x: 1420, y: 560, w: 960, r: 0.02 }), rp = doc('randP', { key: 'randP17', x: 530, y: 715, w: 980, r: -0.015, torn: true }), wt = doc('wayT', { x: 1560, y: 250, w: 640, r: 0.03 });
+  const cm = cam(960, 540, 1.0); VX.desk(c, cm);
+  VX.world(c, cm, () => { mileStrip(c, 872, 190, 0, '#E4DCCF', 300); rt.draw(c); wt.draw(c); rp.draw(c); wm.draw(c);
+    rt.local(c, () => { const a = sr(rt, 'randT', [449, 541, 1433, 61]), b = sr(rt, 'randT', [444, 623, 822, 61]); VX.underline(c, a.x, a.y + a.h + 2, a.x + a.w, lt, W('s7d', 'need'), 0.45, { lw: 4 }); VX.underline(c, b.x, b.y + b.h + 2, b.x + b.w, lt, W('s7d', 'need') + 0.4, 0.3, { lw: 4, seed: 4 }); });
+    wm.local(c, () => { const r = sr(wm, 'wayM', [1354, 2350, 142, 53]); VX.circle(c, r.x + r.w / 2, r.y + r.h / 2, r.w * 0.72, r.h * 0.95, lt, W('s7d', 'enormous'), 0.7, { col: '#e0524d' }); });
+    rp.local(c, () => { hl(c, rp, 'randP', [1141, 1799, 1315, 42], lt, W('s7d', 'real'), WE('s7d', 'miles')); }); });
+  VX.layer(c, cm, 2, () => { VX.label(c, 'Self-driving cars', 760, 112, { size: 54, t: lt, at: W('s7d', 'Self'), r: -0.012 }); VX.label(c, 'RAND · 2016', 60, 108, { size: 30, r: -0.012 }); VX.label(c, 'Waymo · June 2026', 1500, 712, { size: 30, r: 0.02 }); }); }
+function s18(c, s, lt) { const rp = doc('randP', { key: 'randP18', x: 640, y: 330, w: 1180, r: -0.012, torn: true }), wm = doc('wayM', { key: 'wayM18', x: 1440, y: 300, w: 980, r: 0.025 }), rt = doc('randT', { key: 'randT18', x: 1500, y: 905, w: 760, r: 0.03, torn: true });
+  const D = 30000, q = Math.min(1, Math.max(0, (lt - 57.6) / 2.1)), e = 1 - Math.pow(1 - q, 4), pos = D * e, X = 1230, tx = D + X - pos, cm = cam(960, 540, 1.0); VX.desk(c, cm);
+  VX.world(c, cm, () => { mileStrip(c, 872, 130, pos * 0.55 + 90, '#EEEDED', 200); mileStrip(c, 620, 270, pos, '#E4DCCF', 300);
+    if (tx < 2000) { c.fillStyle = C.redHi; c.fillRect(tx - 5, 620 - 135, 10, 270 * 0.62); }
+    rt.draw(c); wm.draw(c); rp.draw(c);
+    wm.local(c, () => { const r = sr(wm, 'wayM', [1354, 2350, 142, 53]); VX.circle(c, r.x + r.w / 2, r.y + r.h / 2, r.w * 0.72, r.h * 0.95, lt, 0, 0.01, { col: '#e0524d' }); });
+    VX.circle(c, X, 590, 74, 118, lt, W('s7d', 'are') - 0.15, 0.55);
+    const a = rp.pt(...Object.values(sr(rp, 'randP', part([1142, 1671, 1228, 50], 0.29, 0.3))).slice(0, 2)); VX.string(c, [X - 20, 480], [a[0], a[1] + 40], lt, W('s7d', 'rare') - 0.35, 0.35, { sag: 0.05 });
+    rp.local(c, () => hl(c, rp, 'randP', part([1142, 1671, 1228, 50], 0.2, 0.385), lt, W('s7d', 'rare'), WE('s7d', 'rare'))); });
+  VX.layer(c, cm, 2, () => { VX.label(c, 'The mistakes that matter', 90, 782, { size: 46, t: lt, at: W('s7d', 'mistakes'), r: -0.01 }); VX.label(c, 'RAND · 2016', 70, 196, { size: 30, r: -0.012 }); }); }
 })();

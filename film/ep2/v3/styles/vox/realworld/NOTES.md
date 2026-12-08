@@ -71,3 +71,19 @@ See the end of this file (filled in after the render).
 - After the bottom-band fix only the three positions changed; the gate was run again on the final render (see `deliver/`).
 - Also still in the bottom band: the red hand-written "years" on the tally card in shot 19 (a pen note on a prop). In shot 22 the judge card's second line is partly covered by the graph paper (intended overlap).
 - `sheet.jpg` cells are about 1.5 s after the 3 s marks (ffmpeg `fps=1/3` picks the middle of each interval).
+
+## Review round 1 (2026-12-08, after `审片/review.md`)
+
+Fixed:
+- **#12 self-driving (276.4–283.9, shots 17–18):** rebuilt. Shot 17 is now a dense desk: the RAND title page ("How Many Miles of Driving Would It Take to Demonstrate Autonomous Vehicle Reliability?" underlined on "need"), the Waymo clipping with "271.3M" circled on "enormous", the RAND passage with "hundreds of millions of miles" highlighted on "real miles", and a numbered mile strip along the bottom. Shot 18: the mile strip runs fast under a still camera (the count reaches 105), stops on one red tick, which is circled before "rare"; a string goes to the RAND passage and "rare events" is highlighted on "rare". No car photo: the photo fetch was blocked (`assets/found/photos/STATUS.txt`). The mile numbers on the strip are illustrative print on a prop, not a statistic.
+- **#10:** "THE MISTAKES THAT MATTER" sits fully inside the frame and is complete on "mistakes".
+- **#2:** the source tag reads "EWEEK.COM · JUL 6, 2026"; all three source tags in that shot are there at the cut.
+- **#13:** no new photos landed, so the full-frame robot shot uses a different crop with a finer halftone (`cell: 3.5`) and the economic-policy shot uses a tight crop of the Fed façade, also at 3.5. The chapter card and the "every try costs" frame keep the original prints.
+- **#17:** labels follow the kit change (complete on their word). Names and source tags are there at the cut (Karpathy, Dwarkesh, xAI, Goldberg, eWeek/Dawn/NPR, RAND, Waymo, "The judge's score"). Oversized labels were brought down ("BRUTE FORCE", "ROBOTS", "A HUGE NUMBER OF TRIES", "IN MATH", "ONE SCORE" is counter-scaled against the zoom).
+- **#25:** the Dwarkesh video frame is cropped above the burned-in subtitle; the title strip is a separate clipping below it. No "OpenAI founding member" tag (no document on screen says it).
+- **#26:** shot 8 shows only the quoted paragraph; "XAI · GROK 4" sits above the paper edge, beside the Grok 4 title clipping.
+- **#27:** "JUST TO MAKE TRAINING DATA" sits in the gap between the Dawn headline clipping and the body sentence, complete on "training".
+- **296 s:** the red "judge's score" line starts as the shot opens and reaches the top on "judge".
+
+Not changed: 263.7–265 (100,000 YEARS), 288.6–291.5 (empty taped frame) and the 297–300 ending are as before, apart from the earlier start of the red line.
+Not fixed: shot 8 leaves the bottom ~15 % of the frame as desk; shot 18 has a bare band along the top; the new shots 17–18 were not run through qa.py (only the gate).

@@ -20,10 +20,10 @@ const pieces = () => P || (P = {
   site: VX.doc({ key: 'ck_site', src: 'found/s5a-lean-site-home.png', crop: [330, 520, 2900, 1500], x: 1040, y: 600, w: 1560, r: -0.012, res: 3, tape: [[60, 2, -0.5, 80], [1500, 2, 0.5, 80]] }),
   tweet: VX.doc({ key: 'ck_tweet', src: 'leantweet-top.jpg', x: 300, y: 1040, w: 700, r: 0.05, torn: true }),
   stmtS: VX.doc({ key: 'ck_stmtS', src: 'leanstatement.jpg', x: 0, y: 0, w: 760, r: 0.04 }),
-  vakilFull: VX.doc({ key: 'ck_vakF', src: 'vakil.jpg', x: Z(1) + 1330, y: 640, w: 900, r: 0.045 }),
+  vakilFull: VX.doc({ key: 'ck_vakF', src: 'vakil.jpg', crop: [0, 130, 1520, 1670], x: Z(1) + 1330, y: 640, w: 900, r: 0.045 }),
   vakil: VX.doc({ key: 'ck_vak', src: 'vakil-crop.jpg', x: Z(1) + 730, y: 400, w: 1260, r: -0.018, res: 3, margin: 16, tape: [[50, 2, -0.5, 80], [1210, 2, 0.5, 80]] }),
   cal: VX.sheet({ key: 'ck_cal', x: 0, y: 0, w: 300, h: 326, paint: (g, w, h) => { g.scale(w / 230, w / 230); paintCal(g, 230, 250); } }),
-  years: VX.cutNumerals({ key: 'ck_years', text: 'YEARS', x: Z(1) + 1340, y: 830, size: 200, r: 0.03, seed: 12 }),
+  years: VX.cutNumerals({ key: 'ck_years', text: 'YEARS', x: Z(1) + 1360, y: 880, size: 190, r: 0.03, seed: 12 }),
   primes: VX.doc({ key: 'ck_primes', src: 'found/s5a-lean-proof-infinite-primes-page.png', crop: [640, 1640, 1700, 1000], x: Z(2) + 960, y: 590, w: 1700, r: -0.008, res: 2, tape: [[70, 2, -0.5, 80], [1630, 2, 0.5, 80]] }),
   feed: VX.feed({ key: 'ck_feed', x: Z(3) + 250, y: -190, w: 560, r: -0.95 }),
   feed2: VX.feed({ key: 'ck_feed2', x: Z(3) + 3520, y: 180, w: 560, r: 0.35 }),
@@ -72,7 +72,7 @@ function tallies(c, n, x, y, cols, o = {}) { const gw = o.gw || 132, rh = o.rh |
   for (let i = 0; i < n; i++) { const g = Math.floor(i / 5), k = i % 5, gx = x + (g % cols) * gw, gy = y + Math.floor(g / cols) * rh, j = (R() - .5) * 6, j2 = (R() - .5) * 6; c.beginPath();
     if (k < 4) { c.moveTo(gx + k * 20 + j, gy + j2); c.lineTo(gx + k * 20 + j2 * 0.6, gy + hh + j); } else { c.moveTo(gx - 14, gy + hh * 0.78 + j); c.lineTo(gx + 76, gy + hh * 0.2 + j2); } c.stroke(); } c.restore(); }
 const feedRow = (ticked, num = (i) => i + 1) => (c, i, y, rowH) => { const ind = ((i * 7) % 4) * 24, w = 90 + ((i * 37) % 9) * 30; c.fillStyle = 'rgba(29,26,22,.62)'; c.font = VX.font('cap', 14); c.textBaseline = 'middle'; c.fillText(VX.fmt(num(i)), 44, y + 12);
-  c.fillStyle = 'rgba(29,26,22,.5)'; c.fillRect(150 + ind, y + 8, Math.min(w, 330 - ind), 6); if ((i * 13) % 5 === 0) c.fillRect(150 + ind + Math.min(w, 330 - ind) + 12, y + 8, 34, 6); if (i < ticked) VX.tick(c, 500, y + 11, 19, 1, 0, { lw: 4.5 }); };
+  c.fillStyle = 'rgba(29,26,22,.5)'; c.fillRect(150 + ind, y + 8, Math.min(w, 330 - ind), 6); if ((i * 13) % 5 === 0) c.fillRect(150 + ind + Math.min(w, 330 - ind) + 12, y + 8, 34, 6); if (i < ticked) { c.strokeStyle = 'rgba(29,26,22,.5)'; c.lineWidth = 3.2; c.lineCap = 'round'; c.lineJoin = 'round'; c.beginPath(); c.moveTo(491, y + 11); c.lineTo(497, y + 18); c.lineTo(511, y + 3); c.stroke(); } };
 const FEED2_ROWS = 57, feed2Ticked = (lt) => Math.floor(clamp((st(lt) - CUT.unread - 0.3) / 2.6) * (FEED2_ROWS + 1));
 const feedLen = (lt) => 760 + 2600 * MO.cubicOut(clamp((st(lt) - 15.25) / 2.3));
 const feedTicked = (lt) => Math.floor(clamp((st(lt) - 15.5) / 6.2) ** 0.8 * 150);
@@ -88,9 +88,9 @@ function shotTagline(c, s, lt) { const p = pieces(), cam = VX.camera(p.site.rect
     const b = SR(p.site, [559, 1086, 300, 47]); VX.underline(c, b.x, b.y + b.h + 3, b.x + b.w, lt, W('s5a', 'lets'), 0.5); }); }); }
 function shotHuman(c, s, lt) { const p = pieces(), cam = VX.camera(F([Z(1) + 60, 30, 1800, 1012]), [])(lt), n = Math.floor(clamp((st(lt) - W('s5a', 'and')) * 12, 0, 22)), R = U.rng(5);
   VX.desk(c, cam); VX.world(c, cam, () => { p.vakilFull.draw(c); p.site.at(Z(1) + 380, 1230, 0.04).draw(c); p.vakil.draw(c);
-    p.vakil.local(c, () => { hlS(c, p.vakil, [6, 250, 540, 36], lt, W('s5a', 'by'), W('s5a', 'and') - 0.1); });
-    for (let i = 0; i < 22; i++) { const x = Z(1) + 930 + (i % 6) * 160 + (R() - .5) * 70, y = 760 + Math.floor(i / 6) * 60 + (R() - .5) * 80, r = (R() - .5) * 0.7; if (i < n) p.cal.at(x, y, r).draw(c); }
-    VX.label(c, 'Read by experts', Z(1) + 120, 640, { t: lt, at: W('s5a', 'experts') }); });
+    p.vakil.local(c, () => { hlS(c, p.vakil, [6, 250, 384, 36], lt, W('s5a', 'by'), W('s5a', 'and') - 0.1); });
+    for (let i = 0; i < 22; i++) { const x = Z(1) + 930 + (i % 6) * 160 + (R() - .5) * 70, y = 800 + Math.floor(i / 6) * 50 + (R() - .5) * 70, r = (R() - .5) * 0.7; if (i < n) p.cal.at(x, y, r).draw(c); }
+    VX.label(c, 'Another proof · checked by hand', Z(1) + 120, 640, {}); if (VX.on(lt, W('s5a', 'that'))) { const nt = p.note.at(Z(1) + 640, 745, -0.04); nt.draw(c); nt.local(c, () => hand(c, 'months…', 22, 66, lt, W('s5a', 'that') + 0.05, 60, 0)); } });
   if (VX.on(lt, W('s5a', 'years'))) layerZ(c, cam, 2.5, 1, () => p.years.draw(c)); }
 function shotProof(c, s, lt) { const p = pieces(), d = p.primes, bad = W('s5a', 'single'), cam = VX.camera(F(d.rectS(645, 1780, 1690, 860), 1), [{ at: W('s5a', 'If') - 0.05, to: d.rectS(690, 2090, 1440, 440), ease: 'punch', fill: 1, sy: 540 }])(lt);
   VX.desk(c, cam); VX.world(c, cam, () => { p.site.at(Z(2) + 300, -250, -0.03).draw(c); p.tweet.at(Z(2) + 1750, 1090, -0.04).draw(c); d.draw(c);
@@ -98,20 +98,20 @@ function shotProof(c, s, lt) { const p = pieces(), d = p.primes, bad = W('s5a', 
       const L = SR(d, [945, 2300, 741, 34]), x0 = L.x - 16, x1 = L.x + L.w + 16, y0 = L.y - 5, y1 = L.y + L.h + 5; penPath(c, [[x0 + 16, y0], [x0, y0], [x0, y1], [x0 + 16, y1]], lt, bad, 0.3); penPath(c, [[x1 - 16, y0], [x1, y0], [x1, y1], [x1 - 16, y1]], lt, bad + 0.3, 0.3);
       hand(c, "if this step didn't follow…", SR(d, [1330, 0, 1, 1]).x, L.y - 8, lt, W('s5a', 'step'), 50, -0.02);
       const sb = SR(d, [1800, 2400, 400, 110]); dashedBox(c, sb.x + sb.w / 2, sb.y + sb.h / 2, sb.w, sb.h); const q = SR(d, [735, 2300, 30, 33]); hand(c, '?', q.x - 2, q.y + q.h, lt, bad + 0.5, 60, 0); });
-    const lp = d.pt(...mid(SR(d, [1800, 2400, 400, 110]))); VX.label(c, 'Not accepted', lp[0] - 330, lp[1], { t: lt, at: W('s5a', 'it', 1) - 0.2, r: -0.06, rate: 20 }); }); }
+    const lp = d.pt(...mid(SR(d, [1800, 2400, 400, 110]))); VX.label(c, 'Not accepted', lp[0] - 330, lp[1], { t: lt, at: W('s5a', 'it', 1) - 0.2, r: -0.06 }); }); }
 
 // ---------------------------------------------------------------- s5b
 function feedDesk(c, p, lt) { p.stmtS.at(Z(3) + 1560, 170, 0.06).draw(c); p.tweet.at(Z(3) + 330, 1010, 0.06).draw(c); p.primes.at(Z(3) + 1500, 1900, -0.04).draw(c); p.stmt.at(Z(3) + 3300, 250, 0.05).draw(c);
   p.feed.drawLen(c, feedLen(lt), feedRow(feedTicked(lt))); p.feed2.drawLen(c, FEED2_ROWS * 22 + 6, feedRow(feed2Ticked(lt), (i) => 17374215 - (FEED2_ROWS - 1 - i))); p.waterloo.draw(c);
   p.feed2.local(c, () => VX.circle(c, 78, (FEED2_ROWS - 1) * 22 + 12, 62, 17, lt, W('s5b', 'all') - 0.3, 0.6, { lw: 4 })); }
-function feedCount(c, p, lt, cam) { const t0 = W('s5b', 'seventeen'), t1 = W('s5b', 'lines') + 0.1; if (st(lt) < t0) return; const v = VX.count(lt, t0, t1 - t0, 10000000, 17374215);
-  layerZ(c, cam, 2.5, 3, () => { numerals(v, Z(3) + 1000, 610, 230).draw(c); VX.label(c, 'lines of Lean', Z(3) + 1330, 800, { t: lt, at: W('s5b', 'million') + 0.2, r: -0.02, rate: 20 }); }); }
-function shotFeed(c, s, lt) { const p = pieces(), cam = VX.camera(F([Z(3) + 130, -120, 1150, 647]), [{ at: W('s5b', 'ran'), to: [Z(3) + 20, 30, 1920, 1080], sy: 540, ease: 'pull', dur: 1.5, fill: 1 }])(lt);
+function feedCount(c, p, lt, cam) { const t0 = W('s5b', 'This'), t1 = t0 + 1.55; if (st(lt) < t0) return; const v = VX.count(lt, t0, t1 - t0, 10000000, 17374215);
+  layerZ(c, cam, 2.5, 3, () => { numerals(v, Z(3) + 980, 600, 205).draw(c); VX.label(c, 'lines of Lean', Z(3) + 1160, 790, { t: lt, at: t1 + 0.1, r: -0.02, size: 48 }); }); }
+function shotFeed(c, s, lt) { const p = pieces(), cam = VX.camera(F([Z(3) + 180, 130, 1600, 900]), [{ at: CUT.feed + 0.1, to: [Z(3) + 20, 30, 1920, 1080], sy: 540, ease: 'pull', dur: 1.5, fill: 1 }])(lt);
   VX.desk(c, cam); VX.world(c, cam, () => feedDesk(c, p, lt)); feedCount(c, p, lt, cam); }
 function shotUnread(c, s, lt) { const p = pieces(), cam = VX.camera(F([Z(3) + 700, 260, 1800, 1012]), [{ at: CUT.unread + 0.1, to: [Z(3) + 1760, 440, 1760, 990], ease: 'find', dur: 1.3, fill: 1, sy: 540 }])(lt);
   VX.desk(c, cam); VX.world(c, cam, () => { feedDesk(c, p, lt); const d = p.waterloo;
-    d.local(c, () => { hlS(c, d, [1242, 333, 108, 38], lt, W('s5b', 'no'), W('s5b', 'had')); hlS(c, d, [122, 382, 388, 38], lt, W('s5b', 'had'), W('s5b', 'all')); });
-    const a = d.pt(0, 0); VX.label(c, 'No person had read it all', a[0] + 30, a[1] - 8, { t: lt, at: W('s5b', 'no') - 0.2, r: 0.025, rate: 20 }); });
+    d.local(c, () => { hlS(c, d, [200, 382, 310, 38], lt, W('s5b', 'no'), W('s5b', 'read')); });
+    const a = d.pt(0, 0); VX.label(c, 'No person had read it all', a[0] + 30, a[1] - 8, { t: lt, at: W('s5b', 'no') - 0.2, r: 0.025 }); });
   feedCount(c, p, lt, cam); }
 function stmtDesk(c, p, lt) { p.tweet.at(Z(4) + 1900, 330, 0.04).draw(c); p.waterloo.at(Z(4) + 2780, 560, -0.02).draw(c); p.stmt.draw(c); p.math.draw(c); }
 const STAMP_AT = W('s5b', 'checked');
@@ -120,12 +120,12 @@ function stmtPen(c, p, lt) { const d = p.stmt; d.local(c, () => { hlS(c, d, [195
 function shotStatement(c, s, lt) { const p = pieces(), d = p.stmt, cam = VX.camera(d.rectS(940, 360, 1720, 640), [{ at: STAMP_AT - 0.3, to: d.rectS(980, 900, 1600, 460), ease: 'punch', fill: 0.92 }])(lt);
   VX.desk(c, cam); VX.world(c, cam, () => { stmtDesk(c, p, lt); stmtPen(c, p, lt); }); }
 function shotStates(c, s, lt) { const p = pieces(), d = p.stmt, m = p.math, sAt = W('s5b', 'confirmed') - 0.1, a = d.pt(...mid(SR(d, [2000, 1410, 10, 40]))), b = m.pt(...mid(SR(m, [830, 770, 10, 20])));
-  const cam = VX.camera(d.rectS(940, 1150, 1720, 760), [{ at: sAt, to: [Z(4) + 1150, 560, 2300, 1100], ease: 'pull', dur: 1.0, fill: 1, sy: 540 }, { at: W('s5b', 'code') - 0.5, to: m.rectS(760, 500, 1620, 560), ease: 'find', dur: 0.8, fill: 1, sy: 540 }])(lt);
+  const cam = VX.camera(d.rectS(940, 1150, 1720, 760), [{ at: sAt, to: [Z(4) + 1150, 560, 2300, 1100], ease: 'pull', dur: 1.0, fill: 1, sy: 540 }, { at: W('s5b', 'code') - 0.5, to: m.rectS(760, 400, 1620, 600), ease: 'find', dur: 0.8, fill: 1, sy: 540 }])(lt);
   VX.desk(c, cam); VX.world(c, cam, () => { stmtDesk(c, p, lt); stmtPen(c, p, lt);
     d.local(c, () => hlS(c, d, [1090, 1407, 905, 44], lt, W('s5b', 'independent'), W('s5b', 'confirmed')));
     m.local(c, () => { hlS(c, m, [857, 759, 454, 32], lt, W('s5b', 'code'), W('s5b', 'states')); hlS(c, m, [885, 798, 1336, 32], lt, W('s5b', 'states'), VX.WE('s5b', 'hypothesis')); const e = SR(m, [2028, 794, 200, 40]); VX.circle(c, e.x + e.w / 2, e.y + e.h / 2, e.w * 0.6, e.h * 0.9, lt, W('s5b', 'hypothesis') + 0.3, 0.7); });
     VX.string(c, a, b, lt, sAt, 1.0, { sag: 0.1 });
-    const w0 = p.waterloo.at(Z(4) + 2780, 560, -0.02).pt(30, 0); VX.label(c, 'Independent re-check', w0[0], w0[1] - 4, { t: lt, at: W('s5b', 'independent') + 0.9, r: -0.02 });
+    const w0 = p.waterloo.at(Z(4) + 2780, 560, -0.02).pt(30, 0); VX.label(c, 'Independent re-check', w0[0], w0[1] - 4, { r: -0.02 });
     const m0 = m.pt(0, 0); VX.label(c, 'Mathlib: the statement', m0[0] + 150, m0[1] - 6, { t: lt, at: W('s5b', 'code') - 0.2, r: 0.014 }); }); }
 function shotPeer(c, s, lt) { const p = pieces(), cam = VX.camera(F([Z(5) - 560, 150, 1700, 956]), [{ at: CUT.peer + 0.05, to: [Z(5) - 60, 130, 1700, 956], ease: 'find', dur: 0.9, fill: 1, sy: 540 }])(lt), at = W('s5b', 'Peer'), sc = p.stmt.at(Z(5) - 250, 700, 0.05);
   VX.desk(c, cam); VX.world(c, cam, () => { sc.draw(c); sc.local(c, () => { const b = SR(p.stmt, [2230, 1095, 10, 10]); VX.stamp(c, 'Checked', b.x, b.y, { size: 92, r: -0.1 }); }); p.math.at(Z(5) + 2200, 190, -0.04).draw(c); p.waterloo.at(Z(5) + 2150, 1000, 0.05).draw(c); p.remark.draw(c); p.peer.draw(c);
@@ -138,37 +138,41 @@ function whyDesk(c, p, lt) { const o = Z(6); p.site.at(o + 3150, 40, 0.03).draw(
   const f = p.feed; c.save(); c.translate(Z(6) - Z(3) - 300, 0); f.drawLen(c, 2500, feedRow(200)); c.restore();
   p.stmt.at(o + 420, 1150, -0.04).local(c, () => { const b = SR(p.stmt, [2230, 1095, 10, 10]); VX.stamp(c, 'Checked', b.x, b.y, { size: 92, r: -0.1 }); });
   VX.string(c, [o + 1130, 1100], [o + 1030, 900], null, 0, 1); VX.string(c, [o + 2150, 700], [o + 2300, 620], null, 0, 1); VX.string(c, [o + 2180, 1150], [o + 2230, 1240], null, 0, 1); VX.string(c, [o + 1500, 330], [o + 1560, 560], null, 0, 1); }
-function taoLabels(c, lt) { const p = pieces(), x = TAO.x - TAO.w / 2 + 40, y = TAO.y - TAO.w * 0.5625 / 2 - 2; VX.label(c, 'Terence Tao', x, lt < CLIP_AT ? TAO.y - 190 : y, { t: lt, at: W('s6a', 'Tao'), rate: 20 }); VX.label(c, 'Harvard Science Book Talks, 16 Nov 2026', x + 330, y, { t: lt, at: CLIP_AT + 0.2, size: 24, rate: 30 });
-  if (VX.on(lt, W('s6a', 'finds')) && lt < CLIP_AT) { const n = p.note.at(TAO.x - 60, TAO.y + 130, -0.05); n.draw(c); n.local(c, () => hand(c, 'strange?', 26, 66, lt, W('s6a', 'strange') - 0.1, 62, 0)); } }
+// pen work ON the live clip: the slide's own phrases, in clip-frame px (the slide is static for the whole clip)
+function clipMarks(c, lt) { const t0 = CLIP_AT + 1.0; VX.hl(c, [1118, 332, 316, 42], lt, t0, t0 + 0.9); VX.hl(c, [1446, 332, 182, 42], lt, t0 + 2.5, t0 + 3.2); VX.hl(c, [812, 375, 430, 42], lt, t0 + 5.0, t0 + 6.0);
+  VX.underline(c, 1403, 518, 1672, lt, t0 + 7.3, 0.5, { lw: 6 }); VX.underline(c, 814, 561, 985, lt, t0 + 7.8, 0.4, { lw: 6 }); }
+function taoLabels(c, lt) { const p = pieces(), x = TAO.x - TAO.w / 2 + 40, y = TAO.y - TAO.w * 0.5625 / 2 - 2; VX.label(c, 'Terence Tao', x, y, {}); if (lt >= CLIP_AT) VX.label(c, 'Harvard Science Book Talks, 16 Nov 2026', x + 330, y, { size: 24 });
+  if (lt >= CLIP_AT) { const k = (TAO.w - 28) / 1920; c.save(); c.translate(TAO.x, TAO.y); c.rotate(TAO.r); c.scale(k, k); c.translate(-960, -540); clipMarks(c, lt); c.restore(); }
+  if (VX.on(lt, W('s6a', 'finds')) && lt < CLIP_AT) { const n = p.note.at(TAO.x - 250, TAO.y + 150, -0.05); n.draw(c); n.local(c, () => hand(c, 'strange?', 26, 66, lt, W('s6a', 'strange') - 0.1, 62, 0)); } }
 function shotWhy(c, s, lt) { const p = pieces(), cam = VX.camera(F([Z(6) + 900, 170, 1300, 731]), [{ at: CUT.why + 1.05, to: [Z(6) - 150, -130, 3400, 1912], ease: 'pull', dur: 1.4, fill: 1, sy: 540 }])(lt);
   VX.desk(c, cam); VX.world(c, cam, () => { whyDesk(c, p, lt); taoPrint(c, lt, TAO.x, TAO.y, TAO.w, TAO.r); });
   layerZ(c, cam, 2.5, 6, () => { numerals(17374215, Z(6) + 1560, 110, 230).draw(c); VX.chapterCard(c, 'Why math', Z(6) + 1180, 390, { t: lt - CUT.why }); }); }
-function shotTao(c, s, lt) { const p = pieces(), cam = VX.camera(F([Z(6) - 150, -130, 3400, 1912]), [{ at: CUT.tao + 0.05, to: [TAO.x - 640, TAO.y - 250, 800, 450], ease: 'find', dur: 0.9, fill: 1, sy: 540 }, { at: CLIP_AT, to: [TAO.x - 680, TAO.y - 402, 1360, 765], ease: 'cut', fill: 1, sy: 540 }])(lt);
+function shotTao(c, s, lt) { const p = pieces(), cam = VX.camera(F([Z(6) - 150, -130, 3400, 1912]), [{ at: CUT.tao + 0.05, to: [TAO.x - 640, TAO.y - 345, 1130, 636], ease: 'find', dur: 0.9, fill: 1, sy: 540 }, { at: CLIP_AT, to: [TAO.x - 680, TAO.y - 402, 1360, 765], ease: 'cut', fill: 1, sy: 540 }])(lt);
   VX.desk(c, cam); VX.world(c, cam, () => { whyDesk(c, p, lt); taoPrint(c, lt, TAO.x, TAO.y, TAO.w, TAO.r); taoLabels(c, lt); });
   layerZ(c, cam, 2.5, 6, () => { numerals(17374215, Z(6) + 1560, 110, 230).draw(c); VX.chapterCard(c, 'Why math', Z(6) + 1180, 390, { t: 99 }); }); }
-function shotClipFull(c, s, lt) { VX.clipFull(c, 4, VX.filmT(lt)); VX.label(c, 'Terence Tao', 56, 150, { t: lt, at: CUT.clipB + 0.1, rate: 30 }); VX.label(c, 'Harvard, 16 Nov 2026', 56, 197, { t: lt, at: CUT.clipB + 0.3, size: 24, rate: 30 }); }
+function shotClipFull(c, s, lt) { VX.clipFull(c, 4, VX.filmT(lt)); clipMarks(c, lt); VX.label(c, 'Terence Tao', 56, 150, {}); VX.label(c, 'Harvard, 16 Nov 2026', 56, 197, { size: 24 }); }
 
 // ---------------------------------------------------------------- s6b
 function shotLearn(c, s, lt) { const p = pieces(), o = Z(7), d = p.slide, cam = VX.camera(F([o + 0, 40, 1900, 1069]), [{ at: CUT.learn + 0.1, to: d.rectS(770, 280, 990, 300), ease: 'find', dur: 0.85, fill: 0.94, sy: 540 }])(lt);
   VX.desk(c, cam); VX.world(c, cam, () => { p.stmt.at(o + 2500, 900, 0.04).draw(c); p.math.at(o + 900, -330, -0.02).draw(c); p.waterloo.at(o + 500, 1250, 0.03).draw(c); d.draw(c); p.taoCrop.draw(c);
-    d.local(c, () => { hlS(c, d, [1118, 332, 316, 42], lt, W('s6b', 'comes'), W('s6b', 'how')); hlS(c, d, [1402, 471, 272, 42], lt, W('s6b', 'how'), W('s6b', 'models')); hlS(c, d, [812, 514, 524, 42], lt, W('s6b', 'models'), W('s6b', 'learn') + 0.1); });
+    d.local(c, () => { for (const r of [[1118, 332, 316, 42], [1446, 332, 182, 42], [812, 375, 430, 42]]) hlS(c, d, r, 9, 0, 1); hlS(c, d, [1402, 471, 272, 42], lt, W('s6b', 'how'), W('s6b', 'models')); hlS(c, d, [812, 514, 524, 42], lt, W('s6b', 'models'), W('s6b', 'learn') + 0.1); });
     const a = p.taoCrop.pt(20, 0); VX.label(c, "Tao's slide", a[0], a[1] + 6, { size: 28 }); }); }
 // one dense composition for 49.4–61.7: the loop on top of the real proof page, score sheet inside the string
 const LOOP = () => { const o = Z(8); return [[o + 700, 236], [o + 1222, 236], [o + 1500, 352], [o + 1290, 770], [o + 640, 772], [o + 420, 352]]; };
-const T_TRY = W('s6b', 'try'), T_SC = W('s6b', 'get'), T_MORE = W('s6b', 'do', 1), T_CLOSE = W('s6b', 'well'), T_RUN = T_CLOSE + 0.45, T_RL = W('s6b', 'reinforcement') - 0.15;
+const T_TRY = W('s6b', 'try'), T_SC = W('s6b', 'get'), T_MORE = W('s6b', 'do', 1), T_CLOSE = W('s6b', 'well'), T_RUN = T_CLOSE + 0.45, T_RL = W('s6b', 'called') - 0.25;
 const laps = (lt) => { const u = st(lt) - T_RUN; return u <= 0 ? 0 : 0.9 * u + 0.5 * u * u; };
 const tallyN = (lt) => Math.min(60, Math.floor(clamp((st(lt) - CUT.tally + 0.3) / 0.24, 0, 10) + clamp(st(lt) - CUT.loop, 0, 4) * 1.5 + laps(lt) * 2.2));
 function loopDesk(c, p, lt, o2 = {}) { const o = Z(8), L = LOOP();
   p.stmt.at(o - 620, 760, -0.04).draw(c); p.site.at(o + 2760, 1300, 0.04).draw(c); p.math.at(o + 2700, 330, -0.03).draw(c); p.slide.at(o - 330, -420, -0.03).draw(c); p.waterloo.at(o + 160, 1300, 0.04).draw(c);
   p.primes.at(o + 960, 560, -0.02).draw(c); p.feed3.drawLen(c, 1900, feedRow(200, (i) => 17374215 - (85 - i)));
-  p.tally.draw(c); p.tally.local(c, () => { tallies(c, tallyN(lt), 44, 92, 4, { gw: 142, rh: 78, h: 50, lw: 4.5 }); VX.label(c, 'Scorekeeper', 24, 36, { t: lt, at: W('s6b', 'scorekeeper') - 0.1, size: 28, rate: 20 }); });
+  p.tally.draw(c); p.tally.local(c, () => { tallies(c, tallyN(lt), 44, 92, 4, { gw: 142, rh: 78, h: 50, lw: 4.5 }); VX.label(c, 'Scorekeeper', 24, 36, { t: lt, at: W('s6b', 'scorekeeper') - 0.1, size: 28 }); });
   if (VX.on(lt, T_TRY)) p.cTry.draw(c); if (VX.on(lt, T_SC)) p.cScore.draw(c); if (VX.on(lt, T_MORE)) p.cMore.draw(c);
   const f = (k) => VX.font('serifB', k);
   p.cTry.local(c, () => VX.type(c, 'Try\nsomething', 44, 112, { t: lt, at: T_TRY, font: f(58), size: 58 }));
   if (!o2.lean || st(lt) < o2.lean) p.cScore.local(c, () => VX.type(c, 'Get a\nscore', 44, 112, { t: lt, at: T_SC + 0.1, font: f(58), size: 58 }));
   p.cMore.local(c, () => VX.type(c, 'Do more of what\nscored well', 44, 96, { t: lt, at: T_MORE, rate: 22, font: f(56), size: 56 }));
   if (o2.lean) { const sl = VX.slide(lt, o2.lean); if (sl) p.logo.draw(c, sl); }
-  if (VX.on(lt, T_RL - 0.1)) { p.strip.draw(c); p.strip.local(c, () => VX.type(c, 'REINFORCEMENT LEARNING', 40, 76, { t: lt, at: T_RL, rate: 20, font: VX.font('label', 60), size: 60, track: 2 })); }
+  if (VX.on(lt, T_RL - 0.1)) { p.strip.draw(c); p.strip.local(c, () => VX.type(c, 'REINFORCEMENT LEARNING', 40, 76, { t: lt, at: T_RL, rate: 30, font: VX.font('label', 60), size: 60, track: 2 })); }
   VX.string(c, L[0], L[1], lt, T_SC - 0.4, 0.4); VX.string(c, L[2], L[3], lt, T_MORE - 0.4, 0.4, { sag: 0.1 }); VX.string(c, L[4], L[5], lt, T_CLOSE, 0.4, { sag: -0.1 });
   const lp = laps(lt); if (lp > 0) { const pts = [...L, L[0]], seg = (lp % 1) * 6, i = Math.floor(seg), q = seg - i, x = pts[i][0] + (pts[i + 1][0] - pts[i][0]) * q, y = pts[i][1] + (pts[i + 1][1] - pts[i][1]) * q;
     c.save(); c.fillStyle = 'rgba(0,0,0,.35)'; c.beginPath(); c.arc(x + 4, y + 7, 20, 0, 7); c.fill(); c.fillStyle = C.redFill; c.beginPath(); c.arc(x, y, 20, 0, 7); c.fill(); c.fillStyle = C.red; c.beginPath(); c.arc(x - 3, y - 3, 14, 0, 7); c.fill(); c.fillStyle = 'rgba(255,255,255,.4)'; c.beginPath(); c.arc(x - 7, y - 7, 5, 0, 7); c.fill(); c.restore(); } }
@@ -177,13 +181,13 @@ function shotLoop(c, s, lt) { const p = pieces(), o = Z(8), cam = VX.camera(F([o
   VX.desk(c, cam); VX.world(c, cam, () => loopDesk(c, p, lt)); }
 function shotRL(c, s, lt) { const p = pieces(), o = Z(8), cam = VX.camera(F([o - 240, -70, 2400, 1350]), [])(lt); VX.desk(c, cam); VX.world(c, cam, () => loopDesk(c, p, lt)); }
 function shotLean(c, s, lt) { const p = pieces(), o = Z(8), at = W('s6b', 'Lean'), cam = VX.camera(F([o + 60, 80, 1800, 1012]), [{ at: at - 0.9, to: [o + 820, -60, 1240, 698], ease: 'find', dur: 1.0, fill: 1, sy: 540 }])(lt);
-  VX.desk(c, cam); VX.world(c, cam, () => { loopDesk(c, p, lt, { lean: at }); VX.tick(c, o + 1850, 236, 110, lt, at + 0.7, { lw: 16 }); VX.label(c, 'The perfect scorekeeper', o + 1210, 420, { t: lt, at: W('s6b', 'perfect') - 0.2, r: 0.02, rate: 20 }); }); }
-function shotVerdict(c, s, lt) { const p = pieces(), o = Z(9), tY = W('s6b', 'yes'), tN = W('s6b', 'no'), tS = W('s6b', 'in', 1), tP = W('s6b', 'for'), cam = VX.camera(F([o + 30, 150, 960, 540]), [{ at: tN + 0.3, to: [o + 30, 60, 1860, 1046], ease: 'pull', dur: 1.0, fill: 1, sy: 540 }])(lt);
+  VX.desk(c, cam); VX.world(c, cam, () => { loopDesk(c, p, lt, { lean: at }); VX.tick(c, o + 1850, 236, 110, lt, at + 0.7, { lw: 16 }); VX.label(c, 'The perfect scorekeeper', o + 1210, 420, { t: lt, at: W('s6b', 'perfect'), r: 0.02 }); }); }
+function shotVerdict(c, s, lt) { const p = pieces(), o = Z(9), tY = W('s6b', 'yes'), tN = W('s6b', 'no'), tS = W('s6b', 'in', 1), tP = W('s6b', 'for'), cam = VX.camera(F([o + 30, 150, 960, 540]), [{ at: tN + 0.1, to: [o + 30, 60, 1860, 1046], ease: 'pull', dur: 0.85, fill: 1, sy: 540 }])(lt);
   VX.desk(c, cam); VX.world(c, cam, () => { p.math.at(o + 900, 1150, 0.02).draw(c); p.stmt.at(o + 2250, 1250, 0.06).draw(c); p.site.at(o + 1300, -420, -0.02).draw(c); p.cMore.at(o + 2050, 150, 0.1).draw(c);
     p.primes.at(o + 380, 600, 0.02).draw(c); p.thm.at(o + 520, 720, 0.035).draw(c); p.thm.draw(c);
     p.thm.local(c, () => VX.stamp(c, 'Yes', 590, 150, { t: lt, at: tY, size: 120, r: -0.1 }));
     p.thm.at(o + 520, 720, 0.035).local(c, () => { c.save(); c.translate(360, 76); c.rotate(-0.012); c.shadowColor = 'rgba(0,0,0,.28)'; c.shadowBlur = 6; c.shadowOffsetY = 3; c.fillStyle = '#E4DCCF'; c.fillRect(-330, -17, 660, 34); c.restore(); hand(c, '?', 340, 96, lt, tN - 0.4, 60, 0); redStamp(c, 'NO', 640, 112, lt, tN, 78); });
-    { p.slip.draw(c); p.slip.local(c, () => VX.type(c, 'CHECKED\nIN SECONDS', 40, 250, { t: lt, at: tS, font: VX.font('label', 46), size: 46 })); }
-    { p.tag.draw(c); p.tag.local(c, () => { VX.type(c, 'COST:', 120, 100, { t: lt, at: tP, font: VX.font('cap', 34), size: 34, track: 5 }); VX.type(c, 'ALMOST\nNOTHING', 120, 180, { t: lt, at: W('s6b', 'almost'), rate: 20, font: VX.font('num', 78), size: 78 }); });
+    { p.slip.draw(c); p.slip.local(c, () => { if (VX.on(lt, W('s6b', 'seconds'))) VX.type(c, 'CHECKED\nIN SECONDS', 40, 250, { font: VX.font('label', 46), size: 46 }); }); }
+    { p.tag.draw(c); p.tag.local(c, () => { if (VX.on(lt, W('s6b', 'nothing') - 0.05)) { VX.type(c, 'COST:', 120, 100, { font: VX.font('cap', 34), size: 34, track: 5 }); VX.type(c, 'ALMOST\nNOTHING', 120, 180, { font: VX.font('num', 78), size: 78 }); } });
       const h = p.tag.pt(62, 150); VX.string(c, h, [h[0] - 60, h[1] - 330], lt, tP - 0.1, 0.3, { sag: 0.2 }); } }); }
 })();

@@ -67,7 +67,7 @@ All return a piece: `p.draw(c, {alpha, dx, dy, dr})`, `p.local(c, fn)` (draw in 
 
 | piece | what |
 |---|---|
-| `VX.print({key, src, crop, x, y, w, r, border=14, cell=5, tape=true})` | greyscale 45° halftone photo, paper border, two tape strips. The only photo treatment. `crop` in source px |
+| `VX.print({key, src, crop, x, y, w, r, border=14, cell=5, tape=true})` | greyscale 45° halftone photo, paper border, two tape strips. The only photo treatment. `crop` in source px . For small prints or busy subjects (machinery, buildings) pass a finer screen, `cell: 3.5`, and `contrast: 1.05–1.1`: the default 5 px dot reads as print on faces but breaks up fine detail |
 | `VX.doc({key, src, crop, x, y, w, r, torn, margin, tape:[[lx,ly,a,len]], res})` | page / clipping from a real scan, slightly yellowed; `torn: true` for cut-outs. Use the big scans and `res: 3` |
 | `VX.card({key, x, y, w, h, r})` | ruled index card for typed paraphrases (`VX.type` inside `card.local`) |
 | `VX.sheet({key, x, y, w, h, r, tint, torn, paint(g,w,h)})` | any custom paper: calendar pages, receipts, price tags, black cards (`tint: VX.C.card`) |

@@ -1,8 +1,12 @@
-Last alive: 2026-12-08 07:35 UTC, doing phase 5 (fix round 1 in all five chapters after the independent review)
+Last alive: 2026-12-08 08:56 UTC, doing safety delivery cut from current renders, then resuming fix round 1
 
 # STATUS: Vox-style "Why Math Fell First"
 
 Newest first.
+
+## 2026-12-08 08:56 UTC · Resumed after the usage limit
+- The usage limit stopped every agent at about 07:45 UTC, a few minutes into fix round 1; the session came back at 08:56 UTC. About 4 hours remain.
+- Decision: first assemble and cut a complete delivery from the current renders (all five chapters have exact frame counts) so a finished film exists whatever happens next; then resume the five chapter agents on fix round 1 and re-deliver. Second review round only if time allows.
 
 ## 2026-12-08 07:35 UTC · Review round 1: 7/10, fix round started
 - Review: `审片/review.md` (36 timecoded problems, worst first; best frames; facts table: no on-screen number contradicts the narration). Contact sheet of the first cut: `sheet.jpg`.

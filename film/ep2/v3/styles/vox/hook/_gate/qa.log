@@ -1,7 +1,11 @@
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
-hook               运动  4.33%  静止帧对  75.0%  跳变 38  镜头事件 9    37.6/ 336.4ms  确定性 ✓  框景 3
+hook               运动  4.25%  静止帧对  78.4%  跳变 92  镜头事件 7    43.0/ 627.5ms  确定性 ✓  框景 7
+    进字幕带  14.11–14.98s  "…and they couldn't touc
     半截字  15.01–17.55s  2044
-    半截字  45.53–47.33s  2、NUMBERPHILE · OCT 15, 20、TERENCE TAO
-    叠字  49.84–52.74s  19｜Y、15｜6、18｜A
+    进字幕带  24.05–24.98s  2、0
+    半截字  24.15–24.98s  13、NOV
+    半截字  45.53–47.53s  NUMBERPHILE · OCT 15, 20、TERENCE TAO
+    半截字  49.84–52.74s  OCT
+    叠字  49.84–52.74s  10｜D、NOV｜0、9｜6、8｜3
 -> hook/qa/qa.md
 回流提醒：项目根（vox）还没有 经验回流-草稿.md。每轮改完追加几条，格式见 skill 的 references/11-进化协议.md 第四节。
