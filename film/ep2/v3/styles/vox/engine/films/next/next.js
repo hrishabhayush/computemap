@@ -58,8 +58,8 @@ const pieces = () => P || (P = (() => {
   p.fedF = VX.print({ key: 'nx_fedf', src: 'fed.jpg', x: 1900, y: 10670, w: 620, r: 0.015 });
   p.gb = VX.doc({ key: 'nx_gb', src: 'found/s7c-goldberg-scirobotics-p1.png', crop: [120, 1200, 1760, 1300], x: 1250, y: 11060, w: 700, r: 0.02, res: 2 });
   p.sc = [0, 1, 2, 3].map(i => VX.card({ key: 'nx_sc' + i, x: [345, 905, 1395, 1885][i], y: [11010, 11020, 11060, 11020][i], w: 430, h: 230, r: [-0.02, 0.03, -0.025, 0.015][i], ruled: true }));
-  p.yours = VX.cutNumerals({ key: 'nx_yours', text: 'YOURS?', x: 1560, y: 11250, size: 170, r: -0.02, seed: 17 });
-  p.ask = VX.sheet({ key: 'nx_ask', x: 720, y: 11262, w: 1010, h: 130, r: -0.012, torn: 2, paint: (g, w, h) => {} });
+  p.yours = VX.cutNumerals({ key: 'nx_yours', text: 'YOURS?', x: 1560, y: 11236, size: 170, r: -0.02, seed: 17 });
+  p.ask = VX.sheet({ key: 'nx_ask', x: 720, y: 11250, w: 1010, h: 130, r: -0.012, torn: 2, paint: (g, w, h) => {} });
   // ---- zone G: end card
   p.end = VX.sheet({ key: 'nx_end', x: 960, y: 13520, w: 1480, h: 660, r: -0.008, tint: VX.C.card, torn: 2.4, paint: (g, w, h) => { g.drawImage(VX.img('project-ai-econ-logo-light-512.png'), 90, 160, 340, 340); } });
   return p;
@@ -118,7 +118,7 @@ function zoneC(c, lt) { const p = pieces(); p.p4.draw(c); p.cover.draw(c); p.p37
 function shotGold(c, s, lt) { const p = pieces(), cam = VX.camera(F([2150, 4020, 1500, 844]), [{ at: W('s9a', 'models') - 0.2, to: p.p37.rectS(40, 560, 1920, 420), ease: 'find', dur: 0.75, fill: 0.98 }])(lt);
   VX.desk(c, cam); VX.world(c, cam, () => { zoneC(c, lt); p.p37.local(c, () => { const r = p.p37.S(1345, 797, 345, 44); VX.hl(c, r, lt, W('s9a', 'win'), WE('s9a', 'gold')); const r2 = p.p37.S(113, 797, 420, 44); VX.underline(c, r2.x + 60, r2.y + r2.h + 3, r2.x + r2.w, lt, W('s9a', 'Olympiad'), 0.5); });
     VX.label(c, 'Stanford AI Index 2026', 2420, 4090, { t: lt, at: W('s9a', "Stanford's"), size: 36 }); });
-  if (VX.on(lt, W('s9a', 'gold'))) liftP(c, cam, 2.5, p.gold.at(3200, 4640, 0.04)); }
+  if (VX.on(lt, W('s9a', 'gold'))) liftP(c, cam, 2.5, p.gold.at(3200, 4558, 0.04)); }
 function shotClock(c, s, lt) { const p = pieces(), cam = VX.camera(F([3850, 4050, 1300, 731]), [{ at: W('s9a', 'half') - 0.2, to: F([4060, 4290, 1060, 596]), ease: 'punch' }])(lt);
   VX.desk(c, cam); VX.world(c, cam, () => { zoneC(c, lt); p.cover.at(4250, 4830, 0.05).draw(c); p.take.draw(c);
     VX.label(c, 'Stanford AI Index 2026', 4340, 4617, { size: 33, r: -0.014 });
@@ -149,7 +149,7 @@ function shotScore(c, s, lt) { const p = pieces(), L = p.lean.at(2440, 8190, 0.0
     VX.label(c, 'The math', 1470, 9010, { t: lt, at: W('s10b', 'math'), r: 0.02 }); VX.label(c, 'The scorekeeper', 2130, 7990, { t: lt, at: W('s10b', 'it') - 0.05, size: 40, r: 0.02 }); });
   liftP(c, cam, 2.5, p.n36); }
 function shotYours(c, s, lt) { const p = pieces(), tq = W('s10b', "who's"), tY = W('s10b', 'yours'), prints = [p.leanF, p.drugF, p.robotF, p.fedF], names = ['Math', 'Medicine', 'Robots', 'The economy'];
-  const cam = VX.camera(F([0, 10345, 2180, 1226]), [{ at: tY - 0.2, to: F([150, 10395, 1980, 1114]), ease: 'punch' }])(lt);
+  const cam = VX.camera(F([0, 10345, 2180, 1226]), [{ at: tY - 0.2, to: F([150, 10410, 1980, 1114]), ease: 'punch' }])(lt);
   VX.desk(c, cam); VX.world(c, cam, () => { p.proofPg.at(250, 11150, 0.04).draw(c); p.gb.draw(c); p.rie.at(2010, 11150, -0.04).draw(c);
     p.leanF.draw(c); p.fedF.draw(c); p.drugF.draw(c); p.robotF.draw(c); p.leanF.local(c, () => VX.stamp(c, 'checked', 470, 250, { size: 58 }));
     p.sc.forEach((k, i) => { k.draw(c); k.local(c, () => { VX.tape(c, 215, 4, [0.06, -0.08, 0.05, -0.05][i], 110); VX.type(c, 'SCOREKEEPER', 26, 40, { font: VX.font('cap', 26), size: 26, col: 'rgba(29,26,22,.7)', track: 3 });

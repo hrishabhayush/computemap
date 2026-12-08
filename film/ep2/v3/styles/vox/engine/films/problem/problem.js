@@ -122,7 +122,7 @@ function zoneA(c, cam, lt, o = {}) { const p = pieces();
     // holes where a prime has been cut out
     PR.forEach((pr) => { if (!on(lt, tChip[pr])) return; const i = rowOf(pr); p.rows[i].local(c, () => { c.fillStyle = '#121211'; c.fillRect((pr - 1 - i * 25) * CW + 5, 6, CW - 10, CHh - 12); }); });
     // uneven gaps, bracketed in red
-    const tg = W('s3a', 'with') - 0.25; PR.forEach((pr, k) => { if (!k || rowOf(pr) !== rowOf(PR[k - 1])) return; const a = p.cell(PR[k - 1]), b = p.cell(pr); stroke(c, arcPts(a[0], b[0], a[1] - 56, 8 + (pr - PR[k - 1]) * 1.6), lt, tg + k * 0.05, 0.22, { col: C.redHi, lw: 3.6 }); });
+    const tg = W('s3a', 'with', 1) - 0.25; PR.forEach((pr, k) => { if (!k || rowOf(pr) !== rowOf(PR[k - 1])) return; const a = p.cell(PR[k - 1]), b = p.cell(pr); stroke(c, arcPts(a[0], b[0], a[1] - 56, 8 + (pr - PR[k - 1]) * 1.6), lt, tg + k * 0.035, 0.22, { col: C.redHi, lw: 3.6 }); });
     // "up to": red underline along the rows
     const u10 = W('s3b', 'Up'); p.rows[0].local(c, () => VX.underline(c, 6, CHh + 14, 10 * CW - 6, lt, u10, 0.7));
     const u100 = W('s3b', 'Up', 1) + 0.05; for (let i = 0; i < 4; i++) p.rows[i].local(c, () => VX.underline(c, i ? 6 : 10 * CW, CHh + 14, 25 * CW - 6, lt, u100 + i * 0.3, 0.3, { seed: 3 + i }));
@@ -181,10 +181,10 @@ function zoneF(c, cam, lt, o = {}) { const p = pieces();
     const f = barFrac(lt); if (f > 0) { c.save(); c.globalCompositeOperation = 'multiply'; c.fillStyle = 'rgba(182,70,72,.92)'; const R = rng(77); for (let i = 0; i < 3; i++) c.fillRect(BAR(0) - 6 + R() * 10, 3948 + i * 42, BAR(f) - BAR(0) + (i === 1 ? 0 : -4 - R() * 16), 46); c.restore(); c.fillStyle = C.redFill; c.fillRect(BAR(f) - 5, 3940, 5, 140); }
     VX.label(c, 'How much is proved?', 1010, 4215, { t: lt, at: W('s4a', 'chipped'), size: 44, r: -0.01 });
     const card = (pc, at, pen) => { const s = lt < at + 0.62 ? VX.slide(lt, at) : {}; if (!s) return; pc.draw(c, s); if (lt >= at + 0.62 && pen) pc.local(c, pen); };
-    card(p.lev, W('s4a', 'In') - 0.3, () => { VX.hl(c, p.lev.S(122, 295, 1065, 38), lt, W('s4a', 'a', 1) - 0.1, WE('s4a', 'third') + 0.2); const r = p.lev.S(310, 169, 194, 49); VX.circle(c, r.x + r.w * .6, r.y + r.h * .75, r.w * .55, r.h * .5, lt, W('s4a', 'nineteen') + 0.2, 0.6); });
+    card(p.lev, W('s4a', 'In') - 0.3, () => { VX.hl(c, p.lev.S(122, 295, 1065, 38), lt, W('s4a', 'third') - 0.3, WE('s4a', 'third') + 0.2); const r = p.lev.S(310, 169, 194, 49); VX.circle(c, r.x + r.w * .6, r.y + r.h * .75, r.w * .55, r.h * .5, lt, W('s4a', 'nineteen') + 0.2, 0.6); });
     if (on(lt, W('s4a', 'nineteen'))) VX.label(c, '1974', 2330, 4150, { size: 54, r: -0.02 });
     card(p.przzPage, W('s4a', 'Nearly') - 0.25, null); card(p.przz1, W('s4a', 'Nearly') - 0.1, null); card(p.przz9, W('s4a', 'Nearly') + 0.15, () => { VX.hl(c, p.przz9.S(1574, 1234, 195, 41), lt, W('s4a', 'about'), W('s4a', 'forty') + 0.3); const r = p.przz9.S(231, 1335, 1537, 41); VX.underline(c, r.x + r.w * .12, r.y + r.h + 4, r.x + r.w * .62, lt, W('s4a', 'percent'), 0.6); });
-    card(p.anth, W('s4a', 'Then') - 0.1, () => { VX.hl(c, p.anth.S(64, 376, 812, 60), lt, W('s4a', 'an'), W('s4a', 'model')); VX.hl(c, p.anth.S(64, 442, 704, 60), lt, W('s4a', 'model'), WE('s4a', 'model') + 0.2); });
+    card(p.anth, W('s4a', 'Then') - 0.1, () => { VX.hl(c, p.anth.S(64, 376, 812, 60), lt, W('s4a', 'AI') - 0.27, W('s4a', 'model')); VX.hl(c, p.anth.S(64, 442, 704, 60), lt, W('s4a', 'model'), WE('s4a', 'model') + 0.2); });
     if (on(lt, W('s4a', 'Then') + 0.55)) VX.label(c, 'This August', 5530, 4100, { t: lt, at: W('s4a', 'this'), size: 40, r: 0.012 });
     card(p.remark, W('s4b', 'And') - 0.3, () => { VX.hl(c, p.remark.S(728, 218, 357, 30), lt, W('s4b', 'the'), W('s4b', 'thing')); VX.hl(c, p.remark.S(304, 246, 130, 30), lt, W('s4b', 'thing'), WE('s4b', 'thing')); }); card(p.cal, W('s4b', 'And') - 0.15, null);
     if (on(lt, W('s4a', 'day'))) { p.dcard.draw(c); p.dcard.local(c, () => VX.type(c, 'in a day and a half', 40, 92, { t: lt, at: W('s4a', 'day'), size: 54, font: VX.font('serifB', 54), rate: 22 })); }

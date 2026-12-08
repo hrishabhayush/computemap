@@ -92,7 +92,7 @@ function s08(c, s, lt) { const gs = doc('gs', { key: 'gs8', x: 960, y: 400, w: 1
 
 // 09–10 math is nearly free; the real world costs
 const W9 = () => P('w9', () => ({
-  feed: VX.feed({ key: 'rw_feed', x: 520, y: 60, w: 620, r: 0.012, rowH: 30 }), rie: VX.print({ key: 'rw_rie', src: 'riemann.jpg', x: 1130, y: 370, w: 400, r: 0.05 }), lean: VX.card({ key: 'rw_lean', x: 1040, y: 880, w: 430, h: 250, r: 0.03 }),
+  feed: VX.feed({ key: 'rw_feed', x: 520, y: 60, w: 620, r: 0.012, rowH: 30 }), rie: VX.print({ key: 'rw_rie', src: 'riemann.jpg', x: 1130, y: 370, w: 400, r: 0.05 }), lean: VX.card({ key: 'rw_lean', x: 1040, y: 815, w: 430, h: 250, r: 0.03 }),
   free: tag('tfree', 'IN MATH, TRIES ARE', 'NEARLY FREE', 1085, 660, -0.05, 90),
   robot: VX.print({ key: 'rw_robot2', src: IMG('robot'), x: 1900, y: 480, w: 1150, r: -0.025 }), drug: VX.print({ key: 'rw_drug2', src: 'drug.jpg', crop: [0, 200, 1157, 1300], x: 2800, y: 1150, w: 700, r: 0.03 }), fed: VX.print({ key: 'rw_fed2', src: 'fed.jpg', x: 1900, y: 1370, w: 1050, r: 0.018 }),
   t1: tag('tc1', 'ONE TRY COSTS', 'REAL HOURS', 2700, 330, 0.05, 120), t2: tag('tc2', 'ONE TRY COSTS', 'A TRIAL', 2790, 690, -0.04, 120), t3: tag('tc3', 'ONE TRY COSTS', 'YEARS', 2420, 1440, 0.03, 120) }));
@@ -105,7 +105,7 @@ function s09(c, s, lt) { const cm = cam(760, 580, 1.3); VX.desk(c, cm); VX.world
 // 11 robots, the clearest case
 // 12–14 the 100,000-year estimate
 const W12 = () => P('w12', () => ({ gbA: doc('gbA', { x: 860, y: 590, w: 1560, r: -0.008 }), gbT: doc('gbT', { x: 700, y: 310, w: 1180, r: 0.012, tape: [[80, 4, -0.5], [1090, 4, 0.5]] }), sci: doc('sci', { x: 1600, y: 270, w: 640, r: 0.05, torn: true }), gbQ: doc('gbQ', { x: 700, y: 905, w: 1240, r: 0.014, torn: true }),
-  num: VX.cutNumerals({ key: 'rw_100k', text: '100,000 YEARS', x: 1000, y: 762, size: 66, r: -0.02, seed: 9, style: 'mix' }), rb: VX.print({ key: 'rw_robot4', src: IMG('robot'), x: 1730, y: 905, w: 400, r: 0.04 }), tn: tag('tnc', 'ROBOTS HAVE', 'NOTHING CLOSE', 1500, 940, -0.03, 56) }));
+  num: VX.cutNumerals({ key: 'rw_100k', text: '100,000 YEARS', x: 1000, y: 762, size: 66, r: -0.02, seed: 9, style: 'mix' }), rb: VX.print({ key: 'rw_robot4', src: IMG('robot'), x: 1730, y: 905, w: 400, r: 0.04 }), tn: tag('tnc', 'ROBOTS HAVE', 'NOTHING CLOSE', 1500, 892, -0.03, 56) }));
 const LA = [1291, 4575, 599, 38];
 const drawW12 = (c, lt, stage) => { const p = W12(); PUNCH13(); p.gbQ.draw(c); p.gbQ.local(c, () => { const r = sr(p.gbQ, 'gbQ', [857, 2835, 344, 38]); VX.underline(c, r.x, r.y + r.h + 1, r.x + r.w, lt, 36.0, 0.5, { lw: 3 }); }); p.sci.draw(c); p.gbT.draw(c); p.gbA.draw(c); p.rb.draw(c);
   p.gbA.local(c, () => { hl(c, p.gbA, 'gbA', part([802, 4529, 1703, 38], 0.31, 0.71), lt, W('s7c', 'language'), WE('s7c', 'text')); hl(c, p.gbA, 'gbA', LA, lt, 40.75, WE('s7c', 'years'));
@@ -204,7 +204,7 @@ function s16(c, s, lt) { const n1 = doc('nprT', { key: 'nprT16', x: 780, y: 320,
   VX.layer(c, cm, 2, () => VX.label(c, 'Just to make training data', 1610, 505, { size: 44, t: lt, at: W('s7c', 'just') - 0.2, r: -0.012, rate: 22 })); }
 
 // 20 the fork: the world you never see (the empty place is the biggest thing on the desk)
-function s20(c, s, lt) { const fed = P('fed4', () => VX.print({ key: 'rw_fed4', src: 'fed.jpg', x: 380, y: 570, w: 680, r: -0.02 })), got = P('got', () => VX.graph({ key: 'rw_got', x: 1090, y: 215, w: 540, h: 330, r: 0.03, dom: [0, 1], rng: [0, 1] })), ft = tag('tgot', '', 'WHAT HAPPENED', 1420, 110, -0.02, 54), ne = tag('tne', 'THE WORLD WHERE YOU DID', 'SOMETHING ELSE', 1420, 690, -0.025, 88), nv = tag('tnv', '', 'NEVER SEEN', 1640, 905, 0.03, 54);
+function s20(c, s, lt) { const fed = P('fed4', () => VX.print({ key: 'rw_fed4', src: 'fed.jpg', x: 380, y: 570, w: 680, r: -0.02 })), got = P('got', () => VX.graph({ key: 'rw_got', x: 1090, y: 215, w: 540, h: 330, r: 0.03, dom: [0, 1], rng: [0, 1] })), ft = tag('tgot', '', 'WHAT HAPPENED', 1420, 110, -0.02, 54), ne = tag('tne', 'THE WORLD WHERE YOU DID', 'SOMETHING ELSE', 1420, 690, -0.025, 88), nv = tag('tnv', '', 'NEVER SEEN', 1640, 872, 0.03, 54);
   const fork = [790, 570], A = got.pt(20, 180), E = [1420, 700], EW = 900, EH = 560, B = [E[0] - EW / 2, E[1] + 10], stop = 0.62;
   const cm = VX.camera(cam(680, 540, 1.5), [{ at: 66.0, to: cam(960, 540, 1.0), ease: 'pull', dur: 1.05 }])(lt); VX.desk(c, cm);
   VX.world(c, cm, () => { calPage(3).at(110, 1030, -0.3).draw(c); calPage(8).at(180, 80, 0.2).draw(c); calPage(6).at(640, 1060, 0.12).draw(c); calPage(1).at(560, 60, 0.06).draw(c);

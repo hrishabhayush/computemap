@@ -1,0 +1,59 @@
+# realworld chapter: notes
+
+Film 222.368–300.138 s (77.77 s, 2333 frames at 30 fps). Lines s7a–s7f. Code: `engine/films/realworld/realworld.js` (+ `eras.js`, pre-cropped scans in `img/`).
+Deliverables: `realworld.mp4` (no audio), `sheet.jpg` (a frame every 3 s), `keys/` (one key per shot + `keys/sheet.jpg`), `sfx.json`, `镜头表.md`, `文稿.txt`, `qa/`, `deliver/`.
+
+## Beats (chunk-local seconds; film time = +222.368)
+
+| Time | Shot | What happens |
+|---|---|---|
+| 0–2.2 | 1 | Chapter card "THE REAL WORLD" typed onto the robot / injection / Fed halftone prints, red underline. Hold. |
+| 2.2–5.6 | 2 | "Attempt" strips (rows of step cells, one dashed score cell at the end) slap down at 12 fps; label "BRUTE FORCE" on "brute". |
+| 5.6–8.8 | 3 | Extreme close-up tracks along one strip to its end; the red pen writes the single score on "one", circles it on "score"; pull back, a red bracket runs under the strip on "whole attempt". |
+| 8.8–11.5 | 4 | Pull out into a flood: about 200 strips rotated 3–8°, on two heights, running off every edge; more slap onto the centre; "A HUGE NUMBER OF TRIES" on "huge". |
+| 11.5–15.3 | 5 | Dwarkesh Podcast page (real frame + title), label "ANDREJ KARPATHY", string to the transcript clipping; push to it on "called it". |
+| 15.3–18.4 | 6 | Cut to the HD transcript. Highlighter word by word: "you're sucking" / "supervision" / "through a straw."; underline "single number of like,", red note "one number". |
+| 18.4–21.5 | 7 | xAI's Grok 4 page: "IT EATS COMPUTE", underline on "Colossus, our 200,000 GPU cluster" (the page's own number), circle on the title at "xAI". |
+| 21.5–27 | 8 | Close on the paragraph: highlighter on "to run reinforcement learning training" (on "ran this practice") and "at pretraining scale." (on "at the same scale"); red margin note "= building the model in the first place". |
+| 27–30 | 9 | Printer feed "try 0001…" with Lean's green ticks marching down, Riemann print, card "Lean checks every try", kraft tag "IN MATH, TRIES ARE / NEARLY FREE" on "nearly". |
+| 30–34.4 | 10 | Pull out to the whole desk: "IN THE REAL WORLD"; three kraft tags strung to the prints on "every" / "try" / "costs" (REAL HOURS, A TRIAL, YEARS); label "EVERY TRY COSTS SOMETHING" typed and underlined. The chapter's screenshot frame. |
+| 34.4–36.6 | 11 | Robot arm print full frame, red circle on the gripper on "clearest". |
+| 36.6–40.7 | 12 | UC Berkeley News interview: "BY ONE ESTIMATE · KEN GOLDBERG · UC BERKELEY", highlighter on "how much text data exists on the internet". |
+| 40.7–43.3 | 13 | Punch (the chapter's only one) onto "I found it would take about 100,000 years." with hand-cut "100,000 YEARS" laid under the line on "hundred". |
+| 43.3–45.7 | 14 | Pull out; highlighter on "We don't have anywhere near that amount of data to train robots"; string from the numerals to a small robot print, tag "ROBOTS HAVE / NOTHING CLOSE". |
+| 45.7–49 | 15 | eWeek headline: highlighter on "Strapping / Cameras to Workers' / Heads" in sync; NPR transcript beside it gets "strap a camera to your head" on the same words; Dawn/AFP headline behind. |
+| 49–53.6 | 16 | NPR transcript, tall clippings: "It's recording both of my hands" (film their hands), "record yourself washing dishes or folding" (chores); pan along a string to Dawn "others in factories" (factory work), eWeek dek "head-mounted cameras to train AI robots" and underline "harvest millions of hours of egocentric data"; "JUST TO MAKE TRAINING DATA". |
+| 53.6–57.6 | 17 | Waymo Safety Impact page: "SELF-DRIVING CARS", circle on "271.3M" (on "enormous"), underline "hundreds of millions miles of real-world" (on "real miles"); RAND clippings around. |
+| 57.6–61.3 | 18 | Long pan along three "REAL MILES" ruler strips to the one red dot; circle on "matter most"; string up to the RAND passage, highlighter on "rare events" on "rare". |
+| 61.3–65.6 | 19 | Fed print, tear-off calendar flipping months into a pile from "You find out", one red tally stroke per twelve pages, "years" in red; "ECONOMIC POLICY?" / "DID IT WORK?". |
+| 65.6–70 | 20 | String forks from the Fed print. One branch goes to a graph tagged "WHAT HAPPENED". The other is only a pencil dash that stops short of a large empty taped place (appears on "never"); tags "THE WORLD WHERE YOU DID / SOMETHING ELSE" and "NEVER SEEN". |
+| 70–73.4 | 21 | Two typed index cards on the attempt strips from shots 2–4 (callback): "THE MODEL gives an answer", "THE JUDGE another AI gives the score"; strings out and back, tag "THE JUDGE GIVES / A SCORE". |
+| 73.4–77.77 | 22 | Cut down to the graph paper overlapping the cards: red "THE JUDGE'S SCORE" climbs from "learn" to "judge"; ink "ACTUALLY BETTER?" stays flat from "without" to "better"; a red circle closes on the gap at the end. |
+
+## Choices
+
+- **Sources and conflicts (MANIFEST).** The 100,000-year estimate is shown on the Berkeley News interview (text / "read it all", matching the script) and credited to Ken Goldberg; the Science Robotics passage is only an uncaptioned side clipping. Karpathy's quote is verbatim; nothing is highlighted for "OpenAI founding member". xAI text on screen is xAI's own phrase ("at pretraining scale"); the paraphrase is a red margin note. No eWeek hero image, no Dawn/AFP photos or named-person paragraphs, the NPR ad zone and the Berkeley page's robot photo are cropped out.
+- **Numbers on screen** are the narration's (100,000 years) or sit on the real documents ("200,000 GPU cluster" underlined, "271.3M" circled, source dates in small labels). Strip scores are red-pen 0/1 (Karpathy's "single number"). The calendar uses month names and tally strokes, so no invented years. Tags say "REAL HOURS / A TRIAL / YEARS": words, no dollar figures.
+- **Schematic drawings:** the graphs in shots 20 and 22 are drawn schematics with no axis numbers; index cards carry typed paraphrases. No fabricated documents.
+- **Green** appears only on the feed's ticks and the "Lean checks every try" card (shots 9–10).
+- **Tag style** follows `style-frames/realworld-every-try-costs.jpg` (kraft tag, pointed end, red pin, small caps line + Anton).
+- **Robot photo** is pre-cropped on the arm and exposure-lifted before halftoning (`img/robot.png`).
+- **Scans** are pre-cropped into `engine/films/realworld/img/` (text stays at full scan resolution; memory stays low).
+- Shot 22 uses one graph paper with both lines (so the gap is real and can be circled) rather than two papers.
+
+## Camera
+
+One punch (shot 13). Pushes are followed by a cut or a pull; pans in 3, 16, 18; holds while lines are highlighted. Desk action steps at 12 fps.
+
+## Known weak spots
+
+- Shot 18: the pan crosses about a second of mostly ruler strips with sparse clippings above.
+- Shot 12: the frame is mostly thin text strips; the small robot print at the right edge is cropped by the frame.
+- Shot 4 opens on a hard cut from the neat strips to the flood at the edges.
+- Shot 21 is still the plainest frame of the chapter (two cards on strips).
+- Shot 19: the tally card is blank for the first 1.6 s.
+- Document text in shot 13 is upscaled about 2.4× from the scan and is slightly soft.
+
+## Gates
+
+See the end of this file (filled in after the render).

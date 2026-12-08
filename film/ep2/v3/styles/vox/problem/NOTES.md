@@ -1,0 +1,63 @@
+# problem — notes (film 52.758–156.468 s, 103.71 s, 3111 frames)
+
+Code: `engine/films/problem/eras.js`, `engine/films/problem/problem.js`. Storyboard: `镜头表.md` (lint green, 29 shots). Keys: `keys/sheet.jpg`. Contact sheet of the render: `sheet.jpg`. SFX cues: `sfx.json`.
+
+## Beats (chunk-local seconds; film time = +52.758)
+
+| t | shot | what happens |
+|---|---|---|
+| 0–2.9 | 01 | Printed number strip pasted in 8 rows (1–205) on a backing sheet, the rest still on the roll. Chapter label "THE PROBLEM" typed. Hold. |
+| 2.9–6.2 | 02 | Close on row 1. 2, 3, 5, 7, 11 are cut out as red chips on their words (black hole left behind). One small pan. |
+| 6.2–10.4 | 03 | Hand-cut "7" and seven slips: 7÷2…7÷6 struck in red on "can't / divide / evenly", 7÷1 and 7÷7 circled on "one" / "themselves". |
+| 10.4–14.0 | 04 | Pull out: every prime to 199 pops out; uneven red arcs between neighbours from "with no obvious pattern". |
+| 14.0–18.7 | 05 | Index card typed: "How many primes are there up to a given number?" Push to it. |
+| 18.7–20.8 | 06a | Red line 1→10 on "Up to ten", cut "4" on "four". |
+| 20.8–23.6 | 06b | Pull out; red line row by row to 100, counter label, cut "25" on "twenty-five". |
+| 23.6–28.2 | 07 | Graph paper over Werke p.139 and Riemann's draft. Red-ink staircase (math.json `pi`) drawn on "staircase … every prime". Hold. |
+| 28.2–33.4 | 08 | Ink smooth curve (`R`); push in on "but"; red circles on the misses; "never exactly" in red pen. |
+| 33.4–37.5 | 09 | Riemann halftone print, name label on "Bernhard", cut "1859" on "eighteen fifty-nine". |
+| 37.5–40.4 | 10 | Extreme close-up travelling down the real 1859 draft; red circle on his ξ(t) line on "zeros". |
+| 40.4–44.5 | 11 | Eight tracing sheets (`curves` N = 1, 2, 3, 5, 10, 20, 50, 100) laid on "wave / by / wave / until…"; punch on "exactly". |
+| 44.5–47.5 | 12 | Five wave strips (`waves_lnx`) slide in over the manuscript while the camera tracks down; pinned; "ONE ZERO · ONE WAVE". |
+| 47.5–50.5 | 13 | Pull out; on "Together" the strips fly onto the graph and stack; on "play" the summed curve (N = 100 tracing) snaps onto the staircase, red circle. Callback to shot 11. |
+| 50.5–53.2 | 14a | Werke p.139 clipping: highlighter on "und es ist sehr wahrscheinlich, dass alle Wurzeln reell sind"; translation card; portrait and draft overlap. From "every one" the first pins go in one per 12 fps step on the sheet at right. |
+| 53.2–56.1 | 14b | The big critical-strip sheet (first 100 zeros from math.json). Pins race up the page; on "single straight line" one red string is pulled through all of them and the camera tracks up with it. |
+| 56.1–59.9 | 15 | Highlighter band swept along the curve; the staircase stays inside; camera follows. |
+| 59.9–63.3 | 16 | Whole-desk reveal: strip rows, Werke page, graph with the stacked strips, draft, pins sheet, clipping, strings; "THE RIEMANN HYPOTHESIS" plaque typed on paper. |
+| 63.3–67.9 | 17 | Clay RH page header, "unproved" in red pen → Millennium page: "$1 million allocated…" highlighted, "2000" circled, cut "$1,000,000". |
+| 67.9–70.4 | 18a | Continuous-feed table of the real zeros, red pen ticks marching down, camera follows. |
+| 70.4–72.6 | 18b | Platt–Trudgian Theorem 1: "lowest 12 363 153 437 138 non-trivial zeroes" highlighted, cut "12,000,000,000,000", underline on "ℜρ = 1/2" for "all on the line". |
+| 72.6–75.3 | 19 | Pull out; big red X across the printout on "But in math"; card "examples don't count." written word by word. |
+| 75.3–80.6 | 20 | Top of the pins sheet with the zeros table alongside; camera tilts up as the string runs off the paper and over the desk edge; "infinitely many"; card "A proof has to cover every one." |
+| 80.6–86.4 | 21 | Timeline. Wide printed paper ruler ("ZEROS PROVED TO BE ON THE LINE") over the pins sheet laid sideways; red pen underlines longer and longer runs of pins on "more / and more / zeros"; "HOW MUCH IS PROVED?" |
+| 86.4–89.2 | 22 | Levinson 1974 scan slides in; "April 1974" circled; title highlighted; ruler filled in red marker to a third; cut "1/3". |
+| 89.2–93.3 | 23 | PRZZ page + title + p.9 clipping slide in; "κ > 0.417293" highlighted; cut "42%" with "ABOUT"; fill to 41.7 %. |
+| 93.3–96.2 | 24a | Anthropic page slides in; "THIS AUGUST"; its headline highlighted on "an AI model". |
+| 96.2–99.5 | 24b | Punch on black cut "67%"; fill jumps to 67 %; card "in a day and a half". |
+| 99.5–103.7 | 25 | NOVEMBER 20 calendar page and Alpöge's note slide in; "discovered a proof of the Riemann Hypothesis" highlighted on "the whole thing"; ruler slams full; hand-cut "THE WHOLE THING". |
+
+## Choices
+
+- One desk world, six zones, hard cuts between shots; every cue comes from `VX.W(line, word)`.
+- All plotted maths is from `assets/math.json` (`pi`, `R`, `curves`, `waves_lnx`, `zeros`). The table rows and pins are the real first 100 zeros.
+- Numbers on screen are the narration's: 4, 25, 1859, $1,000,000, 2000, 12,000,000,000,000, 1974, 1/3, 42 % (with "ABOUT"), 67 %. The ruler fills to 41.7 % (the real bound κ > 0.417293 is the highlighted line). No "100 %": the last beat uses the narration's words. The ÷ slips in shot 03 are a drawn working.
+- Manifest conflicts respected: the Clay "10,000,000,000,000" sentence is never framed (only the RH header); Platt–Trudgian carries the count; the Levinson crop avoids the NIH banner; PRZZ p.1 is cropped to title/authors/abstract.
+- `anthropic67.jpg` shows only the page header, headline and art, not the 67 % sentence, so the headline is highlighted and the cut "67%" carries the number.
+- Green is not used anywhere in this chunk. Ticks on the zeros table are red pen.
+- Parallax: `VX.layer` shifts by the camera's absolute position, which throws raised pieces off-frame far from the origin, so this chunk uses its own `lift()` (shift relative to the piece). Logged in `_kit/REQUESTS.md`.
+- Punches: shot 11 ("exactly", 43.4 s) and shot 24b ("sixty-seven", 96.3 s). Shot 25 holds and lets the bar slam.
+- The desk edge appears once (shot 20) so the string and the printout can run "off the desk".
+
+## Gates
+
+See the end of this file.
+
+## Known weak spots
+
+- Shot 21 is mostly graph paper (ruler + sideways pins sheet); the only events are the label and three red underlines.
+- Shot 16 is denser than at Stage A but the lower right is blank graph paper.
+- Shot 13 starts with the tracing stack from shot 11 gone (so the snap can happen again); it reads as "the overlays were lifted", but it is a small continuity cheat.
+- Shot 14b's top half (after the tilt) is sparse: sheet, string, draft page.
+- The Anthropic page does not show the 67 % figure itself.
+- Shot 23: the cut "42%" sits close to the right frame edge.
+- Slide-in cards (22–25) arrive while the camera is still settling; pen work starts 0.6 s after each lands.

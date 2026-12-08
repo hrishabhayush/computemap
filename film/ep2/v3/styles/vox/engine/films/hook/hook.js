@@ -29,16 +29,16 @@ const CAM0 = () => FULL(tao().rect(14, 14, 1472, 828));                         
 const n2050 = () => mk('n2050', () => VX.cutNumerals({ key: 'hk_2050', text: '2050', x: 640, y: 560, size: 188, r: -0.035, seed: 21 }));
 const rpage = () => mk('rpage', () => VX.doc({ key: 'hk_rp', src: F + 's3c-riemann1859-werke-p136-title.jpg', crop: [0, 480, 1560, 1750], x: -250, y: 640, w: 640, r: -0.05, tint: '#EFE6D2', res: 2.5 }));
 const rpor = () => mk('rpor', () => VX.print({ key: 'hk_rpor', src: 'riemann.jpg', crop: [150, 40, 620, 760], x: -440, y: 300, w: 290, r: 0.06, cell: 3.6 }));
-const draft = () => mk('draft', () => VX.doc({ key: 'hk_draft', src: F + 's3c-riemann1859-draft-f19r.jpg', crop: [150, 150, 2250, 3000], x: 3060, y: 520, w: 620, r: 0.05, tint: '#EDE4D2' }));
-const p139 = () => mk('p139', () => VX.doc({ key: 'hk_p139', src: F + 's3c-riemann1859-werke-p139.jpg', crop: [0, 0, 1560, 2500], x: 2090, y: 560, w: 600, r: 0.04, tint: '#EFE6D2' }));
+const draft = () => mk('draft', () => VX.doc({ key: 'hk_draft', src: F + 's3c-riemann1859-draft-f19r.jpg', crop: [150, 150, 2250, 3000], x: 3060, y: 900, w: 620, r: 0.05, tint: '#EDE4D2' }));
+const p139 = () => mk('p139', () => VX.doc({ key: 'hk_p139', src: F + 's3c-riemann1859-werke-p139.jpg', crop: [0, 0, 1560, 2500], x: 2090, y: 860, w: 600, r: 0.04, tint: '#EFE6D2' }));
 const qcard = () => mk('qcard', () => VX.card({ key: 'hk_q', x: 1500, y: 1010, w: 640, h: 190, r: 0.025 }));
 const RUL = { x0: 1000, x1: 3660, y: 1215, h: 104 }; const yearX = (yr) => RUL.x0 + (yr - 2026) / 24 * (RUL.x1 - RUL.x0);
 const ruler = () => mk('ruler', () => VX.sheet({ key: 'hk_ruler', x: (RUL.x0 + RUL.x1) / 2, y: RUL.y, w: RUL.x1 - RUL.x0 + 200, h: RUL.h, r: -0.004, tint: '#E4DCCF', res: 1.5, paint: (g, w, h) => { g.fillStyle = VX.C.ink;
   for (let yr = 2026; yr <= 2050; yr++) { const x = 100 + (yr - 2026) / 24 * (w - 200), big = yr % 2 === 0; g.fillRect(x - (big ? 1.5 : 0.8), 0, big ? 3 : 1.6, big ? 34 : 18); if (big) { g.font = VX.font('num', yr === 2026 || yr === 2050 ? 50 : 38); g.textAlign = 'center'; g.fillText(yr, x, 88); } }
   for (let i = 0; i < 24 * 4; i++) { const x = 100 + i / 96 * (w - 200); g.fillRect(x, 0, 1, 9); } } }));
-const meta = () => mk('meta', () => VX.doc({ key: 'hk_meta', src: 'metaculus.png', x: 2560, y: 720, w: 860, r: -0.05, tape: [[60, 2, -0.5], [800, 2, 0.45]] }));
-const parch = () => mk('parch', () => VX.sheet({ key: 'hk_parch', x: 3640, y: 640, w: 860, h: 540, r: -0.03, tint: '#CFB195', torn: 4 }));
-const big2050 = () => mk('big2050', () => VX.cutNumerals({ key: 'hk_b2050', text: '2050', x: 3640, y: 610, size: 215, r: -0.03, seed: 5, style: 'mix' }));
+const meta = () => mk('meta', () => VX.doc({ key: 'hk_meta', src: 'metaculus.png', x: 2560, y: 770, w: 860, r: -0.05, tape: [[60, 2, -0.5], [800, 2, 0.45]] }));
+const parch = () => mk('parch', () => VX.sheet({ key: 'hk_parch', x: 3640, y: 720, w: 860, h: 560, r: -0.03, tint: '#CFB195', torn: 4 }));
+const big2050 = () => mk('big2050', () => VX.cutNumerals({ key: 'hk_b2050', text: '2050', x: 3640, y: 690, size: 215, r: -0.03, seed: 5, style: 'mix' }));
 const draftL = () => mk('draftL', () => draft().at(-820, 640, -0.07));
 // ---------------------------------------------------------------- pieces: zone B
 const note = () => mk('note', () => VX.doc({ key: 'hk_note', src: REMARK, crop: [250 * SR, 60 * SR, 890 * SR, 420 * SR], x: B + 700, y: 840, w: 1000, r: 0.012, torn: true, res: 3.5 }));
@@ -66,7 +66,7 @@ const proofPt = () => { const p = nS(...PROOF); return note().pt(p.x + p.w / 2, 
 // ---------------------------------------------------------------- zone A
 // label + 2050 on the Tao picture: identical over the live clip and on the print (same world coords; CAM0 maps them to the full frame)
 function taoMarks(c, lt) {
-  VX.label(c, 'Terence Tao', 300, 846, { size: 33, t: lt, at: 0.2, rate: 16 }); cap(c, 'Numberphile · Oct 15, 2026', 304, 902, { size: 17, t: lt, at: 0.6, rate: 40 });
+  VX.label(c, 'Terence Tao', 300, 792, { size: 33, t: lt, at: 0.2, rate: 16 }); cap(c, 'Numberphile · Oct 15, 2026', 304, 846, { size: 17, t: lt, at: 0.6, rate: 40 });
   if (VX.on(lt, T.pop2050)) { const big = VX.st(lt) < T.pop2050 + 1 / 12 - 1e-6 ? 1.12 : 1, n = n2050(); c.save(); c.translate(n.x, n.y); c.scale(big, big); c.translate(-n.x, -n.y); n.draw(c); c.restore();
     VX.circle(c, n.x, n.y - 4, 300, 150, lt, T.pop2050 + 0.35, 0.75, { lw: 6, seed: 3 }); }
 }
@@ -75,7 +75,7 @@ function deskA(c, cam, lt, o = {}) {
   VX.world(c, cam, () => {
     const tl = lt >= 15 || o.all;
     draftL().draw(c); rpage().draw(c); rpor().draw(c);
-    if (tl) { ruler().draw(c); p139().draw(c); meta().draw(c); draft().draw(c); parch().draw(c); }
+    if (tl) { p139().draw(c); meta().draw(c); draft().draw(c); parch().draw(c); ruler().draw(c); }
     tao().draw(c);
     if (lt >= 12.2) { qcard().draw(c); qcard().local(c, () => { cap(c, 'Tao on the AI labs and the Riemann hypothesis', 26, 36, { col: 'rgba(29,26,22,.7)', size: 18 }); VX.type(c, '"…and they couldn\'t touch it."', 26, 118, { size: 38, t: lt, at: 12.3 }); VX.underline(c, 300, 134, 596, lt, 14.2, 0.6); }); }
     taoMarks(c, lt);
@@ -83,7 +83,7 @@ function deskA(c, cam, lt, o = {}) {
       VX.string(c, a, m, lt, 15.9, 1.3, { sag: 0.07 }); if (lt >= 17.6) VX.string(c, m, b, lt, 17.6, 1.4, { sag: 0.06 });
       VX.pin(c, yearX(2026), RUL.y - 34); if (VX.on(lt, 18.9)) VX.pin(c, yearX(2050), RUL.y - 34);
       if (VX.on(lt, t2 - 0.25)) { const n = big2050(), big = VX.st(lt) < t2 - 0.25 + 1 / 12 - 1e-6 ? 1.1 : 1; c.save(); c.translate(n.x, n.y); c.scale(big, big); c.translate(-n.x, -n.y); n.draw(c); c.restore(); }
-      VX.circle(c, 3640, 612, 410, 165, lt, t2 + 0.15, 0.8, { lw: 8, seed: 3 }); handTxt(c, '"or so"', 3800, 860, 84, lt, Wd('s2a', 'or')); }
+      VX.circle(c, 3640, 692, 410, 165, lt, t2 + 0.15, 0.8, { lw: 8, seed: 3 }); handTxt(c, '"or so"', 3800, 950, 84, lt, Wd('s2a', 'or')); }
     if (o.extra) o.extra(c);
   });
 }
@@ -96,7 +96,7 @@ function deskB(c, cam, lt, o = {}) {
       if (o.wwc != null) { const w = nS(...WWC); VX.underline(c, w.x, w.y + w.h + 2, w.x + w.w, lt, o.wwc, 0.7, { seed: 8, lw: 3.5 }); } });
     if (lt >= (o.n36 ?? 0)) n36().draw(c);
     if (lt >= (o.str36 ?? 0)) { const pp = proofPt(); VX.string(c, calPage(36), [pp[0] + 30, pp[1] - 52], lt, o.str36 ?? 0, 0.5, { sag: 0.04, lw: 3.5 }); }
-    if (lt >= 24.998) { const live = lt < 31.798; VX.clipPrint(c, 3, VX.filmT(lt), { ...REACT, color: live, frame: live ? clipF(3, VX.filmT(lt)) : VX.frameN(3, 203) }); VX.label(c, 'Numberphile · Nov 20, 2026', REACT.x - 560, REACT.y + 300, { r: REACT.r, size: 30, t: lt, at: 25.05, rate: 30 }); }
+    if (lt >= 24.998) { const live = lt < 31.798; VX.clipPrint(c, 3, VX.filmT(lt), { ...REACT, color: live, frame: live ? clipF(3, VX.filmT(lt)) : VX.frameN(3, 203) }); VX.label(c, 'Numberphile · Nov 20, 2026', REACT.x - 560, REACT.y + 236, { r: REACT.r, size: 30, t: lt, at: 25.05, rate: 30 }); }
     if (lt >= 31.798) { tweet().draw(c); lean().draw(c);
       lean().local(c, (c, n) => { const a = n.S(...CERT1), b = n.S(...CERT2), t0 = Wd('s2c', 'checked'); VX.hl(c, a, lt, t0, t0 + 0.6); VX.hl(c, b, lt, t0 + 0.6, Wd('s2c', 'step') + 0.2);
         VX.tick(c, b.x - 44, a.y + a.h / 2, 30, lt, Wd('s2c', 'every')); VX.tick(c, b.x - 44, b.y + b.h / 2, 30, lt, Wd('s2c', 'single'));
@@ -117,7 +117,7 @@ function clipShot(c, s, lt) {
     if (lt >= 5.791) handTxt(c, '"or something"', 560, 760, 62, lt, 8.0);
   });
 }
-const A_WIDE = [-640, 90, 2500, 1010], A_CARD = [330, 330, 1620, 840], A_S1 = [760, 130, 2260, 1250], A_S2 = [2190, 120, 1900, 1190];
+const A_WIDE = [-640, 90, 2500, 1010], A_CARD = [330, 330, 1620, 840], A_S1 = [760, 230, 2260, 1250], A_S2 = [2190, 365, 1900, 1069];
 // 9.548–15: the freeze becomes a print; pull out to the desk; who he is
 function freezeShot(c, s, lt) {
   const cam = VX.camera(CAM0(), [{ at: T.freeze + 2 / 12, to: A_WIDE, ease: 'pull', dur: 1.1, fill: 0.97 }, { at: 12.0, to: A_CARD, ease: 'find', dur: 0.8, fill: 0.97 }])(lt);
@@ -154,12 +154,12 @@ function riemannShot(c, s, lt) {
   const tH = Wd('s2d', 'hypothesis');
   deskA(c, FULL([-1130, 170, 1400, 930]), lt, { all: true, extra: (c) => {
     rpage().local(c, (c, p) => { VX.hl(c, p.S(275, 731, 1008, 45), lt, tH - 0.5, tH + 0.2); VX.hl(c, p.S(584, 795, 393, 55), lt, tH + 0.2, tH + 0.6); });
-    VX.label(c, 'This hypothesis?', -1090, 960, { size: 58, r: -0.02, t: lt, at: tH - 0.1, rate: 26 }); VX.label(c, 'Bernhard Riemann, 1859', -610, 470, { size: 26, r: 0.06, t: lt, at: T.q + 0.1, rate: 40 });
+    VX.label(c, 'This hypothesis?', -1090, 890, { size: 58, r: -0.02, t: lt, at: tH - 0.1, rate: 26 }); VX.label(c, 'Bernhard Riemann, 1859', -610, 470, { size: 26, r: 0.06, t: lt, at: T.q + 0.1, rate: 40 });
     handTxt(c, '?', 60, 760, 420, lt, tH + 0.35); } });
 }
 // 47.35–49.808: "And what exactly is Lean?" -> the statement with its green CHECKED
 function leanShot(c, s, lt) {
-  const r = lean().rect(-40, -30, 1300, 730); deskB(c, FULL(r), lt, { ...DONE, wwc: 0, leanLabel: 99, extra: (c) => {
+  const r = lean().rect(-140, -30, 1500, 845); deskB(c, FULL(r), lt, { ...DONE, wwc: 0, leanLabel: 99, extra: (c) => {
     const p = lean().pt(735, 170); VX.label(c, 'Lean?', p[0], p[1], { size: 76, r: -0.02, t: lt, at: Wd('s2d', 'Lean?') - 0.05, rate: 26 }); } });
 }
 // 49.808–52.758: the title, typed over a black card that lies among the same evidence
@@ -175,7 +175,7 @@ function titleShot(c, s, lt) {
     card.local(c, (c) => { const size = 138, lines = ['WHY MATH', 'FELL FIRST']; let n = t < at ? 0 : TY.typedCount(t, at, 13, 12); c.font = VX.font('label', size); c.letterSpacing = '3px'; c.fillStyle = VX.C.paper; c.textBaseline = 'alphabetic';
       lines.forEach((ln, i) => { if (n <= 0) return; c.fillText([...ln].slice(0, n).join(''), 120, 262 + i * size * 1.18); n -= [...ln].length + 1; });
       const tEnd = at + 19 / 13; VX.underline(c, 124, 262 + size * 1.18 + 44, 124 + c.measureText(lines[1]).width, t, tEnd + 0.1, 0.55, { lw: 10, seed: 4 }); });
-    n36().at(1530, CY - 290, 0.04).draw(c); n2050().at(330, CY + 300, -0.05).draw(c); rpor().at(1700, CY + 170, 0.05).draw(c);
+    n36().at(1530, CY - 290, 0.04).draw(c); n2050().at(110, CY - 222, -0.05).draw(c); rpor().at(1700, CY + 170, 0.05).draw(c);
     VX.stamp(c, 'checked', 1330, CY + 300, { size: 44, r: -0.09 });
   });
 }
