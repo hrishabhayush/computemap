@@ -1,6 +1,15 @@
+Last alive: 2026-12-08 06:08 UTC, doing phase 1 (kit + hook directions agent, research agent) in the cloud
+
 # STATUS: Vox-style "Why Math Fell First"
 
 Newest first.
+
+## 2026-12-08 06:08 UTC (01:08 ET) · Cloud director took over
+- Deadline: delivered by 13:00 UTC (08:00 ET). Plan: phase 1 to ~07:15, key stills to ~08:30, builds to ~10:15, renders + assembly + review + one fix round after that.
+- Cloud toolchain proven: ffmpeg + uv present; the demo still and a 4 s clip rendered (about 0.3 s per frame, 4 cores).
+- Decision: use the pre-installed Chromium with `uv run --with playwright==1.63.0` (the newest Playwright looks for a browser build that is not installed, and installs are blocked). Every render command uses that pin.
+- Decision: keep 2 render slots; long chunks render as parallel segments if time is short.
+- Clip frames re-extracted (`engine/films/_kit/frames/`).
 
 ## 2026-12-08 01:00 · Moved to the cloud
 - The user had to turn the laptop off, so the local run was stopped mid-phase 1 and the workspace was pushed to branch `vox-film`.
