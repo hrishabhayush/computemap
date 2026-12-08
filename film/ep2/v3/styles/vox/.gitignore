@@ -15,3 +15,12 @@ problem/keys/_t2/
 problem/keys/_k/
 */keys/_*/
 */keys/*.png
+*/_gate/
+*/keys/mk.py
+*/keys2/*.png
+*/deliver/*.mp4
+*.wav
+!bed.wav
+*/_bed.wav
+*/deliver/*.mp4
+审片/frames/

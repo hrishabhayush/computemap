@@ -1,8 +1,14 @@
-Last alive: 2026-12-08 07:18 UTC, doing phase 3 (hook, problem, checker, next rendered with exact frame counts; realworld re-rendering; first assembly next)
+Last alive: 2026-12-08 07:26 UTC, doing phase 4 (independent review of the first full cut)
 
 # STATUS: Vox-style "Why Math Fell First"
 
 Newest first.
+
+## 2026-12-08 07:26 UTC · First full cut assembled, independent review started
+- All five chapters rendered with exact frame counts (1583 / 3111 / 1977 / 2333 / 2009) and green film_gate; per-chapter `sheet.jpg`, `NOTES.md`, `sfx.json` are in each chapter folder.
+- `node assemble.mjs` → first cut: 11013 frames, 1920×1080, 30 fps, AAC; loudness −19.5 LUFS integrated, true peak −2.8 dBFS (in range).
+- Independent reviewer (saw only the mp4 and `film.json`) is writing `审片/review.md`. Then one or two fix rounds.
+- Push is still refused (403); everything is committed locally.
 
 ## 2026-12-08 06:28 UTC · Key-still gate: hook, checker, realworld, next reviewed
 - Key sheets: `hook/keys/sheet.jpg`, `checker/keys/sheet.jpg`, `realworld/keys/sheet.jpg`, `next/keys/sheet.jpg`. Problem chapter still rendering its keys.

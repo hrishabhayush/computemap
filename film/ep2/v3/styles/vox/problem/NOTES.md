@@ -50,7 +50,10 @@ Code: `engine/films/problem/eras.js`, `engine/films/problem/problem.js`. Storybo
 
 ## Gates
 
-See the end of this file.
+- `storyboard_lint.py 镜头表.md --script 文稿.txt`: green (29 shots, 103.71 s, 4 text-led).
+- Render: `problem/problem.mp4`, h264 1920×1080, 30 fps, **3111 frames** (ffprobe -count_packets), no audio. 0.28 s/frame through `./slot.sh` (06:43–06:58 UTC).
+- `deliver.py` (film_gate) on the render muxed with the bed slice (`ffmpeg -ss 52.758 -t 103.71 -i bed.wav`): **green**. Fast-motion share 0.215; longest blank 0.0 s; blue-purple 0; worst 30 s window (15–45 s) 0.147; longest still run 4.5 s; visual events 4.05 per 10 s; longest gap without an event 5.92 s; push-ins 5.2/min (1.7/min fast); crossfades 0. Output: `problem/_gate/out/` (`交付说明.md`).
+- `qa.py`: ran on the scene code (`problem/qa/qa.md`, `qa.json`, `problem.jpg`): deterministic ✓; motion 6.5 %, still frame pairs 59.8 % (12 fps desk steps + held camera), 17 camera events, mean/peak draw 49/175 ms. 32 framing clues, read one by one: almost all are printed material that is meant to run off frame or sit low (strip numbers, graph axis ticks, zeros-table rows, the ruler's printed legend). Overlaps flagged are the cut numerals lying on the strip (4, 25) and "67%" over "42%", by design. Real but minor: "UP TO 100: 25" is clipped for 0.3 s during the shot-06b pull-out; the "BERNHARD RIEMANN" label is clipped for 0.4 s during the shot-13 pull; "unproved" is half out after the camera leaves it in shot 17; the "ABOUT" label and the "in a day and a half" card touch the frame edge in the shot-24b punch.
 
 ## Known weak spots
 
@@ -60,4 +63,5 @@ See the end of this file.
 - Shot 14b's top half (after the tilt) is sparse: sheet, string, draft page.
 - The Anthropic page does not show the 67 % figure itself.
 - Shot 23: the cut "42%" sits close to the right frame edge.
+- Shot 20: the proof card lies empty for about 2.5 s before its text is typed on "proof".
 - Slide-in cards (22–25) arrive while the camera is still settling; pen work starts 0.6 s after each lands.

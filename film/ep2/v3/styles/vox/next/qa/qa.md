@@ -1,10 +1,9 @@
 | 段 | 运动% | 静止帧对% | 跳变 | 镜头事件 | 均/峰 ms | 冷启动 ms | 确定性 | 框景 |
 |---|---|---|---|---|---|---|---|---|
-| next | 2.82 | 74.0 | 41 [3.202, 8.606, 14.377] | 7 | 38.3/146.0 | 30.8 | ✓ | 5 |
+| next | 2.83 | 74.0 | 41 [3.202, 8.606, 14.377] | 7 | 31.9/108.1 | 30.3 | ✓ | 4 |
 
 框景线索（全片秒，持续 ≥0.3s；去看这一帧再判断）：
-- 进字幕带 9.17–14.34s（next）ok、test_permissions、. . . . . . . .、test_audit_log、test_checksum
-- 半截字 9.84–14.34s（next）. . . . . . . .、ok、test_checksum
-- 进字幕带 33.26–35.03s（next）L、O、G、D
-- 进字幕带 60.18–66.95s（next）Y、U、R、O、?、CHECKED
+- 进字幕带 9.17–14.34s（next）ok、. . . . . . . .、test_permissions、test_audit_log、test_checksum
+- 半截字 9.84–14.34s（next）test_checksum、. . . . . . . .、ok
 - 半截字 61.08–66.95s（next）CHECKED
+- 进字幕带 61.08–66.95s（next）CHECKED

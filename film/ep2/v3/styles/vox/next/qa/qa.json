@@ -9,15 +9,15 @@
     66.95
    ],
    "frames": 2008,
-   "ms_mean": 38.3,
-   "ms_max": 146.0,
-   "ms_cold": 30.8,
+   "ms_mean": 31.9,
+   "ms_max": 108.1,
+   "ms_cold": 30.3,
    "deterministic": true,
    "det_maxdiff": 0,
-   "motion_pct": 2.82,
-   "motion_max": 90.51,
+   "motion_pct": 2.83,
+   "motion_max": 89.88,
    "still_pairs_pct": 74.0,
-   "spike_ratio": 1810.3,
+   "spike_ratio": 1797.5,
    "spikes_at_lt": [
     3.202,
     8.606,
@@ -94,7 +94,7 @@
    "framing": [
     {
      "kind": "进字幕带",
-     "text": "ok、test_permissions、. . . . . . . .、test_audit_log、test_checksum",
+     "text": "ok、. . . . . . . .、test_permissions、test_audit_log、test_checksum",
      "lt": [
       9.17,
       14.34
@@ -106,7 +106,7 @@
     },
     {
      "kind": "半截字",
-     "text": ". . . . . . . .、ok、test_checksum",
+     "text": "test_checksum、. . . . . . . .、ok",
      "lt": [
       9.84,
       14.34
@@ -114,34 +114,22 @@
      "t": [
       9.84,
       14.34
-     ]
-    },
-    {
-     "kind": "进字幕带",
-     "text": "L、O、G、D",
-     "lt": [
-      33.26,
-      35.03
-     ],
-     "t": [
-      33.26,
-      35.03
-     ]
-    },
-    {
-     "kind": "进字幕带",
-     "text": "Y、U、R、O、?、CHECKED",
-     "lt": [
-      60.18,
-      66.95
-     ],
-     "t": [
-      60.18,
-      66.95
      ]
     },
     {
      "kind": "半截字",
+     "text": "CHECKED",
+     "lt": [
+      61.08,
+      66.95
+     ],
+     "t": [
+      61.08,
+      66.95
+     ]
+    },
+    {
+     "kind": "进字幕带",
      "text": "CHECKED",
      "lt": [
       61.08,

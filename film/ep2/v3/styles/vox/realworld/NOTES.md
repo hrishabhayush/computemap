@@ -57,3 +57,17 @@ One punch (shot 13). Pushes are followed by a cut or a pull; pans in 3, 16, 18; 
 ## Gates
 
 See the end of this file (filled in after the render).
+
+### Gate results (2026-12-08)
+
+- **Storyboard lint:** green (22 shots, 77.77 s, 1 text-led shot).
+- **Render:** `realworld.mp4`, 1920×1080, 30 fps, 2333 frames (ffprobe `-count_packets`), no audio. About 0.27 s/frame under load.
+- **deliver.py / film_gate** (video + `bed.wav` slice `-ss 222.368 -t 77.77`): green. Fast-motion frames 0.169, no empty frames, no blue-purple, 23 hard cuts and 0 fades, longest still 3.17 s, 4.4 visual events per 10 s, longest gap without an event 5.5 s. Output in `deliver/` (`交付说明.md`).
+- **qa.py** (`qa/qa.md`, run on the first full render): deterministic (cold = warm render), motion 5.55 %, 41 ms median draw. It counts 97 "jumps": the chunk is one era, so the 21 hard cuts and every 12 fps desk step are counted; no flashes were seen on the motion sheets (stills every 0.5 s).
+  Framing flags, all looked at:
+  - Bottom band: "NOTHING CLOSE" (shot 14), "NEVER SEEN" (shot 20) and "Lean checks every try" (shot 9) were in the band; all three were moved up and the chunk was rendered again. Still in the band: feed row numbers ("try 00xx"), ruler print ("REAL MILES"), calendar pages and strip scores. These are print on the props, not labels.
+  - Cut-off text: strip scores, feed rows and calendar pages at the frame edge (props running off the desk, intended).
+  - Overlapping text: calendar pages in the pile (intended) and the shot 4 label over the strips.
+- After the bottom-band fix only the three positions changed; the gate was run again on the final render (see `deliver/`).
+- Also still in the bottom band: the red hand-written "years" on the tally card in shot 19 (a pen note on a prop). In shot 22 the judge card's second line is partly covered by the graph paper (intended overlap).
+- `sheet.jpg` cells are about 1.5 s after the 3 s marks (ffmpeg `fps=1/3` picks the middle of each interval).
