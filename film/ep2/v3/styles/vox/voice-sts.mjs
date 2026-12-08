@@ -1,5 +1,5 @@
 // Placeholder ElevenLabs narration until the real voiceover: each recorded line goes through ElevenLabs speech-to-speech
-// (Jessica Anne Bogart), so the new voice keeps the recording's exact timing and every word cue in the film still lands.
+// (VOICE env, default Jessica Anne Bogart), so the new voice keeps the recording's exact timing and every word cue in the film still lands.
 //   node --env-file=.env.local film/ep2/v3/styles/vox/voice-sts.mjs [picture.mp4 out.mp4]
 //   → _tmp/sts/<line>.mp3, vo-11labs.wav, bed-11labs.wav (new voice + the clips' own sound, no music)
 //   with picture.mp4: also lays bed-11labs.wav + every chunk's sfx.json under that picture (video copied) → out.mp4
@@ -17,12 +17,12 @@ const ff = a => execFileSync(BIN + 'ffmpeg', ['-v', 'error', '-y', ...a], { stdi
 const dur = f => +execFileSync(BIN + 'ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f], { encoding: 'utf8' });
 const fmt = 'aformat=sample_rates=48000:channel_layouts=stereo';
 
-const el = new ElevenLabsClient(), dir = here + '_tmp/sts/';
+const VOICE = process.env.VOICE || 'lxYfHSkYm1EzQzGhdbfc', el = new ElevenLabsClient(), dir = here + `_tmp/sts/${VOICE}/`;
 mkdirSync(dir, { recursive: true });
 for (const { id } of S) {
   const src = BUNDLE + V[id].media + '.mp3', out = dir + id + '.mp3';
   if (!existsSync(out)) {
-    const audio = await el.speechToSpeech.convert('lxYfHSkYm1EzQzGhdbfc', { audio: createReadStream(src), modelId: 'eleven_multilingual_sts_v2', seed: 7 });
+    const audio = await el.speechToSpeech.convert(VOICE, { audio: createReadStream(src), modelId: 'eleven_multilingual_sts_v2', seed: 7 });
     await finished(Readable.fromWeb(audio).pipe(createWriteStream(out)));
   }
   console.log(id, 'in', dur(src).toFixed(2), 'out', dur(out).toFixed(2));
@@ -31,7 +31,7 @@ for (const { id } of S) {
 // vo-11labs.wav exactly as prep.mjs builds vo.wav, with the converted lines
 const ids = S.map(x => x.id);
 ff([...ids.flatMap(id => ['-i', dir + id + '.mp3']), '-filter_complex',
-  ids.map((id, i) => `[${i}:a]adelay=${Math.round(L.line[id].start * 1000)}:all=1,volume=0.8,${fmt}[v${i}]`).join(';') +
+  ids.map((id, i) => `[${i}:a]adelay=${Math.round(L.line[id].start * 1000)}:all=1,volume=${process.env.VOGAIN || 0.8},${fmt}[v${i}]`).join(';') +
   `;${ids.map((_, i) => `[v${i}]`).join('')}amix=inputs=${ids.length}:normalize=0,apad,atrim=0:${D}[o]`, '-map', '[o]', '-ar', '48000', '-ac', '2', here + 'vo-11labs.wav']);
 // bed-11labs.wav = new voice + the clips' own sound (levels as prep.mjs), no music
 const C = F.clips;
