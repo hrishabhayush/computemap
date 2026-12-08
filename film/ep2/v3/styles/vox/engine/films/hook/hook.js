@@ -4,10 +4,13 @@
 //   zone C (y 6000..7100):  the title card among the same evidence              (49.808 s → end)
 (() => {
 const W = 1920, H = 1080, F = 'found/', B = 5000, REMARK = 'films/hook/img/remark.png', SR = 2550 / 1390;
+// QA mode (films/hook_qa): qa.py draws frames without the async frame loader, so the clips snap to a few preloaded stills there. Renders never use it.
+const QA_N = { 1: 174, 2: 113, 3: 204 }, QA_STEP = 24, QA_STILLS = []; for (const n of [1, 2, 3]) for (let i = 0; i < QA_N[n]; i += QA_STEP) QA_STILLS.push([n, i]);
+const clipF = (n, filmT) => window.HOOK_QA ? VX.frameN(n, Math.min(Math.floor((QA_N[n] - 1) / QA_STEP) * QA_STEP, Math.round(VX.clipIndex(n, filmT) / QA_STEP) * QA_STEP)) : VX.clipFrame(n, filmT);
 const T = { freeze: 9.548, pop2050: 7.44, q: 45.5, lean: 47.35, title: 49.808 };
 VX.chunk('hook', {
   assets: ['tao-freeze.jpg', REMARK, 'riemann.jpg', 'metaculus.png', 'waterloo.jpg', 'leantweet.jpg', F + 's3c-riemann1859-werke-p136-title.jpg', F + 's3c-riemann1859-werke-p139.jpg', F + 's3c-riemann1859-draft-f19r.jpg', F + 's5b-lean-community-statement-page.png'],
-  stills: [[3, 203]],
+  stills: [[3, 203]].concat(window.HOOK_QA ? QA_STILLS : []),
   shots: [
     { from: 0, draw: clipShot }, { from: T.freeze, draw: freezeShot }, { from: 15.0, draw: timelineShot },
     { from: 21.3, draw: proofShot }, { from: 24.998, draw: reactShot }, { from: 28.4, draw: reactFull }, { from: 31.798, draw: alpogeShot },
@@ -93,7 +96,7 @@ function deskB(c, cam, lt, o = {}) {
       if (o.wwc != null) { const w = nS(...WWC); VX.underline(c, w.x, w.y + w.h + 2, w.x + w.w, lt, o.wwc, 0.7, { seed: 8, lw: 3.5 }); } });
     if (lt >= (o.n36 ?? 0)) n36().draw(c);
     if (lt >= (o.str36 ?? 0)) { const pp = proofPt(); VX.string(c, calPage(36), [pp[0] + 30, pp[1] - 52], lt, o.str36 ?? 0, 0.5, { sag: 0.04, lw: 3.5 }); }
-    if (lt >= 24.998) { const live = lt < 31.798; VX.clipPrint(c, 3, VX.filmT(lt), { ...REACT, color: live, still: live ? undefined : 203 }); VX.label(c, 'Numberphile · Nov 20, 2026', REACT.x - 560, REACT.y + 300, { r: REACT.r, size: 30, t: lt, at: 25.05, rate: 30 }); }
+    if (lt >= 24.998) { const live = lt < 31.798; VX.clipPrint(c, 3, VX.filmT(lt), { ...REACT, color: live, frame: live ? clipF(3, VX.filmT(lt)) : VX.frameN(3, 203) }); VX.label(c, 'Numberphile · Nov 20, 2026', REACT.x - 560, REACT.y + 300, { r: REACT.r, size: 30, t: lt, at: 25.05, rate: 30 }); }
     if (lt >= 31.798) { tweet().draw(c); lean().draw(c);
       lean().local(c, (c, n) => { const a = n.S(...CERT1), b = n.S(...CERT2), t0 = Wd('s2c', 'checked'); VX.hl(c, a, lt, t0, t0 + 0.6); VX.hl(c, b, lt, t0 + 0.6, Wd('s2c', 'step') + 0.2);
         VX.tick(c, b.x - 44, a.y + a.h / 2, 30, lt, Wd('s2c', 'every')); VX.tick(c, b.x - 44, b.y + b.h / 2, 30, lt, Wd('s2c', 'single'));
@@ -108,7 +111,7 @@ function deskB(c, cam, lt, o = {}) {
 // ---------------------------------------------------------------- shots
 // 0–9.548: clips 1 + 2, full frame, colour; the evidence grammar arrives on top
 function clipShot(c, s, lt) {
-  VX.clipFull(c, lt < 5.791 ? 1 : 2, VX.filmT(lt));
+  MD.cover(c, clipF(lt < 5.791 ? 1 : 2, VX.filmT(lt)));
   VX.world(c, CAM0(), () => { taoMarks(c, lt);
     if (VX.on(lt, 3.5) && lt < 5.791) { const st = mk('strip', () => VX.sheet({ key: 'hk_strip', x: 640, y: 700, w: 640, h: 84, r: -0.02, torn: 2.2 })); st.draw(c); st.local(c, () => { VX.type(c, '"…they couldn\'t touch it."', 26, 55, { size: 36, t: lt, at: 3.55, rate: 16 }); VX.underline(c, 196, 68, 590, lt, 5.0, 0.5); }); }
     if (lt >= 5.791) handTxt(c, '"or something"', 560, 760, 62, lt, 8.0);
@@ -138,7 +141,7 @@ const DONE = { hl0: 0, hl1: 0, circ: 0, n36: 0, str36: 0 };
 // 24.998–28.4: the reaction clip plays as a colour print among the evidence
 function reactShot(c, s, lt) { deskB(c, FULL([B + 1690, -50, 1320, 770]), lt, DONE); }
 // 28.4–31.798: the same clip, full frame
-function reactFull(c, s, lt) { VX.clipFull(c, 3, VX.filmT(lt)); VX.label(c, 'Numberphile · Nov 20, 2026', 110, 880, { size: 38 }); }
+function reactFull(c, s, lt) { MD.cover(c, clipF(3, VX.filmT(lt))); VX.label(c, 'Numberphile · Nov 20, 2026', 110, 880, { size: 38 }); }
 // 31.798–45.5: Alpöge + Claude; the string to Lean; checked
 function alpogeShot(c, s, lt) {
   const tC = Wd('s2c', 'checked');

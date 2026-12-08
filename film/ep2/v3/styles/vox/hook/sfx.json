@@ -1,0 +1,9 @@
+[
+  {"t": 7.44, "file": "impact-soft-heavy-1.mp3", "gain": 0.2, "len": 0.6},
+  {"t": 9.55, "file": "page-turn-quick.mp3", "gain": 0.2, "len": 0.8},
+  {"t": 19.03, "file": "impact-soft-heavy-2.mp3", "gain": 0.22, "len": 0.6},
+  {"t": 21.58, "file": "page-scuffle.mp3", "gain": 0.16, "len": 1.9},
+  {"t": 23.07, "file": "impact-soft-heavy-1.mp3", "gain": 0.2, "len": 0.6},
+  {"t": 42.97, "file": "impact-wood-heavy-1.mp3", "gain": 0.26, "len": 0.7},
+  {"t": 49.95, "file": "typing-mechanical-keyboard.mp3", "gain": 0.14, "len": 1.5}
+]
