@@ -2,7 +2,7 @@
 
 One desk world, one palette, one label style, one pen weight set, one type scale, one shadow. Build every chunk only from these pieces and the look stays consistent. Don't edit `_kit/` from a chunk: put helpers in your chunk file and shared fixes in `films/_kit/REQUESTS.md`.
 
-Working example: `films/_example/` (`eras.js` + `example.js`, 6 s). Copy it.
+Working example: `films/_example/` (`eras.js` + `example.js`, 6 s). Copy it. Bigger worked examples (calendar strip, price tags, feed paper with ticks, graph + tracing, magnifier, timeline): `films/_frames/frames.js`, the source of the style frames and hook directions.
 
 ```bash
 cd engine
@@ -83,6 +83,8 @@ All return a piece: `p.draw(c, {alpha, dx, dy, dr})`, `p.local(c, fn)` (draw in 
 Clip frames: `VX.clipFrame(n, filmT)` (film time, clamped to the clip) or `VX.frameN(n, index)`. Frames outside a clip's own span must be listed in `stills` / `frames`.
 
 ## Pen work (12 fps; call inside `piece.local` or in world space)
+
+Pass `t = null` to any pen helper to draw its finished state (stills, or marks that are already there at the cut).
 
 | call | rule |
 |---|---|

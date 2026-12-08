@@ -126,3 +126,11 @@ Status: **USE** = supports the line as described. **USE-TEXT** = use the headlin
 - **s6a/s6b, s7b, s8b, s9b, s10**: no documents needed/found.
 - Exact download URL of the Riemann manuscript scan and the direct PDF URL of AI Index chapter 2 were not logged by the earlier run (files are present; credits give the holding institution / report page).
 - Any gap-fill items added after this review are listed in the "Added in gap-fill" section below, if present.
+
+## Added in gap-fill (2026-12-08)
+
+| File (px) | Status | What it shows / exact quote | Source, date | Licence | Key rects |
+|---|---|---|---|---|---|
+| `s8a-swebench-readme-overview.png` (3400x920) | USE (figure) for s8a | SWE-bench README overview: "SWE-bench is a benchmark for evaluating large language models on real world software issues collected from GitHub. Given a codebase and an issue, a language model is tasked with generating a patch that resolves the described problem." Figure: Issue + Codebase → Language Model → Generated PR → **Unit Tests** table with "Pre PR" crosses and "Post PR" ticks (join_struct_col, vstack_struct_col, dstack_struct_col, matrix_transform, euclidean_diff). Shows code being graded automatically by tests. | SWE-bench/SWE-bench README, https://github.com/SWE-bench/SWE-bench (captured 2026-12-08). Crop of the README body only. | MIT (SWE-bench repo) | sentence line `[14,41,3068,38]`; "Unit Tests" heading `[2345,176,405,77]`; figure: Issue/Codebase card ≈ `[16,110,950,790]`, Language Model + Generated PR ≈ `[1085,110,1090,790]`, Unit Tests card ≈ `[2295,110,1090,790]`. **Caveat:** GitHub's stylesheet host was blocked by the network allow-list, so the page text is in the browser's default serif, not GitHub's look — use the figure (an embedded image, rendered faithfully), not the surrounding text, and don't present it as "a GitHub page". It supports "tests tell you whether code works"; it does not say "instantly". |
+
+Other gap-fill attempts: `www.swebench.com` was refused by the network proxy (not retried). No further fetches attempted for s7e/s7f.

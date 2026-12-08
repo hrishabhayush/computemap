@@ -1,8 +1,13 @@
-Last alive: 2026-12-08 06:13 UTC, doing phase 1 finishing (style frames, hook directions, manifest) + phase 2 stage A (4 chapter agents on key stills)
+Last alive: 2026-12-08 06:18 UTC, doing phase 2 stage A (5 chapter agents on key stills)
 
 # STATUS: Vox-style "Why Math Fell First"
 
 Newest first.
+
+## 2026-12-08 06:18 UTC · Phase 1 done
+- Sheets: `directions/directions.jpg`, `style-frames/style.jpg`, `assets/found/found.jpg`; manifest `assets/found/MANIFEST.md` (42 items, with conflicts), credits `SOURCES-ADDED.md`.
+- **Hook direction picked: A, "the freeze becomes evidence"** (clip full frame, freezes into a halftone desk print, hand-cut 2050, then 37 calendar pages and a red string to Alpöge's sentence, "36 DAYS"). Why: it keeps the real clip full frame for the cold open, plants the desk for the rest of the film, and the calendar makes 36 days physical. B (string timeline to 2050) leaves the 2050 shot mostly empty desk; C (extreme close-ups) hides the desk and the Tao crop goes soft. Borrowing C's magnifier on "proof" and B's "sliver next to 2050" as single beats.
+- Research conflicts that shape the picture: zero count from Platt–Trudgian (12,363,153,437,138), Clay only for the prize; no drawn "42%" figure beside the 5/12 paper beyond the narration's words; AI Index clock number shown only as printed on the one document used; eWeek hero image (AI-generated) and AFP photos stay off screen.
 
 ## 2026-12-08 06:13 UTC · Kit ready, chapter agents started
 - `engine/films/_kit/vox.js` + `README.md` + `engine/films/_example/` proven (0.2 s/frame). Reviewed the example still: crisp scan text, highlighter and circle are right.

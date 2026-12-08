@@ -1,0 +1,6 @@
+Here's the catch: reinforcement learning is mostly brute force. The model gets one score for a whole attempt, so it needs a huge number of tries. Andrej Karpathy, one of OpenAI's founding members, called it "sucking supervision through a straw." And it eats compute. xAI says it ran this practice for Grok 4 at the same scale as building the model in the first place.
+In math, tries are nearly free. In the real world, every try costs something.
+Robots are the clearest case. By one estimate, language models learn from text that would take a person about a hundred thousand years to read. Robots have nothing close to that. So companies now strap cameras to people's heads and film their hands doing chores and factory work, just to make training data.
+Self-driving cars need an enormous number of real miles, because the mistakes that matter most are rare.
+And economic policy? You find out years later whether it worked, and you never get to see the world where you did something else.
+So people use another AI as the judge. But a model can learn to please its judge without actually getting better.

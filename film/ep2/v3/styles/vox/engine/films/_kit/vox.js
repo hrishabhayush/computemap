@@ -30,7 +30,7 @@ VX.FPS = 30;
 const xhrJSON = (url) => { const x = new XMLHttpRequest(); x.open('GET', url, false); x.send(); if (x.status !== 200) throw new Error('VX: cannot load ' + url); return JSON.parse(x.responseText); };
 VX.film = xhrJSON(KIT + 'film.json');
 VX.frames = xhrJSON(KIT + 'frames.json');
-VX.st = (t) => MO.step(t, 12);                                   // 12 fps "on twos" time for everything on the desk
+VX.st = (t) => t == null ? 1e9 : MO.step(t, 12);            // t == null means "finished": every pen helper then draws its final state                                   // 12 fps "on twos" time for everything on the desk
 VX.seg = MO.seg;
 VX.ease = { find: MO.sineInOut, pull: MO.bezier(.33, 0, .2, 1), punch: MO.cubicInOut, out: MO.cubicOut };
 const norm = (s) => String(s).toLowerCase().replace(/[^a-z0-9ö]/g, '');
@@ -230,7 +230,7 @@ VX.underline = (c, x0, y, x1, t, at, dur = 0.6, o = {}) => { const q = clamp((VX
 // red circle: one stroke, ends crossing, not closed. 0.65–1 s.
 VX.circle = (c, cx, cy, rx, ry, t, at, dur = 0.8, o = {}) => { const q = clamp((VX.st(t) - at) / dur); if (q <= 0) return; const h = hand(`c${cx}|${cy}|${rx}|${ry}|${o.seed || 2}`, () => DG.hand(DG.ellipsePts(cx, cy, rx, ry, -2.5, 1.09, 44), { amp: Math.min(2.4, rx * 0.03), seed: o.seed || 2 })); inkStroke(c, h.pts, h.cum, h.cum[h.cum.length - 1] * MO.cubicOut(q), o.col || VX.C.redHi, o.lw || VX.PEN.circle); };
 // red string a -> b with sag, drawn tip-first over dur; pins at the ends. Returns the tip point (follow it with the camera).
-VX.string = (c, a, b, t, at, dur = 0.8, o = {}) => { const h = hand(`s${a}|${b}|${o.sag ?? .06}`, () => CL.stringPts(a, b, o.sag ?? 0.06, 56)); const q = t == null ? 1 : clamp((VX.st(t) - at) / dur); if (q <= 0) return a; const d = h.cum[h.cum.length - 1] * MO.sineInOut(q);
+VX.string = (c, a, b, t, at, dur = 0.8, o = {}) => { const h = hand(`s${a}|${b}|${o.sag ?? .06}`, () => CL.stringPts(a, b, o.sag ?? 0.06, 56)); const q = clamp((VX.st(t) - at) / dur); if (q <= 0) return a; const d = h.cum[h.cum.length - 1] * MO.sineInOut(q);
   CL.string(c, h.pts, h.cum, d, { col: o.col || VX.C.red, lw: o.lw || VX.PEN.string, shadow: 'rgba(0,0,0,.3)' }); if (o.pins !== false) { VX.pin(c, a[0], a[1]); if (q >= 1) VX.pin(c, b[0], b[1]); } return DG.pointAt(h.pts, h.cum, d); };
 VX.stringTip = (a, b, t, at, dur = 0.8, sag = 0.06) => { const h = hand(`s${a}|${b}|${sag}`, () => CL.stringPts(a, b, sag, 56)); return DG.pointAt(h.pts, h.cum, h.cum[h.cum.length - 1] * MO.sineInOut(clamp((VX.st(t) - at) / dur))); };
 VX.pin = (c, x, y) => { c.save(); c.translate(x, y); c.fillStyle = 'rgba(0,0,0,.35)'; c.beginPath(); c.arc(2.5, 4, 8.5, 0, 7); c.fill(); c.fillStyle = VX.C.redFill; c.beginPath(); c.arc(0, 0, 8.5, 0, 7); c.fill(); c.fillStyle = VX.C.red; c.beginPath(); c.arc(-1.2, -1.2, 6, 0, 7); c.fill(); c.fillStyle = 'rgba(255,255,255,.4)'; c.beginPath(); c.arc(-3, -3, 2.2, 0, 7); c.fill(); c.restore(); };
@@ -238,7 +238,7 @@ VX.pin = (c, x, y) => { c.save(); c.translate(x, y); c.fillStyle = 'rgba(0,0,0,.
 VX.plot = (c, pts, upto = 1, o = {}) => { if (upto <= 0 || pts.length < 2) return; const cum = o.cum || DG.cum(pts); inkStroke(c, pts, cum, cum[cum.length - 1] * clamp(upto), o.col || VX.C.redHi, o.lw || VX.PEN.plot); };
 VX.stairs = (xs, ys, X, Y) => { const o = []; for (let i = 0; i < xs.length; i++) { if (i && ys[i] !== ys[i - 1]) o.push([X(xs[i]), Y(ys[i - 1])]); if (!i || ys[i] !== ys[i - 1] || i === xs.length - 1) o.push([X(xs[i]), Y(ys[i])]); } return o; };
 // GREEN IS LEAN'S YES ONLY. Tick: two strokes in ~3 steps. Stamp: rough-inked box with text, lands with one oversized step.
-VX.tick = (c, x, y, s, t, at, o = {}) => { const q = t == null ? 1 : clamp((VX.st(t) - at) / 0.25); if (q <= 0) return; const pts = [[x - s * 0.5, y + s * 0.02], [x - s * 0.14, y + s * 0.4], [x + s * 0.56, y - s * 0.46]], cum = DG.cum(pts); inkStroke(c, pts, cum, cum[2] * q, VX.C.green, o.lw || Math.max(2.5, s * 0.2)); };
+VX.tick = (c, x, y, s, t, at, o = {}) => { const q = clamp((VX.st(t) - at) / 0.25); if (q <= 0) return; const pts = [[x - s * 0.5, y + s * 0.02], [x - s * 0.14, y + s * 0.4], [x + s * 0.56, y - s * 0.46]], cum = DG.cum(pts); inkStroke(c, pts, cum, cum[2] * q, VX.C.green, o.lw || Math.max(2.5, s * 0.2)); };
 const stampSprite = (text, size) => PAINT.cached('vx_stamp_' + text + size, 10, 10, (g, cv) => { const mc = g; mc.font = VX.font('label', size); const tw = mc.measureText(text).width + size * 0.12 * text.length, w = Math.ceil(tw + size * 1.3), h = Math.ceil(size * 2); cv.width = w * 2; cv.height = h * 2; g.scale(2, 2);
   g.strokeStyle = g.fillStyle = VX.C.green; g.lineWidth = size * 0.11; g.strokeRect(size * 0.12, size * 0.12, w - size * 0.24, h - size * 0.24); g.lineWidth = size * 0.035; g.strokeRect(size * 0.3, size * 0.3, w - size * 0.6, h - size * 0.6);
   g.font = VX.font('label', size); g.letterSpacing = (size * 0.12) + 'px'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(text, w / 2 + size * 0.06, h / 2 + size * 0.06);

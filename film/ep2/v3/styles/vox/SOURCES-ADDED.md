@@ -31,3 +31,6 @@ Screenshots are unaltered captures (cropping only), used as short excerpts for c
 - Stanford HAI, "The 2026 AI Index Report" landing page and top takeaways. © Stanford HAI. https://hai.stanford.edu/ai-index/2026-ai-index-report . Files: `s9a-aiindex2026-hai-*.png`
 
 URLs are the canonical addresses read from each captured page; the earlier capture run did not log them. Capture date: December 2026.
+
+## Added in gap-fill
+- SWE-bench README overview figure (Issue → Language Model → Generated PR → Unit Tests). MIT licence. https://github.com/SWE-bench/SWE-bench . File: `s8a-swebench-readme-overview.png`

@@ -1,0 +1,5 @@
+So what's Lean? Normally, experts check a big proof by reading it, and that can take years. Lean is a programming language that lets a computer do the checking. If a single step doesn't follow, it won't accept the proof.
+This one ran to seventeen million lines. When it came out, no person had read it all, but Lean had checked every line, and independent teams confirmed the code really states the Riemann hypothesis. Peer review is still to come.
+So why did math fall first? Even Tao finds it strange.
+It comes down to how AI models learn. They practice with a scorekeeper: try something, get a score, do more of what scored well. That's called reinforcement learning. And in math, Lean is the perfect scorekeeper: a clear yes or no, in seconds, for almost nothing.
+（来源 ref/sources.md：证明共 17,374,215 行、175,187 个文件；Tao 片段录于 2026 年 11 月 16 日）
