@@ -1,8 +1,13 @@
-Last alive: 2026-12-08 06:08 UTC, doing phase 1 (kit + hook directions agent, research agent) in the cloud
+Last alive: 2026-12-08 06:13 UTC, doing phase 1 finishing (style frames, hook directions, manifest) + phase 2 stage A (4 chapter agents on key stills)
 
 # STATUS: Vox-style "Why Math Fell First"
 
 Newest first.
+
+## 2026-12-08 06:13 UTC · Kit ready, chapter agents started
+- `engine/films/_kit/vox.js` + `README.md` + `engine/films/_example/` proven (0.2 s/frame). Reviewed the example still: crisp scan text, highlighter and circle are right.
+- Decision: started the problem, checker, realworld and next chapter agents early on the kit (storyboards first) instead of waiting for the style frames, to buy time for quality later. Briefs: `_tmp/brief-*.md` (not committed).
+- The kit agent continues with style frames and the three hook directions, then builds the hook.
 
 ## 2026-12-08 06:08 UTC (01:08 ET) · Cloud director took over
 - Deadline: delivered by 13:00 UTC (08:00 ET). Plan: phase 1 to ~07:15, key stills to ~08:30, builds to ~10:15, renders + assembly + review + one fix round after that.
