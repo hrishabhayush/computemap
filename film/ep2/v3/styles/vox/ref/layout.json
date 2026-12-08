@@ -1,0 +1,882 @@
+{
+ "end": 367.108,
+ "items": [
+  {
+   "kind": "clip",
+   "name": "Tao: they couldn't touch it",
+   "src": "tao-numberphile.mp4",
+   "start": 0,
+   "end": 5.791,
+   "in": 1039,
+   "out": 1045.66,
+   "speed": 1.15,
+   "scale": 1.04,
+   "volume": 160
+  },
+  {
+   "kind": "clip",
+   "name": "Tao: maybe 2050",
+   "src": "tao-numberphile.mp4",
+   "start": 5.791,
+   "end": 9.548,
+   "in": 1050.3,
+   "out": 1054.62,
+   "speed": 1.15,
+   "scale": 1.12,
+   "volume": 160
+  },
+  {
+   "kind": "freeze",
+   "name": "Tao freeze",
+   "src": "tao-freeze.jpg",
+   "start": 9.548,
+   "end": 10.048,
+   "scale": 1.12
+  },
+  {
+   "kind": "subs",
+   "name": "subs Tao",
+   "start": 0,
+   "end": 9.548,
+   "lines": [
+    {
+     "t0": 0,
+     "t1": 3.434782608695692,
+     "text": "I'm sure they have secretly devoted much more time to the Riemann hypothesis"
+    },
+    {
+     "t0": 3.434782608695692,
+     "t1": 1.7565217391306165,
+     "text": "than what they've disclosed, and they couldn't touch it."
+    },
+    {
+     "t0": 5.791304347826158,
+     "t1": 8.13913043478272,
+     "text": "So maybe some combination of humans and AIs in 2050 or something"
+    },
+    {
+     "t0": 8.13913043478272,
+     "t1": 9.547826086956539,
+     "text": "will make further progress. Who knows?"
+    }
+   ]
+  },
+  {
+   "kind": "lower",
+   "name": "title Tao on the AI labs",
+   "start": 0,
+   "end": 9.548,
+   "title": "Terence Tao on the AI labs",
+   "sub": "Numberphile, Oct 15 2026",
+   "pop": {
+    "at": 7.443478260869716,
+    "text": "2050"
+   }
+  },
+  {
+   "kind": "vo",
+   "name": "vo s2a",
+   "src": "47820c0c-132d-4f33-8df2-6c59c1c79ebf",
+   "start": 10.848,
+   "end": 20.528
+  },
+  {
+   "kind": "vo",
+   "name": "vo s2b",
+   "src": "6301dc27-75cd-4da4-a468-db0bf36d95ae",
+   "start": 21.578,
+   "end": 24.698
+  },
+  {
+   "kind": "clip",
+   "name": "Numberphile reacts",
+   "src": "clip-reaction2.mp4",
+   "start": 24.998,
+   "end": 31.798,
+   "in": 2.15,
+   "out": 8.95,
+   "volume": 140
+  },
+  {
+   "kind": "lower",
+   "name": "title Numberphile reacts",
+   "start": 24.998,
+   "end": 31.798,
+   "title": "Numberphile",
+   "sub": "reaction video, Nov 20 2026"
+  },
+  {
+   "kind": "subs",
+   "name": "subs Numberphile reacts",
+   "start": 24.998,
+   "end": 31.798,
+   "lines": [
+    {
+     "t0": 0,
+     "t1": 3.7500000000000004,
+     "text": "It's the holy grail of mathematical proofs, right?"
+    },
+    {
+     "t0": 5.35,
+     "t1": 6.799999999999999,
+     "text": "And it's just gone."
+    }
+   ]
+  },
+  {
+   "kind": "vo",
+   "name": "vo s2c",
+   "src": "a017cb63-ffe4-434a-914b-24c2ab8b6e1a",
+   "start": 32.198,
+   "end": 43.558
+  },
+  {
+   "kind": "vo",
+   "name": "vo s2d",
+   "src": "6f71ee0d-5331-4c7f-9bcf-7d4ac73dddc4",
+   "start": 45.708,
+   "end": 49.308
+  },
+  {
+   "kind": "card",
+   "name": "title Why Math Fell First",
+   "text": "Why Math Fell First",
+   "title": true,
+   "start": 49.808,
+   "end": 52.408
+  },
+  {
+   "kind": "card",
+   "name": "chapter The problem",
+   "text": "The problem",
+   "start": 52.758,
+   "end": 53.758
+  },
+  {
+   "kind": "vo",
+   "name": "vo s3a",
+   "src": "b76faaa6-8c12-4aa9-92b6-62ad2b35bd64",
+   "start": 54.108,
+   "end": 66.348
+  },
+  {
+   "kind": "vo",
+   "name": "vo s3b",
+   "src": "ebea93a6-8c31-4c1f-b700-e6bff6b1c642",
+   "start": 66.898,
+   "end": 80.498
+  },
+  {
+   "kind": "vo",
+   "name": "vo s3c",
+   "src": "f9eb544a-88a1-4a83-9a97-b9f7d497e1c8",
+   "start": 81.048,
+   "end": 102.808
+  },
+  {
+   "kind": "vo",
+   "name": "vo s3d",
+   "src": "0f6b6fd5-25f6-44c3-b30d-790db8b83d9c",
+   "start": 103.358,
+   "end": 115.598
+  },
+  {
+   "kind": "vo",
+   "name": "vo s3e",
+   "src": "094c387a-55a0-4257-b3e2-710af1b9ff05",
+   "start": 116.148,
+   "end": 133.028
+  },
+  {
+   "kind": "vo",
+   "name": "vo s4a",
+   "src": "7056438f-a3c3-4a65-b052-9af0196245b0",
+   "start": 133.928,
+   "end": 151.928
+  },
+  {
+   "kind": "vo",
+   "name": "vo s4b",
+   "src": "e72f6a83-1d11-4971-b24b-5089281c8392",
+   "start": 152.478,
+   "end": 155.118
+  },
+  {
+   "kind": "card",
+   "name": "chapter The checker",
+   "text": "The checker",
+   "start": 156.468,
+   "end": 157.468
+  },
+  {
+   "kind": "vo",
+   "name": "vo s5a",
+   "src": "43486cd7-72db-4359-bede-4890389d303d",
+   "start": 157.818,
+   "end": 171.258
+  },
+  {
+   "kind": "vo",
+   "name": "vo s5b",
+   "src": "53dcb64e-2f90-4131-b256-b9498fdb2fc5",
+   "start": 171.808,
+   "end": 187.808
+  },
+  {
+   "kind": "card",
+   "name": "chapter Why math",
+   "text": "Why math",
+   "start": 188.158,
+   "end": 189.158
+  },
+  {
+   "kind": "vo",
+   "name": "vo s6a",
+   "src": "9d975246-864d-47d0-9136-21684bc0f585",
+   "start": 189.508,
+   "end": 193.108
+  },
+  {
+   "kind": "clip",
+   "name": "Tao at Harvard",
+   "src": "clip-harvard2.mp4",
+   "start": 193.408,
+   "end": 203.058,
+   "in": 2.8,
+   "out": 12.45,
+   "volume": 120
+  },
+  {
+   "kind": "lower",
+   "name": "title Tao at Harvard",
+   "start": 193.408,
+   "end": 203.058,
+   "title": "Terence Tao",
+   "sub": "at Harvard, Nov 16 2026"
+  },
+  {
+   "kind": "subs",
+   "name": "subs Tao at Harvard",
+   "start": 193.408,
+   "end": 203.058,
+   "lines": [
+    {
+     "t0": 0.050000000000000266,
+     "t1": 4.7,
+     "text": "Math has sort of traditionally been regarded as one of the hardest subjects for humans to do."
+    },
+    {
+     "t0": 4.8,
+     "t1": 9.649999999999999,
+     "text": "But, counterintuitively, it's almost the easiest task for AIs to do.",
+     "mark": "almost the easiest task for AIs"
+    }
+   ]
+  },
+  {
+   "kind": "vo",
+   "name": "vo s6b",
+   "src": "c20b2d74-19a4-4827-ba0b-f8e0f5e7692d",
+   "start": 203.458,
+   "end": 222.018
+  },
+  {
+   "kind": "card",
+   "name": "chapter The real world",
+   "text": "The real world",
+   "start": 222.368,
+   "end": 223.368
+  },
+  {
+   "kind": "vo",
+   "name": "vo s7a",
+   "src": "d6182b32-98c0-4c75-8fab-31518aea03c6",
+   "start": 223.718,
+   "end": 249.318
+  },
+  {
+   "kind": "vo",
+   "name": "vo s7b",
+   "src": "e636d477-e148-4e45-af4c-8d8345ccf536",
+   "start": 249.868,
+   "end": 256.428
+  },
+  {
+   "kind": "vo",
+   "name": "vo s7c",
+   "src": "8afef8c5-8a3b-4d4d-9eac-8f7839887ff6",
+   "start": 256.978,
+   "end": 275.858
+  },
+  {
+   "kind": "vo",
+   "name": "vo s7d",
+   "src": "d7014ec4-125b-478d-abc6-292c943436ee",
+   "start": 276.408,
+   "end": 283.368
+  },
+  {
+   "kind": "vo",
+   "name": "vo s7e",
+   "src": "fd0817ae-3fbd-4118-b5f0-54835bdd1415",
+   "start": 283.918,
+   "end": 292.078
+  },
+  {
+   "kind": "vo",
+   "name": "vo s7f",
+   "src": "d6db2824-2278-4d82-bca7-df3c8fa30fb8",
+   "start": 292.628,
+   "end": 299.788
+  },
+  {
+   "kind": "card",
+   "name": "chapter What's next",
+   "text": "What's next",
+   "start": 300.138,
+   "end": 301.138
+  },
+  {
+   "kind": "vo",
+   "name": "vo s8a",
+   "src": "7fcc7a5d-ff37-4f34-a285-ed9956556238",
+   "start": 301.488,
+   "end": 314.208
+  },
+  {
+   "kind": "vo",
+   "name": "vo s8b",
+   "src": "2433d581-e503-4ff1-bb86-538e27c0f97d",
+   "start": 314.758,
+   "end": 324.678
+  },
+  {
+   "kind": "vo",
+   "name": "vo s9a",
+   "src": "86671194-893b-4297-b546-958a99305c77",
+   "start": 325.578,
+   "end": 338.618
+  },
+  {
+   "kind": "vo",
+   "name": "vo s9b",
+   "src": "acd2516f-f0ff-43ba-90cd-deafb09cd865",
+   "start": 339.168,
+   "end": 346.128
+  },
+  {
+   "kind": "vo",
+   "name": "vo s10a",
+   "src": "1f77c21b-c86d-44c4-99cc-f76b1494f411",
+   "start": 347.028,
+   "end": 352.068
+  },
+  {
+   "kind": "vo",
+   "name": "vo s10b",
+   "src": "1c45f2bc-f979-4011-8931-a56606e49dd2",
+   "start": 352.618,
+   "end": 360.858
+  },
+  {
+   "kind": "vo",
+   "name": "vo s10c",
+   "src": "d3b4fbf6-ac14-4c83-b65f-b4e5b83858d5",
+   "start": 361.408,
+   "end": 364.608
+  }
+ ],
+ "sets": [
+  {
+   "id": "tao-photo",
+   "name": "Tao photo on the desk, 2050 sticky note",
+   "start": 10.848,
+   "cues": {},
+   "end": 21.078
+  },
+  {
+   "id": "calendar",
+   "name": "Desk calendar tears off Oct 15 to Nov 20",
+   "start": 21.078,
+   "cues": {
+    "thirty": 1.09,
+    "proof": 3.06
+   },
+   "end": 32.198
+  },
+  {
+   "id": "alpoge-note",
+   "name": "Alpöge's note on the desk, highlighter sweep",
+   "start": 32.198,
+   "cues": {
+    "claude": 3.91
+   },
+   "end": 39.258
+  },
+  {
+   "id": "checker-intro",
+   "name": "Checker first appearance: page in, clack, lights",
+   "start": 39.258,
+   "cues": {
+    "checked": 1.87,
+    "step": 3.71
+   },
+   "end": 43.658
+  },
+  {
+   "id": "lean-statement",
+   "name": "Lean community statement page, highlight",
+   "start": 43.658,
+   "cues": {},
+   "end": 45.708
+  },
+  {
+   "id": "line-intro",
+   "name": "The line of beads lights on its plinth",
+   "start": 45.708,
+   "cues": {
+    "hypothesis": 0.87
+   },
+   "end": 47.388
+  },
+  {
+   "id": "checker-plinth",
+   "name": "The checker on the next plinth lights",
+   "start": 47.388,
+   "cues": {
+    "lean": 1.31
+   },
+   "end": 54.408
+  },
+  {
+   "id": "primes",
+   "name": "Number tiles, prime pillars, 12 vs 11, flags at 10 and 100",
+   "start": 54.408,
+   "cues": {
+    "two": 1.38,
+    "three": 2.01,
+    "five": 2.76,
+    "seven": 3.45,
+    "eleven": 4.08,
+    "divide": 5.84,
+    "forever": 9.52,
+    "ask": 12.71,
+    "ten": 17.93,
+    "hundred": 19.98
+   },
+   "end": 76.298
+  },
+  {
+   "id": "staircase",
+   "name": "HERO staircase, brass rail, Riemann, harp, chord, beads onto the line",
+   "start": 76.298,
+   "cues": {
+    "plot": 0.1,
+    "smooth": 4.88,
+    "riemann": 11.61,
+    "formula": 14.16,
+    "wave": 16.94,
+    "exactly": 20.12,
+    "think": 21,
+    "together": 24.04,
+    "hunch": 27.26,
+    "line": 31.72,
+    "right": 33.13,
+    "orderly": 37.69
+   },
+   "end": 116.148
+  },
+  {
+   "id": "prize-rail",
+   "name": "Briefcase prize, odometer to 12 trillion, rail into darkness",
+   "start": 116.148,
+   "cues": {
+    "clay": 1.2,
+    "computers": 4.54,
+    "but": 9.26,
+    "infinitely": 12.62
+   },
+   "end": 133.928
+  },
+  {
+   "id": "gauge",
+   "name": "Brass gauge on the rail: 1/3, 42%, 67%, 100%",
+   "start": 133.928,
+   "cues": {
+    "y1974": 5.64,
+    "p42": 10.45,
+    "august": 13.03,
+    "p67": 15.21,
+    "whole": 20.22
+   },
+   "end": 158.118
+  },
+  {
+   "id": "paper-stack",
+   "name": "Tall paper stack, reviewers with red pens",
+   "start": 158.118,
+   "cues": {
+    "normally": 1.12,
+    "years": 5.06
+   },
+   "end": 163.718
+  },
+  {
+   "id": "mathlib-card",
+   "name": "Mathlib statement card with plain-English labels",
+   "start": 163.718,
+   "cues": {
+    "programming": 1.1,
+    "checking": 3.19
+   },
+   "end": 167.028
+  },
+  {
+   "id": "checker-hero",
+   "name": "HERO checker close-up: yes, yes, jam",
+   "start": 167.028,
+   "cues": {
+    "single": 1.16,
+    "follow": 2.21,
+    "wont": 3.05
+   },
+   "end": 171.808
+  },
+  {
+   "id": "paper-tower",
+   "name": "Paper tower, 17,374,215 lines, accent ribbon",
+   "start": 171.808,
+   "cues": {
+    "lines": 2.45,
+    "person": 5.1,
+    "lean": 6.78
+   },
+   "end": 180.558
+  },
+  {
+   "id": "lean-receipts",
+   "name": "@leanprover post and Waterloo re-check pages",
+   "start": 180.558,
+   "cues": {
+    "states": 3.01
+   },
+   "end": 185.708
+  },
+  {
+   "id": "prize-dust",
+   "name": "Briefcase still closed, dust",
+   "start": 185.708,
+   "cues": {},
+   "end": 189.808
+  },
+  {
+   "id": "tao-photo-2",
+   "name": "Tao photo again, camera eases in",
+   "start": 189.808,
+   "cues": {},
+   "end": 203.458
+  },
+  {
+   "id": "launcher",
+   "name": "Ball launcher, flip scoreboard, loop speeds up",
+   "start": 203.458,
+   "cues": {
+    "practice": 3.09,
+    "try": 5.02,
+    "score": 6.23,
+    "reinforcement": 9.66
+   },
+   "end": 214.518
+  },
+  {
+   "id": "checker-free",
+   "name": "Target dissolves into the checker, almost free",
+   "start": 214.518,
+   "cues": {
+    "lean": 1.42,
+    "yes": 4.22,
+    "seconds": 5.5,
+    "nothing": 7
+   },
+   "end": 224.018
+  },
+  {
+   "id": "dominoes",
+   "name": "HERO domino runs, bulb, thousands of runs, the straw",
+   "start": 224.018,
+   "cues": {
+    "model": 4.47,
+    "huge": 8.07,
+    "karpathy": 10.64,
+    "straw": 15.62
+   },
+   "end": 241.148
+  },
+  {
+   "id": "racks",
+   "name": "Two equal racks: building the model vs practice",
+   "start": 241.148,
+   "cues": {
+    "xai": 1.81,
+    "same": 5.03
+   },
+   "end": 249.868
+  },
+  {
+   "id": "gates",
+   "name": "Checker almost free beside three priced gates",
+   "start": 249.868,
+   "cues": {
+    "real": 3.1,
+    "costs": 4.91
+   },
+   "end": 256.978
+  },
+  {
+   "id": "library",
+   "name": "Shelf of 100,000 years of reading vs robot data",
+   "start": 256.978,
+   "cues": {
+    "hundred": 6.61,
+    "nothing": 9.8
+   },
+   "end": 268.078
+  },
+  {
+   "id": "headcam",
+   "name": "Head-camera footage of hands, robot arm in the coin gate",
+   "start": 268.078,
+   "cues": {
+    "hands": 3.78,
+    "data": 7.36
+   },
+   "end": 276.408
+  },
+  {
+   "id": "road",
+   "name": "Car on a long empty road, rare moments flash",
+   "start": 276.408,
+   "cues": {
+    "real": 2.54,
+    "rare": 6.4
+   },
+   "end": 283.918
+  },
+  {
+   "id": "path",
+   "name": "Fed photo, path through the empty gate, splits in two",
+   "start": 283.918,
+   "cues": {
+    "years": 2.39,
+    "never": 4.56
+   },
+   "end": 292.628
+  },
+  {
+   "id": "judge",
+   "name": "Judge machine with score cards; launcher games it, cup cracks",
+   "start": 292.628,
+   "cues": {
+    "judge": 2.3,
+    "but": 3.3,
+    "better": 6.9
+   },
+   "end": 301.788
+  },
+  {
+   "id": "map",
+   "name": "HERO miniature town: districts light where checking is cheap",
+   "start": 301.788,
+   "cues": {
+    "math": 4.9,
+    "code": 7.12,
+    "games": 6.43,
+    "slow": 13.83,
+    "valuable": 19.03
+   },
+   "end": 325.578
+  },
+  {
+   "id": "medal-clock",
+   "name": "Olympiad gold medal vs analog clock",
+   "start": 325.578,
+   "cues": {
+    "gold": 7.76,
+    "clock": 10.85,
+    "half": 12.21
+   },
+   "end": 339.168
+  },
+  {
+   "id": "line-lit",
+   "name": "The line of beads, still lit",
+   "start": 339.168,
+   "cues": {},
+   "end": 341.228
+  },
+  {
+   "id": "checker-final",
+   "name": "The checker clacks once and lights",
+   "start": 341.228,
+   "cues": {
+    "right": 4.47
+   },
+   "end": 347.028
+  },
+  {
+   "id": "tao-callback",
+   "name": "Tao photo with the 2050 sticky note",
+   "start": 347.028,
+   "cues": {},
+   "end": 350.288
+  },
+  {
+   "id": "calendar-back",
+   "name": "Calendar pages fly back up: 36 days",
+   "start": 350.288,
+   "cues": {
+    "days": 1.24
+   },
+   "end": 352.618
+  },
+  {
+   "id": "checker-spot",
+   "name": "The checker in a spotlight, prize still closed",
+   "start": 352.618,
+   "cues": {
+    "scorekeeper": 3.43
+   },
+   "end": 356.998
+  },
+  {
+   "id": "map-gate",
+   "name": "Pull back to the town, spotlight on the empty gate",
+   "start": 356.998,
+   "cues": {
+    "yours": 3.3
+   },
+   "end": 361.408
+  },
+  {
+   "id": "endcard",
+   "name": "End card",
+   "start": 361.408,
+   "cues": {},
+   "end": 367.108
+  }
+ ],
+ "line": {
+  "s2a": {
+   "start": 10.848,
+   "end": 20.528
+  },
+  "s2b": {
+   "start": 21.578,
+   "end": 24.698
+  },
+  "s2c": {
+   "start": 32.198,
+   "end": 43.558
+  },
+  "s2d": {
+   "start": 45.708,
+   "end": 49.308
+  },
+  "s3a": {
+   "start": 54.108,
+   "end": 66.348
+  },
+  "s3b": {
+   "start": 66.898,
+   "end": 80.498
+  },
+  "s3c": {
+   "start": 81.048,
+   "end": 102.808
+  },
+  "s3d": {
+   "start": 103.358,
+   "end": 115.598
+  },
+  "s3e": {
+   "start": 116.148,
+   "end": 133.028
+  },
+  "s4a": {
+   "start": 133.928,
+   "end": 151.928
+  },
+  "s4b": {
+   "start": 152.478,
+   "end": 155.118
+  },
+  "s5a": {
+   "start": 157.818,
+   "end": 171.258
+  },
+  "s5b": {
+   "start": 171.808,
+   "end": 187.808
+  },
+  "s6a": {
+   "start": 189.508,
+   "end": 193.108
+  },
+  "s6b": {
+   "start": 203.458,
+   "end": 222.018
+  },
+  "s7a": {
+   "start": 223.718,
+   "end": 249.318
+  },
+  "s7b": {
+   "start": 249.868,
+   "end": 256.428
+  },
+  "s7c": {
+   "start": 256.978,
+   "end": 275.858
+  },
+  "s7d": {
+   "start": 276.408,
+   "end": 283.368
+  },
+  "s7e": {
+   "start": 283.918,
+   "end": 292.078
+  },
+  "s7f": {
+   "start": 292.628,
+   "end": 299.788
+  },
+  "s8a": {
+   "start": 301.488,
+   "end": 314.208
+  },
+  "s8b": {
+   "start": 314.758,
+   "end": 324.678
+  },
+  "s9a": {
+   "start": 325.578,
+   "end": 338.618
+  },
+  "s9b": {
+   "start": 339.168,
+   "end": 346.128
+  },
+  "s10a": {
+   "start": 347.028,
+   "end": 352.068
+  },
+  "s10b": {
+   "start": 352.618,
+   "end": 360.858
+  },
+  "s10c": {
+   "start": 361.408,
+   "end": 364.608
+  }
+ }
+}

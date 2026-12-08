@@ -1,0 +1,2 @@
+#!/bin/sh
+exec "$HOME/.local/bin/uv" run -q --with pillow python -I "/Users/hrishabhayush/Documents/computemap/film/ep2/v3/styles/vox/assets/found/_scripts/crop.py" "$@"

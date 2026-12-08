@@ -1,0 +1,12 @@
+vo.wav
+_tmp/
+.slot*
+.concat.txt
+__pycache__/
+*.pyc
+# regenerable: sh engine/films/_kit/extract-frames.sh
+engine/films/_kit/frames/
+# renders stay out of git; only source clips and the delivered review cut are committed
+*.mp4
+!assets/clips/*.mp4
+!delivery/*.mp4
