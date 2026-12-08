@@ -14,7 +14,7 @@ VX.C = {
   tape: 'rgba(216,205,172,.84)',
 };
 VX.F = {                                   // the only fonts the film uses
-  label: '"ArchivoBlack-400"',            // black-bar labels, chapter cards, title (CAPS)
+  label: '"PlayfairDisplay-700"',            // black-bar labels, chapter cards, title (CAPS)
   num: '"Anton-400"',                     // big numerals, hand-cut numbers
   serif: '"LibreBaskerville-400"', serifB: '"LibreBaskerville-700"',   // typed index cards, quotes
   cap: '600 SIZEpx "RobotoCondensed"',    // small captions / credits (use VX.font('cap', size))
@@ -202,7 +202,7 @@ VX.cutNumerals = (o) => { const size = o.size || VX.TYPE.num, text = String(o.te
 VX.typed = (text, t, at, rate = 13) => t == null || at == null ? text : t < at ? '' : [...text].slice(0, TY.typedCount(t, at, rate, 12)).join('');
 // Borders-style black bar, bold white caps. Typed at 13 chars/s (12 fps) when {t, at} given; the bar grows with the text.
 // o = { size=VX.TYPE.label, r, t, at, rate, align:'left'|'center'|'right', inv (paper bar, ink text: for use ON black cards) }. Returns {w,h} of the full label.
-VX.label = (c, text, x, y, o = {}) => { const size = o.size || VX.TYPE.label, full = String(text).toUpperCase(), rate = o.rate || 30, lead = o.lead ?? Math.min(0.45, [...full].length / rate), s = VX.typed(full, o.t, o.at == null ? o.at : o.at - lead, rate);   /* director fix after review: labels start early and type fast so they are complete on their word; pass {lead: 0, rate: 13} for the old behaviour */ c.save(); c.font = VX.font('label', size); c.letterSpacing = (size * 0.035).toFixed(2) + 'px';
+VX.label = (c, text, x, y, o = {}) => { const size = o.size || VX.TYPE.label, full = String(text).toUpperCase(), rate = o.rate || 30, lead = o.lead ?? Math.min(0.45, [...full].length / rate), s = VX.typed(full, o.t, o.at == null ? o.at : o.at - lead, rate);   /* director fix after review: labels start early and type fast so they are complete on their word; pass {lead: 0, rate: 13} for the old behaviour */ c.save(); c.font = VX.font('label', size); c.letterSpacing = (size * 0.075).toFixed(2) + 'px';
   const padX = size * 0.42, hh = Math.round(size * 1.52), fw = c.measureText(full).width + padX * 2, w = c.measureText(s).width + padX * 2;
   if (s) { c.translate(x, y); c.rotate(o.r || 0); const x0 = o.align === 'center' ? -fw / 2 : o.align === 'right' ? -fw : 0;
     c.fillStyle = o.inv ? VX.C.paper : '#0b0b0a'; c.fillRect(x0, -hh / 2, w, hh); if (!o.inv) { c.fillStyle = 'rgba(238,237,237,.13)'; c.fillRect(x0, -hh / 2, w, 1.2); c.fillRect(x0, hh / 2 - 1.2, w, 1.2); }

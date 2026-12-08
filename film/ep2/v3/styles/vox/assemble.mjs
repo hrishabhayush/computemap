@@ -20,7 +20,7 @@ const cues = F.chapters.flatMap(c => { const f = `${here}${c.id}/sfx.json`; retu
 const fmt = 'aformat=sample_rates=48000:channel_layouts=stereo';
 const fx = cues.map((q, i) => `[${i + 2}:a]atrim=0:${q.len ?? 2},afade=t=out:st=${Math.max(0, (q.len ?? 2) - 0.1)}:d=0.1,volume=${q.gain ?? 0.2},adelay=${Math.round(q.t * 1000)}:all=1,${fmt}[f${i}]`);
 const graph = [...fx, `[1:a]${fmt}[b];[b]${cues.map((_, i) => `[f${i}]`).join('')}amix=inputs=${cues.length + 1}:normalize=0,atrim=0:${F.duration},alimiter=limit=0.89:attack=2:release=60:level=disabled[a]`].join(';');
-execFileSync(BIN + 'ffmpeg', ['-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', here + '.concat.txt', '-i', here + 'bed.wav',
+execFileSync(BIN + 'ffmpeg', ['-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', here + '.concat.txt', '-i', here + (process.env.BED || 'bed.wav'),
   ...cues.flatMap(q => ['-i', sfxPath(q.file)]), '-filter_complex', graph, '-map', '0:v', '-map', '[a]',
   '-c:v', 'libx264', '-crf', '16', '-preset', 'slow', '-pix_fmt', 'yuv420p', '-r', '30', '-c:a', 'aac', '-b:a', '256k',
   '-frames:v', String(Math.round(F.duration * 30)), '-movflags', '+faststart', out], { stdio: 'inherit' });
