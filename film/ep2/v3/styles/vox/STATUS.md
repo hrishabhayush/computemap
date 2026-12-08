@@ -9,6 +9,8 @@ Newest first.
 - Cloud toolchain proven: ffmpeg + uv present; the demo still and a 4 s clip rendered (about 0.3 s per frame, 4 cores).
 - Decision: use the pre-installed Chromium with `uv run --with playwright==1.63.0` (the newest Playwright looks for a browser build that is not installed, and installs are blocked). Every render command uses that pin.
 - Decision: keep 2 render slots; long chunks render as parallel segments if time is short.
+- **Push refused (06:10 UTC):** `git push` to `vox-film` and to `claude/vox-film-cloud` both fail with 403 (the Claude GitHub App has no write access to the repo). Fetch works. The user was notified. Work continues with local commits; the push is retried at every milestone; if it still fails at the end, the film is sent as a file from the session.
+- Phase 1 agents launched 06:12 UTC: kit + hook directions (60 min budget), research manifest (35 min budget).
 - Clip frames re-extracted (`engine/films/_kit/frames/`).
 
 ## 2026-12-08 01:00 · Moved to the cloud
