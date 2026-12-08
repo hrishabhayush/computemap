@@ -9,15 +9,15 @@
     52.738
    ],
    "frames": 1582,
-   "ms_mean": 43.0,
-   "ms_max": 627.5,
-   "ms_cold": 2275,
+   "ms_mean": 48.1,
+   "ms_max": 466.9,
+   "ms_cold": 2176.5,
    "deterministic": true,
    "det_maxdiff": 0,
    "motion_pct": 4.25,
-   "motion_max": 97.85,
+   "motion_max": 98.4,
    "still_pairs_pct": 78.4,
-   "spike_ratio": 1957.0,
+   "spike_ratio": 1968.1,
    "spikes_at_lt": [
     0.4,
     1.201,
@@ -168,18 +168,6 @@
      ]
     },
     {
-     "kind": "进字幕带",
-     "text": "2、0",
-     "lt": [
-      24.05,
-      24.98
-     ],
-     "t": [
-      24.05,
-      24.98
-     ]
-    },
-    {
      "kind": "半截字",
      "text": "13、NOV",
      "lt": [
@@ -189,18 +177,6 @@
      "t": [
       24.15,
       24.98
-     ]
-    },
-    {
-     "kind": "半截字",
-     "text": "NUMBERPHILE · OCT 15, 20、TERENCE TAO",
-     "lt": [
-      45.53,
-      47.53
-     ],
-     "t": [
-      45.53,
-      47.53
      ]
     },
     {
@@ -217,7 +193,7 @@
     },
     {
      "kind": "叠字",
-     "text": "10｜D、NOV｜0、9｜6、8｜3",
+     "text": "NOV｜0、8｜3、10｜D、9｜6",
      "lt": [
       49.84,
       52.74
@@ -228,7 +204,7 @@
      ]
     }
    ],
-   "text_tracked": 76216
+   "text_tracked": 73436
   }
  ],
  "transitions": [],

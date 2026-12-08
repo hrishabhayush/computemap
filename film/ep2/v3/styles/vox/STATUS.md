@@ -1,8 +1,14 @@
-Last alive: 2026-12-08 08:56 UTC, doing safety delivery cut from current renders, then resuming fix round 1
+DONE (with one open item: the real world chapter is still its first-cut render; see VOX-REPORT.md)
+
+Last alive: 2026-12-08 12:40 UTC, delivered. Push to GitHub is still refused (403): the commits exist only in the cloud session; the review cut was also sent as files from the session.
 
 # STATUS: Vox-style "Why Math Fell First"
 
 Newest first.
+
+## 2026-12-08 12:40 UTC · Delivered
+- Review cut: `delivery/vox-film-part1.mp4` (0–156.5 s, 56 MB) and `delivery/vox-film-part2.mp4` (156.5 s–end, 55 MB). Full film `why-math-fell-first-vox-1080p.mp4` (11013 frames, −19.5 LUFS, peak −2.8 dBFS; not committed). `sheet.jpg`, `VOX-REPORT.md`, `render-master.sh`.
+- The usage limit hit twice (07:45–08:56 and 09:30–12:29 UTC). Fix round 1 landed for hook, problem, checker and next; the realworld agent was stopped before it could render, so that chapter is the first-cut render and its code holds unrendered, unchecked edits. No second review round.
 
 ## 2026-12-08 08:56 UTC · Resumed after the usage limit
 - The usage limit stopped every agent at about 07:45 UTC, a few minutes into fix round 1; the session came back at 08:56 UTC. About 4 hours remain.

@@ -134,7 +134,7 @@ function s19(c, s, lt) { const fed = P('fed3', () => VX.print({ key: 'rw_fed3', 
   const cm = cam(960, 540, 1.0); VX.desk(c, cm);
   VX.world(c, cm, () => { fed.draw(c); const R = U.rng(5); for (let i = 0; i < Math.min(n, 14); i++) calPage((i * 5) % 12).at(1640 + (R() - .5) * 420, 640 + R() * 330, (R() - .5) * 0.9).draw(c); tal.draw(c); calPage((m + 1) % 12).at(1506, 436, 0.045).draw(c); calPage(m).draw(c);
     tal.local(c, () => { c.strokeStyle = C.redHi; c.lineWidth = 7; c.lineCap = 'round'; for (let i = 0; i < Math.min(yrs, 5); i++) { c.beginPath(); if (i < 4) { c.moveTo(170 + i * 52, 80); c.lineTo(164 + i * 52, 190); } else { c.moveTo(130, 170); c.lineTo(370, 95); } c.stroke(); } VX.type(c, 'years', 400, 160, { font: VX.font('hand', 54), size: 54, col: C.redHi, t: lt, at: W('s7e', 'years') }); }); });
-  VX.layer(c, cm, 2, () => { VX.label(c, 'Economic policy?', 110, 120, { size: 60, t: lt, at: W('s7e', 'economic'), r: -0.018 }); VX.label(c, 'Did it work?', 150, 900, { size: 46, t: lt, at: W('s7e', 'whether'), r: 0.012 }); }); }
+  VX.layer(c, cm, 2, () => { VX.label(c, 'Economic policy?', 110, 120, { size: 60, t: lt, at: W('s7e', 'economic'), r: -0.018, lead: 0.36, rate: 45 }); VX.label(c, 'Did it work?', 150, 900, { size: 46, t: lt, at: W('s7e', 'whether'), r: 0.012 }); }); }
 
 // 20 the fork: the world you never see
 // 21–22 another AI as the judge
@@ -150,14 +150,14 @@ function s04(c, s, lt) { const h = strip(HERO), e = h.pt(SW - 60, SH / 2);
   VX.world(c, cm, () => { flood(0).draw(c); for (let i = 0; i < NS; i++) strip(i).draw(c);
     const R = U.rng(31); for (let i = 0; i < 14; i++) { const x = 300 + R() * 1320, y = 60 + R() * 960, r = (R() < .5 ? -1 : 1) * (0.05 + R() * 0.09); if (VX.on(lt, 9.0 + i * 0.12)) strip((i * 5) % NS).at(x, y, r).draw(c); } });
   VX.layer(c, cm, 2, () => flood(1).draw(c));
-  VX.layer(c, cm, 4, () => VX.label(c, 'A huge number of tries', 960, 560, { size: 100, t: lt, at: W('s7a', 'huge'), align: 'center', r: -0.015 })); }
+  VX.layer(c, cm, 4, () => VX.label(c, 'A huge number of tries', 960, 560, { size: 100, t: lt, at: W('s7a', 'huge'), align: 'center', r: -0.015, lead: 0.74 })); }
 
 // 10 the real world: every try costs something
 function s10(c, s, lt) { const p = W9(), cm = VX.camera(cam(760, 580, 1.3), [{ at: 30.0, to: [-40, -30, 3180, 1790], ease: 'pull', dur: 1.45, fill: 1, sy: 540 }])(lt); VX.desk(c, cm);
   const ts = [[p.t1, p.robot.pt(1090, 70), W('s7b', 'every')], [p.t2, p.drug.pt(330, 150), W('s7b', 'try')], [p.t3, p.fed.pt(960, 120), W('s7b', 'costs')]];
   VX.world(c, cm, () => { drawW9(c, lt, false); p.robot.draw(c); p.fed.draw(c); p.drug.draw(c); if (VX.on(lt, W('s7b', 'nearly') - 0.05)) p.free.draw(c); });
   VX.layer(c, cm, 2, () => { ts.forEach(([t, a, at]) => { if (VX.on(lt, at)) t.draw(c); VX.string(c, a, t.hole(), lt, at - 0.4, 0.4, { sag: 0.1 }); });
-    VX.label(c, 'In math', 870, 230, { size: 48 * 1.3 / cm.z, r: -0.02 }); VX.label(c, 'In the real world', 1360, 100, { size: 104, t: lt, at: W('s7b', 'In', 1), r: -0.012 });
+    VX.label(c, 'In math', 870, 230, { size: 48 * 1.3 / cm.z, r: -0.02 }); VX.label(c, 'In the real world', 1360, 100, { size: 104, t: lt, at: W('s7b', 'In', 1), r: -0.012, lead: 0.57 });
     const m = VX.label(c, 'Every try costs something', 1480, 950, { size: 84, t: lt, at: W('s7b', 'every'), r: -0.008, lead: 0, rate: 20 }); VX.underline(c, 1490, 950 + m.h / 2 + 22, 1480 + m.w * 0.97, lt, W('s7b', 'something') + 0.3, 0.5, { lw: 8 }); }); }
 
 // 11 robots, the clearest case
@@ -231,7 +231,7 @@ function s17(c, s, lt) { const rt = doc('randT', { x: 640, y: 330, w: 1200, r: -
     rt.local(c, () => { const a = sr(rt, 'randT', [449, 541, 1433, 61]), b = sr(rt, 'randT', [444, 623, 822, 61]); VX.underline(c, a.x, a.y + a.h + 2, a.x + a.w, lt, W('s7d', 'need'), 0.45, { lw: 4 }); VX.underline(c, b.x, b.y + b.h + 2, b.x + b.w, lt, W('s7d', 'need') + 0.4, 0.3, { lw: 4, seed: 4 }); });
     wm.local(c, () => { const r = sr(wm, 'wayM', [1354, 2350, 142, 53]); VX.circle(c, r.x + r.w / 2, r.y + r.h / 2, r.w * 0.72, r.h * 0.95, lt, W('s7d', 'enormous'), 0.7, { col: '#e0524d' }); });
     rp.local(c, () => { hl(c, rp, 'randP', [1141, 1799, 1315, 42], lt, W('s7d', 'real'), WE('s7d', 'miles')); }); });
-  VX.layer(c, cm, 2, () => { VX.label(c, 'Self-driving cars', 760, 112, { size: 54, t: lt, at: W('s7d', 'Self'), r: -0.012 }); VX.label(c, 'RAND · 2016', 60, 108, { size: 30, r: -0.012 }); VX.label(c, 'Waymo · June 2026', 1500, 712, { size: 30, r: 0.02 }); }); }
+  VX.layer(c, cm, 2, () => { VX.label(c, 'Self-driving cars', 760, 112, { size: 54, t: lt, at: W('s7d', 'Self'), r: -0.012, lead: 0.4, rate: 45 }); VX.label(c, 'RAND · 2016', 60, 108, { size: 30, r: -0.012 }); VX.label(c, 'Waymo · June 2026', 1500, 712, { size: 30, r: 0.02 }); }); }
 function s18(c, s, lt) { const rp = doc('randP', { key: 'randP18', x: 640, y: 330, w: 1180, r: -0.012, torn: true }), wm = doc('wayM', { key: 'wayM18', x: 1440, y: 300, w: 980, r: 0.025 }), rt = doc('randT', { key: 'randT18', x: 1500, y: 905, w: 760, r: 0.03, torn: true });
   const D = 30000, q = Math.min(1, Math.max(0, (lt - 57.6) / 2.1)), e = 1 - Math.pow(1 - q, 4), pos = D * e, X = 1230, tx = D + X - pos, cm = cam(960, 540, 1.0); VX.desk(c, cm);
   VX.world(c, cm, () => { mileStrip(c, 872, 130, pos * 0.55 + 90, '#EEEDED', 200); mileStrip(c, 620, 270, pos, '#E4DCCF', 300);
@@ -241,5 +241,5 @@ function s18(c, s, lt) { const rp = doc('randP', { key: 'randP18', x: 640, y: 33
     VX.circle(c, X, 590, 74, 118, lt, W('s7d', 'are') - 0.15, 0.55);
     const a = rp.pt(...Object.values(sr(rp, 'randP', part([1142, 1671, 1228, 50], 0.29, 0.3))).slice(0, 2)); VX.string(c, [X - 20, 480], [a[0], a[1] + 40], lt, W('s7d', 'rare') - 0.35, 0.35, { sag: 0.05 });
     rp.local(c, () => hl(c, rp, 'randP', part([1142, 1671, 1228, 50], 0.2, 0.385), lt, W('s7d', 'rare'), WE('s7d', 'rare'))); });
-  VX.layer(c, cm, 2, () => { VX.label(c, 'The mistakes that matter', 90, 782, { size: 46, t: lt, at: W('s7d', 'mistakes'), r: -0.01 }); VX.label(c, 'RAND · 2016', 70, 196, { size: 30, r: -0.012 }); }); }
+  VX.layer(c, cm, 2, () => { VX.label(c, 'The mistakes that matter', 90, 782, { size: 46, t: lt, at: W('s7d', 'mistakes'), r: -0.01, lead: 0.6, rate: 40 }); VX.label(c, 'RAND · 2016', 70, 196, { size: 30, r: -0.012 }); }); }
 })();

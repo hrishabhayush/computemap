@@ -38,7 +38,29 @@ Lines s5a, s5b, s6a, clip 4 (Tao at Harvard), s6b. Scene code: `engine/films/che
 - Layouts live on separate stretches of desk (x = n × 4000) joined by hard cuts. `layerZ` replaces `VX.layer` for parallax there (see `_kit/REQUESTS.md`).
 
 ## Gates
-See the end of this file (filled in after the render).
+- Render: `checker/checker.mp4`, 1977 frames (ffprobe -count_packets), 1920×1080, 30 fps, no audio. Rendered 07:48 UTC through `./slot.sh`; about 0.3 s/frame.
+- `storyboard_lint.py 镜头表.md --script 文稿.txt`: green (19 shots, no reds or yellows).
+- `deliver.py` (film_gate) on the chunk muxed with `bed.wav` 156.468 + 65.9 s: green. Fast-motion frames 0.18; longest still run 4.67 s; longest gap without a visual event 4.83 s; 4.4 events / 10 s; no blank frames, no blue-purple, no crossfades. Report: `deliver/交付说明.md`.
+- `qa.py`: did NOT complete. It stops with "VX: clip4 frame 1 not prepared" when it samples the live-clip span: qa jumps to arbitrary times without the kit's clip-frame preloading that render.py goes through. Not a scene bug (the full render plays the clip), but the QA numbers (determinism, per-frame timing, label framing report) are missing for this chunk.
+
+## Review round 1 (審片/review.md rows 3, 4, 5, 6, 9, 17, 18, 19, 28, 30, 33)
+Fixed:
+- #3 Harvard clip (193.4–203.1): pen work now runs on the live clip. Highlighter on "objective verifiability" (1.0 s in), "digitizability" (3.5 s), "large, high-quality data sets" (6.0 s); red underline on "machine learning / techniques" (8.3 s). Timed evenly in reading order, not to Tao's speech. First half is the playing desk print with the speaker visible, cut to full frame at 198.27. The following shot keeps those marks and adds the highlighter on "machine learning … techniques that power modern AI." under "how AI models learn".
+- #33 The still before the clip is framed at about 1.0× of the source frame (was about 2.4×).
+- #4 Vakil: Wayback toolbar cropped off the page behind; finished label "ANOTHER PROOF · CHECKED BY HAND" there at the cut; highlighter now ends on "months"; a red-pen note "months…" then the hand-cut YEARS, both on the calendar pile.
+- #5 Counter starts at "This one ran to" (171.8), lands on 17,374,215 at 173.36, all digits in frame throughout; "LINES OF LEAN" is larger (48) and complete at about 173.65.
+- #6 The exact 17,374,215 is kept (director's decision; sourced in ref/sources.md).
+- #28 The Waterloo highlight is now only "about 17 million lines".
+- #9 "CHECKED IN SECONDS" and "COST: ALMOST NOTHING" are finished tags landing on "seconds" and "nothing" (no typing); final composition holds 0.85 s.
+- #19 Camera frames the Mathlib page lower so "MATHLIB: THE STATEMENT" sits clear of the top edge.
+- #18 "THE PERFECT SCOREKEEPER" complete by about 217.1.
+- #30 The check marks on the fan-fold paper are grey. Green is now only: the six ticks on the real proof, CHECKED, YES, and the tick beside the Lean logo.
+- #17 Labels follow the kit change; name and source tags (Terence Tao, Harvard…, Independent re-check, Tao's slide, Another proof…) are simply there at the cut.
+- 170–171.2 ("if this step didn't follow… NOT ACCEPTED") is unchanged.
+Not fixed / left:
+- #4's first suggestion (a document that literally says "years") was not taken: no such document is in `assets/`, so the shot keeps the honest "months" evidence and the narration's word.
+- "LINES OF LEAN" completes about 0.05 s after the 173.6 target.
+- The grey marks mean the "green ticks marching down the paper" idea from the bible is gone from the feed shots.
 
 ## Known weak spots
 - Shot "peer" is quiet: one camera move and typing.

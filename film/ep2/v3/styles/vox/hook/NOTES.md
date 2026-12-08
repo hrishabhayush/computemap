@@ -53,3 +53,19 @@ The desk is laid out in three stretches (zone A: Tao + the 1859 paper + the 2026
 - qa framing flags left: a year tab cut by the frame edge at 15–17.5 s; the Tao print's label cut by the frame edge in the Riemann shot (45.5–47.3 s); calendar digits under "36 DAYS" on the title desk. No text in the bottom band.
 - Storyboard lint: yellow (1.1 s punch insert).
 - `hook/keys/` still holds the Stage A stills; the current keys are in `hook/keys2/` (the sheet is copied to `hook/keys/sheet.jpg`).
+
+## Review round 1 (reviewer rows 17, 20–24)
+
+Fixed:
+- **Labels (17):** names and source/date tags are simply there at the cut ("TERENCE TAO", the Numberphile credits, "LEVENT ALPÖGE", "BERNHARD RIEMANN, 1859"). "LEAN", "THIS HYPOTHESIS?" and "LEAN?" use the kit's early type-on and are complete on their word.
+- **21.2–23.9 (20):** the shot now cuts at 21.2. The calendar is three rows of large pages across the frame, going down three per 12 fps step from the cut; "36 DAYS" completes the last row and lands at 22.5 (on "thirty-six days"); the remark sits large beneath, with a small Tao print and the Waterloo check page dressing the sides. The camera holds until the punch.
+- **24.4–24.9 (21):** magnifier removed. The punch lands on the sentence and the red circle goes straight onto "proof", with the string from Nov 20.
+- **45.5–49.8 (22):** two beats of 2.05 s and 2.26 s. Riemann: manuscript, portrait and title page fill the frame; "THIS HYPOTHESIS?" is complete on "this" and sits on bare desk/manuscript margin; the name label is off the title; the highlighter marks only the visible part of the paper's title. Lean: "LEAN?" complete on the word.
+- **Title (23):** "WHY MATH FELL FIRST" is four hand-cut words (the numerals' chip style) landing word by word at 12 fps on a larger black card, centred, red underline last; the collage behind is dimmed and "36 DAYS", "2050", the portrait and CHECKED overlap the card's edges.
+- **10–20.5 (24):** the pull-out no longer slices the manuscript at the left edge; the 12–15 s frame holds the whole Tao print; the parchment card slides in with "2050" already on it just before "twenty fifty" (no empty card).
+
+Not changed, and why:
+- 15–17.5 s still crops the Tao print at the left edge: the director asked for the print to stay in frame at left on this beat.
+- The small Tao print at the right of the calendar/remark frames is cut by the frame edge (a photo, not text).
+- The 8.5–9.5 s frame (Tao + circled 2050) is untouched.
+- `sfx.json` timings moved with the picture (calendar 21.3, "36 DAYS" 22.5, parchment 18.9, four soft hits for the title words).

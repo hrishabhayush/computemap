@@ -49,7 +49,7 @@ const n36 = () => mk('n36', () => VX.cutNumerals({ key: 'hk_36', text: '36 DAYS'
 const lean = () => mk('lean', () => VX.doc({ key: 'hk_lean', src: F + 's5b-lean-community-statement-page.png', crop: [940, 340, 1700, 1720], x: B + 1850, y: 1260, w: 1100, r: -0.02, res: 3 }));
 const tweet = () => mk('tweet', () => VX.doc({ key: 'hk_tw', src: 'leantweet.jpg', crop: [0, 0, 1520, 620], x: B + 2760, y: 1160, w: 760, r: 0.05, res: 2 }));
 const taoB = () => mk('taoB', () => VX.print({ key: 'hk_taoB', src: 'tao-freeze.jpg', crop: [380, 0, 1300, 1000], x: B + 1440, y: 800, w: 440, r: 0.05, cell: 3.6 }));
-const n2050B = () => mk('n2050B', () => VX.cutNumerals({ key: 'hk_2050B', text: '2050', x: B + 1440, y: 960, size: 84, r: -0.04, seed: 21 }));
+const n2050B = () => mk('n2050B', () => VX.cutNumerals({ key: 'hk_2050B', text: '2050', x: B + 1450, y: 668, size: 84, r: -0.04, seed: 21 }));
 const REACT = { x: B + 2350, y: 330, w: 1180, r: 0.02 };
 const DAYS = (() => { const o = []; for (let i = 0; i <= 36; i++) { const d = 15 + i; o.push({ mon: d <= 31 ? 'OCT' : 'NOV', day: d <= 31 ? d : d - 31 }); } return o; })();
 const CAL = { cw: 104, per: 14 }; CAL.ch = CAL.cw * 1.18; CAL.dx = CAL.cw * 0.82; CAL.dy = CAL.ch * 0.9;
@@ -94,7 +94,7 @@ function deskA(c, cam, lt, o = {}) {
 function deskB(c, cam, lt, o = {}) {
   VX.desk(c, cam);
   VX.world(c, cam, () => {
-    wat().draw(c); taoB().draw(c); n2050B().draw(c); drawCal(c, o.calN ?? 37); note().draw(c);
+    wat().draw(c); taoB().draw(c); drawCal(c, o.calN ?? 37); note().draw(c);
     note().local(c, (c) => { VX.hl(c, nS(...SENT), lt, o.hl0 ?? 0, o.hl1 ?? 0); const p = nS(...PROOF); VX.circle(c, p.x + p.w / 2, p.y + p.h / 2, p.w * 0.95, p.h * 1.25, lt, o.circ ?? 0, 0.65, { seed: 5 });
       if (o.wwc != null) { const w = nS(...WWC); VX.underline(c, w.x, w.y + w.h + 2, w.x + w.w, lt, o.wwc, 0.7, { seed: 8, lw: 3.5 }); } });
     if (lt >= (o.n36 ?? 0)) n36().draw(c);
@@ -153,11 +153,11 @@ function alpogeShot(c, s, lt) {
 // 45.5–47.35: "So what is this hypothesis?" -> Riemann's 1859 paper
 function riemannShot(c, s, lt) {
   const tH = Wd('s2d', 'hypothesis');
-  deskA(c, FULL([-1170, 170, 1390, 930]), lt, { all: true, extra: (c) => {
-    rpage().local(c, (c, p) => { VX.hl(c, p.S(275, 731, 1008, 45), lt, tH - 0.5, tH + 0.2); VX.hl(c, p.S(584, 795, 393, 55), lt, tH + 0.2, tH + 0.6); });
-    VX.label(c, 'Bernhard Riemann, 1859', -1110, 268, { size: 26, r: -0.07 });
-    VX.label(c, 'This hypothesis?', -1110, 905, { size: 50, r: -0.02, t: lt, at: Wd('s2d', 'this') });
-    handTxt(c, '?', 70, 780, 400, lt, tH + 0.3); } });
+  deskA(c, FULL([-1425, 170, 1653, 930]), lt, { all: true, extra: (c) => {
+    rpage().local(c, (c, p) => { VX.hl(c, p.S(712, 731, 571, 45), lt, tH - 0.5, tH + 0.2); VX.hl(c, p.S(702, 795, 275, 55), lt, tH + 0.2, tH + 0.6); });
+    VX.label(c, 'Bernhard Riemann, 1859', -1380, 300, { size: 26, r: -0.07 });
+    VX.label(c, 'This hypothesis?', -1380, 880, { size: 50, r: -0.02, t: lt, at: Wd('s2d', 'this') });
+    handTxt(c, '?', -40, 770, 360, lt, tH + 0.3); } });
 }
 // 47.35–49.808: "And what exactly is Lean?" -> the statement with its green CHECKED
 function leanShot(c, s, lt) {

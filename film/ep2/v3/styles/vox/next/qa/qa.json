@@ -9,15 +9,15 @@
     66.95
    ],
    "frames": 2008,
-   "ms_mean": 33.0,
-   "ms_max": 81.6,
-   "ms_cold": 35.7,
+   "ms_mean": 43.0,
+   "ms_max": 137.0,
+   "ms_cold": 64.6,
    "deterministic": true,
    "det_maxdiff": 0,
    "motion_pct": 2.84,
-   "motion_max": 89.33,
+   "motion_max": 89.4,
    "still_pairs_pct": 77.8,
-   "spike_ratio": 1786.7,
+   "spike_ratio": 1788.0,
    "spikes_at_lt": [
     3.202,
     8.606,
@@ -102,7 +102,7 @@
    "framing": [
     {
      "kind": "进字幕带",
-     "text": ". . . . . . . .、test_permissions、ok、test_audit_log、test_checksum",
+     "text": "ok、test_permissions、. . . . . . . .、test_audit_log、test_checksum",
      "lt": [
       9.17,
       14.34
@@ -114,7 +114,7 @@
     },
     {
      "kind": "半截字",
-     "text": ". . . . . . . .、ok、test_checksum",
+     "text": "test_checksum、. . . . . . . .、ok",
      "lt": [
       9.84,
       14.34
@@ -122,18 +122,6 @@
      "t": [
       9.84,
       14.34
-     ]
-    },
-    {
-     "kind": "进字幕带",
-     "text": "MEDICINE",
-     "lt": [
-      16.28,
-      20.08
-     ],
-     "t": [
-      16.28,
-      20.08
      ]
     },
     {
@@ -150,13 +138,13 @@
     },
     {
      "kind": "半截字",
-     "text": "MATH、CHECKED",
+     "text": "CHECKED",
      "lt": [
-      60.11,
+      61.28,
       66.95
      ],
      "t": [
-      60.11,
+      61.28,
       66.95
      ]
     },

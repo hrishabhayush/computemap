@@ -37,8 +37,8 @@ Deliverable: `next/next.mp4`, 1920×1080, 30 fps, 2009 frames, no audio. Contact
 - `storyboard_lint.py next/镜头表.md --script next/文稿.txt`: green (15 shots). `文稿.txt` carries "(2050)" and "(36 days)" after the spoken words so the number check accepts the cut numerals.
 - Frame count: 2009 (ffprobe `-count_packets`), h264 yuv420p, 30 fps.
 - `deliver.py` (film_gate) on the chunk muxed with `bed.wav` 300.138 + 66.97 s: green. Fast-motion frames 0.079, blue-purple 0.000, longest still 4.67 s, events 3.13 per 10 s, longest gap 5.92 s. Output and the script-written facts: `next/deliver/`.
-- `qa.py --project engine --film films/next --fps 30 --out next/qa`: see the end of this file.
-- Render cost: 0.34 s/frame on the shared machine (2009 frames in 11 min).
+- `qa.py --project engine --film films/next --fps 30 --out next/qa`: deterministic (cold = warm render); numbers in `next/qa/qa.md`. Its "jumps" are the hard cuts and the 12 fps desk steps (the chunk is one era). Remaining framing flags: the printout's own rows reach the bottom band in shot 3 (document text, not labels); the pushed-aside "because it's easy" card and the CHECKED stamp on end-card dressing are cut by the frame edge.
+- Render cost: about 0.3 s/frame on the shared machine (2009 frames in 9–11 min).
 
 ## Review round 1 (what changed)
 
@@ -53,6 +53,8 @@ Deliverable: `next/next.mp4`, 1920×1080, 30 fps, 2009 frames, no audio. Contact
 | 34 | Tao shot starts tighter with 2050 on the print; the string, note and 36 DAYS fill the frame by 350.8. |
 | 35 | Cut to the end card moved from 61.05 to 61.25 (the line "This is…" starts at 61.27, so +0.2 s is all it allows; YOURS? is on screen 1.1 s). End card rebuilt from paper and cut letters. |
 | 36 | Label sizes set per shot for the resting zoom (about 40–47 px bar text at 1080p). |
+
+After the first round-1 render (07:56 UTC) two label positions were corrected from the qa report and the chunk re-rendered after 09:12 UTC: "Medicine" lifted out of the bottom band in shot 4, and "Math" moved inside the frame in shot 14 (it was sliced by the left edge after the punch).
 
 Protected: 360–361 (four scorekeeper cards + YOURS?) is unchanged apart from the 0.2 s longer hold.
 

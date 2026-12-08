@@ -103,7 +103,7 @@ function shotSlow(c, s, lt) { const p = pieces();
   const cam = VX.camera(F([1395, -45, 1570, 883]), [])(lt);
   VX.desk(c, cam); VX.world(c, cam, () => { zoneA(c, lt);
     VX.label(c, 'Checking is slow', 1530, 30, { t: lt, at: W('s8b', 'checking'), size: 42 });
-    VX.label(c, 'Medicine', 1560, 690, { t: lt, at: W('s8b', 'medicine'), r: 0.03, size: 38 }); VX.label(c, 'Robots', 2660, 30, { t: lt, at: W('s8b', 'robots'), r: -0.02, size: 38 }); VX.label(c, 'The economy', 2520, 400, { size: 38, t: lt, at: W('s8b', 'economy'), r: 0.014 });
+    VX.label(c, 'Medicine', 1560, 655, { t: lt, at: W('s8b', 'medicine'), r: 0.03, size: 38 }); VX.label(c, 'Robots', 2660, 30, { t: lt, at: W('s8b', 'robots'), r: -0.02, size: 38 }); VX.label(c, 'The economy', 2520, 400, { size: 38, t: lt, at: W('s8b', 'economy'), r: 0.014 });
     VX.circle(c, 2200, 410, 745, 405, lt, W('s8b', 'people'), 1.0); VX.label(c, 'People stay in the loop', 1585, 585, { t: lt, at: W('s8b', 'people') + 0.1, size: 38, r: -0.015 }); }); }
 function shotSkill(c, s, lt) { const p = pieces(), cam = F([380, 2400, 2140, 1204]);
   const t0 = W('s8b', 'shifts'), t1 = W('s8b', 'checking', 1) + 0.1, q = MO.sineInOut(Math.min(1, Math.max(0, (VX.st(lt) - t0) / (t1 - t0))));
@@ -170,7 +170,7 @@ function shotYours(c, s, lt) { const p = pieces(), tq = W('s10b', "who's"), tY =
         if (i === 0) { VX.type(c, 'Lean', 30, 160, { font: VX.font('serifB', 84), size: 84 }); VX.tick(c, 330, 120, 100, null, 0); }
         else { c.save(); c.strokeStyle = 'rgba(29,26,22,.55)'; c.lineWidth = 2.5; c.setLineDash([12, 9]); c.beginPath(); c.moveTo(30, 150); c.lineTo(270, 150); c.stroke(); c.restore(); VX.type(c, '?', 300, 196, { font: VX.font('hand', 190), size: 190, col: VX.C.redHi, t: lt, at: W('s10b', ['every', 'other', 'field'][i - 1]) + 0.05 }); } }); });
     for (let i = 0; i < 3; i++) VX.string(c, p.sc[i].pt(404, 34), p.sc[i + 1].pt(26, 34), lt, W('s10b', 'for') - 0.3 + i * 0.3, 0.35, { sag: 0.08 });
-    names.forEach((n, i) => VX.label(c, n, prints[i].x - prints[i].w / 2 + 10, [10480, 10440, 10560, 10460][i], { r: prints[i].r, size: 46 }));
+    names.forEach((n, i) => VX.label(c, n, prints[i].x - prints[i].w / 2 + (i ? 10 : 185), [10505, 10440, 10560, 10460][i], { r: prints[i].r, size: 46 }));
     if (VX.on(lt, tq - 0.1)) { p.ask.draw(c); p.ask.local(c, () => { c.save(); c.letterSpacing = '2px'; VX.type(c, "WHO'S GOING TO BUILD", 34, 92, { font: VX.font('label', 68), size: 68, t: lt, at: tq, rate: 26 }); c.restore(); }); } });
   if (VX.on(lt, tY)) lift(c, cam, 3, p.yours.x, p.yours.y, () => { p.yours.draw(c); p.yours.local(c, () => VX.hl(c, [10, 14, p.yours.w - 20, p.yours.h - 28], lt, tY + 0.08, tY + 0.5)); }); }
 function shotEnd(c, s, lt) { const p = pieces(), cam = F([0, 12980, 1920, 1080]), E = p.endCut;

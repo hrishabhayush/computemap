@@ -87,3 +87,4 @@ Fixed:
 
 Not changed: 263.7–265 (100,000 YEARS), 288.6–291.5 (empty taped frame) and the 297–300 ending are as before, apart from the earlier start of the red line.
 Not fixed: shot 8 leaves the bottom ~15 % of the frame as desk; shot 18 has a bare band along the top; the new shots 17–18 were not run through qa.py (only the gate).
+- Second pass (09:00 UTC): the long labels got a longer lead so they are complete on their word ("THE MISTAKES THAT MATTER", "A HUGE NUMBER OF TRIES", "SELF-DRIVING CARS", "IN THE REAL WORLD", "ECONOMIC POLICY?"), without starting before their shot's cut. The chunk was rendered again after 09:12 UTC (to `_new.mp4`, checked, then moved over `realworld.mp4`).

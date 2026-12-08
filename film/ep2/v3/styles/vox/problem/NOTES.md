@@ -82,3 +82,6 @@ Fixed:
 Not changed:
 - The six small marker steps in shot 21 are illustrative (no narrated numbers; they stay under 8 % of the ruler).
 - Shot 13's continuity cheat and the sparse top of shot 14b stay as they were (reviewer rated that stretch highest; left alone).
+
+Round-1 render: `problem/problem.mp4` re-rendered 07:56–08:09 UTC from the fixed code (last code edit 07:38), 3111 frames, no audio. deliver.py / film_gate on it with the bed slice: green (fast-motion share 0.233, longest blank 0 s, longest still 4.5 s, 4.34 events per 10 s, longest gap 5.25 s). qa.py was not re-run for this round. `sheet.jpg` and `keys/sheet.jpg` regenerated. `sfx.json` unchanged (no cue moved by more than a few frames; the shot-20 whoosh already sits on the new cut at 76.0).
+Left: during the shot-21 camera move (about 136.6–138.3 film) the "HOW MUCH IS PROVED?" label slides out through the left edge; it is fully out when the camera rests.
