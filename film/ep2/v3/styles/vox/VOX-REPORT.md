@@ -53,3 +53,8 @@ The user asked for a wider camera, less text (written and document), no green ti
 - **Drawn instead:** the try → score → again loop with tallies and a stopwatch; one squiggly attempt ending in one dot; practice vs. building bars for Grok; a camera with its view cone over a plate and cup; a road with dashes for real miles; model and judge as two circles with arrows, and the two diverging curves; math / code / games as three line sketches; an analog clock beside HALF; a hand-hatched progress bar for 1/3 → 42% → 67% → the whole thing; red ticks on zeros then one stroke through "…".
 - **Realworld** now also has its missed review fixes (new self-driving beat, "EWEEK.COM", subtitle cropped).
 - **Not checked:** no independent review of this version; film_gate not re-run for checker, realworld or the whole film; checker and realworld `NOTES.md`/`sfx.json` may lag their final code (their agents were cut off by the usage limit after rendering). Weak spots the problem agent flagged: about 1.5–2 s of half-bare desk before "67%" and before "$1,000,000" land.
+
+## Revision 3 (2026-12-08 22:25 UTC)
+- **Font:** labels and chapter cards use Playfair Display Bold, tracked capitals, on the black bar.
+- **Music:** suppressed with RNNoise over the mixed soundtrack (`nomusic.py`); pauses go silent, speech level changes by under 1 dB in a 30 s sample. Not checked by ear; music may still be faintly audible under the voice. Paper and pen sound effects are still mixed in.
+- **Not done:** video snippets (stock-footage hosts blocked) and a new ElevenLabs voice (connector not enabled in the session).

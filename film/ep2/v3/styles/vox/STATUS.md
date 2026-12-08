@@ -6,6 +6,12 @@ Last alive: 2026-12-08 12:40 UTC, delivered. Push to GitHub is still refused (40
 
 Newest first.
 
+## 2026-12-08 22:25 UTC · Revision 3: serif labels, music suppressed
+- Labels are now Playfair Display Bold in tracked capitals (kit change); all five chapters re-rendered (exact frame counts) and re-assembled.
+- Soundtrack: `bed.wav` run through RNNoise (`nomusic.py`) to suppress the music; assembled with `BED=_tmp/bed_nomusic.wav node assemble.mjs`. Not checked by ear. The exact fix is `vo.wav` (narration only, on the Mac, gitignored).
+- Not done: video snippets (the network refuses every stock-footage host and the permission prompt cannot be shown in this run); a new ElevenLabs voice (the connector is not enabled in this session).
+- The cloud machine was replaced at about 21:50 UTC; unpushed work was redone from the branch.
+
 ## 2026-12-08 17:56 UTC · Revision 2 delivered
 - All five chapters re-rendered to the user's feedback (wider camera, far fewer labels and typed cards, no green ticks or stamps, pen drawings added) and re-assembled: 11013 frames. `delivery/vox-film-part1.mp4` (51 MB), `delivery/vox-film-part2.mp4` (45 MB), `sheet.jpg`.
 - The usage limit hit a third time (13:55–17:43 UTC). The checker and realworld revision renders had finished to side files before it; I checked both on contact sheets and swapped them in. Their agents never wrote final notes, and film_gate was not re-run on those two chapters or on the whole film.
